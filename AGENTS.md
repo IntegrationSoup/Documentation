@@ -28,3 +28,13 @@
 ## Navigation
 - If a new extension library section or page is added, make sure the MkDocs navigation picks it up cleanly.
 - This repo uses `awesome-pages`, so section structure and `index.md` files matter.
+
+## Track work on the team board
+
+If your session has the team's work-board tools connected (`list_items`, `log_progress`), track any task longer than a few minutes there:
+1. Find or add the item for it.
+2. Log progress as you go, and keep its short summary current.
+3. Link the PRs and docs.
+4. Mark it done with a final summary.
+
+Never put secrets, customer data or full transcripts on the board. If the tools aren't connected, skip this.
