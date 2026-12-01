@@ -106,7 +106,7 @@ Meaning:
 - `EncryptValue`: whether file/database storage should be written in protected form
 - `HasStoredValue`: whether a local stored value exists
 - `Value`: returned for normal text variables in metadata calls; secure values are not exposed here
-- `Cache`: whether later lookups may reuse the previously resolved host-process value
+- `Cache`: whether later lookups may reuse a previously resolved value
 
 ## Encryption behavior
 
@@ -127,7 +127,7 @@ Operational implications:
 
 ## Caching behavior
 
-The `Cache` flag controls **reuse on the next lookup**, not whether the host ever holds the value in memory. In the V5 beta, a successful lookup puts the resolved value in the host's in-memory dictionary even when `Cache = false`. With caching off, the next lookup bypasses the saved entry and reads the backing store again. Do not use this flag as a guarantee that a secret is absent from process memory.
+The `Cache` flag controls **where later lookups get the value**. Turn caching off to look up the current value in its backing store.
 
 | Storage type | Cache = false | Cache = true |
 |---|---|---|

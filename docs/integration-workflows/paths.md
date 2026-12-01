@@ -60,9 +60,11 @@ Each **MessageType** has its own path syntax. The most important rule is: **alwa
 
 ## JSON Paths
 
+The workflow binding examples in this section apply to **Version 5**.
+
 ### Syntax
 
-Use property names separated by `/`, without a leading slash. For an array, put a **1-based** index after its property name. JSON properties are not XML attributes; a property called `type` is just `type`.
+Use property names separated by `/`, without a leading slash. For an array, put a **1-based** index after its property name. Write a JSON property name as it appears in the message, such as `type`.
 
 Given this sample:
 
@@ -76,7 +78,7 @@ Given this sample:
 | `patient/name[2]/given` | `Mira` |
 | `patient/type` | `sample` |
 
-In the designer and when authoring workflow bindings via MCP, use the **workflow field path**. A JSON Pointer such as `/patient/name/0/given` identifies a location in JSON using a different, zero-based notation. Do not copy the pointer or a dotted JSONPath into a saved workflow binding.
+In the designer and when authoring workflow bindings via MCP, use the **workflow field path**. A JSON Pointer such as `/patient/name/0/given` identifies a location in JSON using a different, zero-based notation. Save the slash-separated workflow field path shown in the first column.
 
 ### Receiver vs Sender access
 - Receiver value:  

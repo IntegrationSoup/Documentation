@@ -53,9 +53,9 @@ Notes I treat as canonical:
 
 ### XML and JSON field paths
 
-Both formats use `/` between names and one-based positions in brackets. For XML, `Patient/ID/@type` selects an attribute. For JSON, `patient/name[1]/given` selects the first array item's `given` property. A JSON property named `type` does not need `@`. Use the [JSON field path examples](../paths.md#json-paths) when authoring bindings, including via MCP.
+For XML, `Patient/ID/@type` selects an attribute. For Version 5 JSON workflow bindings, `patient/name[1]/given` selects the first array item’s `given` property. Copy JSON property names as they appear in the message, such as `type`. See the [Version 5 JSON field path examples](../paths.md#json-paths), including for bindings authored via MCP.
 
-Do not save dotted JSONPath or zero-based JSON Pointer syntax in place of a workflow field path. XML's optional `xpath:` syntax is not the JSON binding syntax.
+Save slash-separated field paths with one-based array positions for Version 5 JSON bindings. Use the XML syntax when binding XML fields.
 
 ### CSV locator grammar
 
@@ -87,7 +87,7 @@ So: I treat SQL result ordinals as **1-based in this spec for human-facing workf
 ### Index bases and defaults
 
 - HL7: indexes exist for repeated segments/fields/components; if omitted, the first instance is assumed. Integration Soup examples show `OBX[2]`, which strongly suggests a 1-based “second segment” convention, but the product docs do not spell out the base in one line—so I rely on examples + workflow behavior (validate in the binding tree). 
-- XML/JSON simplified XPath: I treat `[n]` as **1-based**, matching W3C XPath’s positional predicate model.
+- XML and Version 5 JSON workflow field paths use **1-based** bracket positions.
 - CSV: **0-based** by definition in Integration Soup.
 - SQL results: **declared 1-based in this reference** but explicitly ambiguous vs underlying APIs; confirm.
 
@@ -184,7 +184,7 @@ I include this table so an AI can quickly choose the correct syntax without inve
 |---|---|---|---|
 | HL7 | `SEG[idx]-FIELD[rep].COMP.SUB` | `-` field, `.` components, `[...]` repeats | Treat as 1-based, first implied when omitted (validate) |
 | XML | `A/B/C[n]/@attr` | `/` hierarchy, `[n]` position, `@` attribute | 1-based |
-| JSON | `patient/name[1]/given` | `/` between names, `[n]` for each array position | 1-based |
+| JSON (Version 5) | `patient/name[1]/given` | `/` between names, `[n]` for each array position | 1-based |
 | CSV | `[col]` | `[...]` column ordinal | 0-based |
 | SQL result | `[col]` | `[...]` column ordinal | Declared 1-based here, but ambiguous—confirm |
 

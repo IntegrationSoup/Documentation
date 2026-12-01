@@ -82,7 +82,7 @@ Integration Soup supports automatic encoding when setting values, and the platfo
 
 For XML, use slash-separated node names, one-based positions for repeated nodes, and `@` for attributes. For example, `Patient/ID/@type` selects an XML attribute; `breakfast/food[2]/name` selects the second food's name.
 
-For JSON, use slash-separated **property names** and **one-based** array positions. For example, `patient/name[1]/given` selects the first name's `given` property. JSON Pointer and dotted JSONPath are not the saved workflow field path. See [JSON binding examples](../paths.md#json-paths).
+For Version 5 JSON bindings, save slash-separated **property names** and **one-based** array positions. For example, `patient/name[1]/given` selects the first name’s `given` property. See [Version 5 JSON binding examples](../paths.md#json-paths).
 
 **Mapping between HL7 and XML demonstrates the dual syntax**
 In the HL7→XML tutorial transcript, mapping `PID-5.2` into an XML “First Name” field is described as producing HL7 syntax on one side and XPath representing the destination XML on the other.
@@ -194,7 +194,7 @@ In practical workflow design, prefer “as specific as necessary” paths:
 
 * Use components where composite fields exist (`PID-3.1`, `PID-5.2`, etc.).
 * Use segment indexes where segments repeat (`OBX[2]...`).
-* Use XML/JSON indexes where arrays/repeating nodes exist (`food[2]`).
+* Use XML indexes for repeated nodes and Version 5 JSON indexes for array positions, for example `food[2]`.
 
 ### Escaping and “structure-safe” writing
 

@@ -113,7 +113,7 @@ The path portion of the endpoint, without a leading slash.
 
 - Example: `"api/patient"`
 - Generated URL pattern when self-hosted: `http[s]://<machine>:<port>/<ServiceName>/`
-- Generated URL pattern when using Integration Host: `<IntegrationHostBaseUrl>/<ServiceName>/`
+- Generated URL pattern when using Integration Soup: `<IntegrationHostBaseUrl>/<ServiceName>/`
 
 Rules and effects:
 
@@ -145,19 +145,19 @@ Effects:
 Controls where the endpoint is hosted.
 
 - `false`: the workflow registers and opens its own `HttpListener`.
-- `true`: the receiver is attached to Integration Host's service address instead of opening its own listener.
+- `true`: the receiver is attached to the Integration Soup service address instead of opening its own listener.
 
 Key differences:
 
-- In Integration Host mode, `Port`, `UseSsl`, and the receiver's own URL registration are not what determine the public endpoint address.
-- In Integration Host mode, `Authentication`, `AuthenticationUserName`, and `AuthenticationPassword` are not enforced by this receiver.
-- In Integration Host mode, `ServiceName` must be unique among currently running external HTTP receivers.
+- When the receiver uses the Integration Soup service address, the host’s address and TLS configuration determine the public endpoint.
+- Use the host’s access controls for that service address. The receiver’s `Authentication`, `AuthenticationUserName`, and `AuthenticationPassword` settings apply only to its own HTTPS listener.
+- Give each running HTTP receiver on the Integration Soup service address a unique `ServiceName`.
 
 Use this when the environment already has a central host process terminating TLS and routing requests.
 
 ## TLS and certificate fields
 
-**V5 Linux host:** A receiver listening on its own port can accept plain HTTP but cannot start its own HTTPS listener. For HTTPS, use the Integration Host service address with HTTPS configured, or terminate TLS at a trusted proxy in front of the plain HTTP listener. Changing a certificate thumbprint on the receiver does not add standalone HTTPS support on Linux.
+**V5 Linux host:** A receiver on its own port listens over plain HTTP. To use HTTPS, connect it to the Integration Soup service address with HTTPS configured, or terminate TLS at a trusted proxy in front of the plain HTTP listener.
 
 ### `UseDefaultSSLCertificate`
 
@@ -202,7 +202,7 @@ Actual behavior:
 
 - Enforced only when `UseSsl = true` and `UseIntegrationHostServiceAddress = false`.
 - Ignored on plain HTTP.
-- Ignored when requests are received through Integration Host.
+- Ignored when requests are received through Integration Soup.
 
 ### `AuthenticationUserName`
 
@@ -227,9 +227,9 @@ Behavior differs by hosting mode:
 - Self-hosted:
   - Checked only when `UseSsl = true`.
   - Ignored when `UseSsl = false`.
-- Integration Host:
+- Integration Soup:
   - Checked whenever this flag is `true`.
-  - Success depends on Integration Host actually making a client certificate available.
+  - Success depends on Integration Soup actually making a client certificate available.
 
 ### `ClientCertificateThumbPrint`
 
@@ -242,7 +242,7 @@ Matching behavior:
 
 Important outcome:
 
-- In Integration Host mode, the host's admin client certificate is also accepted in addition to the configured thumbprint(s).
+- In Integration Soup mode, the host's admin client certificate is also accepted in addition to the configured thumbprint(s).
 
 ## Message parsing fields
 
@@ -569,11 +569,11 @@ This is safer than assuming arbitrary query parameters become variables automati
 
 ## Pitfalls and hidden outcomes
 
-- `Port` still serializes in Integration Host mode but does not control the hosted endpoint there.
+- `Port` still serializes in Integration Soup mode but does not control the hosted endpoint there.
 - `Authentication = true` does not protect plain HTTP.
-- `Authentication = true` is ignored in Integration Host mode.
+- `Authentication = true` is ignored in Integration Soup mode.
 - `RequireClientCertificate = true` is ignored in self-hosted plain HTTP mode.
-- `RequireClientCertificate = true` in Integration Host mode depends on Integration Host exposing the client certificate.
+- `RequireClientCertificate = true` in Integration Soup mode depends on Integration Soup exposing the client certificate.
 - `Binary` is not a raw-byte-safe inbound mode because the HTTP body is read as text first.
 - Binary responses are written by base64-decoding the response message text. If the response text is not valid base64, response sending fails.
 - `QueryStringParameters` only maps declared keys. Unexpected keys are dropped.
@@ -581,7 +581,7 @@ This is safer than assuming arbitrary query parameters become variables automati
 - Earlier `ReponsePriority` values return sooner but cannot include outputs from later activities.
 - Duplicate `ServiceName` values can block startup:
   - self-hosted: port/prefix conflicts
-  - Integration Host: duplicate external listener name
+  - Integration Soup: duplicate external listener name
 - Manual JSON edits for advanced response modes can be lost when the setting is reopened and saved in the HTTP receiver UI.
 
 ## Examples
@@ -604,7 +604,7 @@ This is safer than assuming arbitrary query parameters become variables automati
 }
 ```
 
-### Minimal Integration Host path-parameter receiver
+### Minimal Integration Soup path-parameter receiver
 
 ```json
 {
