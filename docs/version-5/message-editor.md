@@ -4,7 +4,7 @@ Use the HL7 Soup editor to inspect messages and narrow a document to the ones yo
 
 ## Choose where the editor connects
 
-Choose **local mode** to use the desktop app’s editor backend. Multiple windows can share that backend. Choose **remote mode** to connect the editor to a server. Check the connection before opening a document you intend to work on locally. To run ordinary background integration workflows, use the [workflow host](index.md#open-the-workflow-host).
+Open **Desktop connection settings**. On Windows, press **Alt+Space** and choose that menu item. Select **Self-hosted on this computer** to use the desktop app’s local editor backend. Multiple windows can share that backend. To use a server, select **Connect to an Integration Soup server**. On Linux the option is labeled **Connect directly to an Integration Soup server**. Apply the setting before opening a new window for your document. To run ordinary background integration workflows, use the [workflow host](index.md#open-the-workflow-host).
 
 ## Filter the message list
 

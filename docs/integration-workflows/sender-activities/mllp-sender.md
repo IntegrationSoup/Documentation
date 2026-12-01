@@ -46,7 +46,8 @@ flowchart TD
 
 Important non-obvious behavior:
 
-- On V5, TLS verifies the partner for the configured MLLP endpoint. If trust validation fails, the connection is refused.
+- **Version 4:** An outgoing TLS connection could continue after a server certificate validation warning. A successful connection alone did not show that the partner’s identity had been verified.
+- **Version 5:** The sender verifies the partner for the configured MLLP endpoint and refuses the connection if trust validation fails. Before upgrading, confirm the partner’s certificate name and trust with the server administrator.
 - `UseResponse` does not suppress response capture when `WaitForResponse = true`; it mainly controls strict empty-response failure.
 - Response decoding uses global message encoding path, not the serialized `Encoding` setting.
 - `FrameStart`/`FrameEnd` are runtime-significant and can break interoperability if changed from standard MLLP values.

@@ -162,10 +162,12 @@ Variable-name behavior:
 - letters, digits, and `_` are preserved
 - other characters are converted to `_`
 
-Design-time behavior (Version 5):
+Design-time behavior:
 
-- In V5, add known property names to `ExpectedApplicationProperties` to offer them in the binding tree alongside the fixed variables. For example, declare `EventType` to offer `ServiceBusAppEventType`.
-- The broker supplies the values at run time. A message can include properties you did not declare.
+- **Version 4:** Dynamic application-property variables are created when a message arrives. The binding tree lists the fixed variables, not the names of dynamic properties.
+- **Version 5:** Add known property names to `ExpectedApplicationProperties` to offer them in the binding tree alongside the fixed variables. For example, declare `EventType` to offer `ServiceBusAppEventType`.
+
+In both versions, the broker supplies the values at run time. In Version 5, properties you did not declare are also available when a message supplies them.
 
 ## Message settlement
 

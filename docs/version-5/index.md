@@ -8,7 +8,7 @@ Choose the product by what you need to do. The HL7 Soup editor and the Integrati
 | Keep using the classic Windows editor | The **classic HL7 Soup Windows installer**. It has a separate installer identity from the newer desktop application. |
 | Receive, transform, and send messages in background workflows | **Integration Soup** (formerly **Integration Host**). Use its browser dashboard to choose a workflow and open the designer. |
 
-Choose the package for the product and platform you are testing. The editor has Windows, Linux, and Apple-silicon macOS packages. The Mac disk image is for the editor only. The workflow host has native Windows and Linux packages. If your release channel provides a Docker image, follow its container deployment instructions to run the workflow host. The editor and the host may display different version numbers.
+Choose the package for the product and platform you are testing. The editor has Windows, Linux, and Apple-silicon macOS packages. The Mac disk image is for the editor only. The workflow host has native Windows and Linux packages. The editor and the host may display different version numbers.
 
 For local versus remote editor sessions, message filtering, highlighting, and validation, see [Working with messages in the HL7 Soup editor](message-editor.md).
 
@@ -42,7 +42,7 @@ Password and SSO buttons appear only if the server offers them. For client-certi
 ## Before moving a workflow to V5
 
 - To keep a legacy **WCF/Web Service Receiver** endpoint, run it on Integration Host 4.0 and [forward messages to V5](../integration-workflows/receiver-activities/web-service-receiver.md). For outbound SOAP, see [Web Service Sender](../integration-workflows/sender-activities/web-service-sender.md).
-- On Linux, use the HTTPS Integration Soup service address or terminate TLS at a trusted proxy in front of the [HTTP Receiver’s](../integration-workflows/receiver-activities/http-receiver.md) plain HTTP listener. Run workflows that depend on OLE DB on Windows.
+- On Linux, an [HTTP Receiver](../integration-workflows/receiver-activities/http-receiver.md) configured for HTTPS on its own port fails to start. Use the HTTPS Integration Soup service address, or terminate TLS at a trusted proxy in front of a plain HTTP listener. Run workflows that depend on OLE DB on Windows.
 - For a [TLS MLLP sender](../integration-workflows/sender-activities/mllp-sender.md), the V5 host refuses a partner certificate that fails validation. Before switching from an older host, confirm the endpoint name and trust with your partner.
 - The host running the workflow needs its [Extension Libraries](../integration-workflows/extension-libraries/version-5-deployment.md) and access to the resources those activities use. Install the extension on each host that runs the workflow.
 - For JSON bindings, use the [workflow path syntax](../integration-workflows/paths.md#json-paths). For example, `patient/name[1]/given` reads `given` from the first item in the `name` array.

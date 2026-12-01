@@ -157,7 +157,7 @@ Use this when the environment already has a central host process terminating TLS
 
 ## TLS and certificate fields
 
-**V5 Linux host:** A receiver on its own port listens over plain HTTP. To use HTTPS, connect it to the Integration Soup service address with HTTPS configured, or terminate TLS at a trusted proxy in front of the plain HTTP listener.
+**V5 Linux host:** A receiver can listen for plain HTTP on its own port. If you enable HTTPS on that port, the receiver reports an error and does not start. Use the Integration Soup service address with HTTPS configured, or terminate TLS at a trusted proxy in front of a plain HTTP listener.
 
 ### `UseDefaultSSLCertificate`
 
