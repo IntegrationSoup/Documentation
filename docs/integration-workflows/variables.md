@@ -7,15 +7,15 @@
 
 ## Table of Contents
 - [1. What Are Variables?](#1-what-are-variables)
-- [2. The `${}` Syntax](#2-the--syntax)
+- [2. The `${}` Syntax](#2-the-syntax)
 - [3. All Built-in System Variables](#3-all-built-in-system-variables)
-- [4. Creating & Updating Variables](#4-creating--updating-variables)
-- [5. Runtime Formatting & Modifiers](#5-runtime-formatting--modifiers)
+- [4. Creating & Updating Variables](#4-creating-updating-variables)
+- [5. Runtime Formatting & Modifiers](#5-runtime-formatting-modifiers)
 - [6. Using Variables in C# Code Transformers](#6-using-variables-in-c-code-transformers)
 - [7. The Special `DATATABLE` Variable](#7-the-special-datatable-variable)
-- [8. JSON Serialization](#8-json-serialization)
+- [8. JSON Serialization](#8-json-serialization-example)
 - [9. Transformers That Use Variables](#9-transformers-that-use-variables)
-- [10. Best Practices & Gotchas](#10-best-practices--gotchas)
+- [10. Best Practices & Gotchas](#10-best-practices-gotchas)
 - [Quick Cheat Sheet](#quick-cheat-sheet)
 
 ---

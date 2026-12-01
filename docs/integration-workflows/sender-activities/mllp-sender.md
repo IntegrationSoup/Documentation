@@ -46,7 +46,8 @@ flowchart TD
 
 Important non-obvious behavior:
 
-- TLS server certificate validation is permissive (warnings are logged, connection still proceeds).
+- **Version 4:** An outgoing TLS connection could continue after a server certificate validation warning. A successful connection alone did not show that the partner’s identity had been verified.
+- **Version 5:** The sender verifies the partner for the configured MLLP endpoint and refuses the connection if trust validation fails. Before upgrading, confirm the partner’s certificate name and trust with the server administrator.
 - `UseResponse` does not suppress response capture when `WaitForResponse = true`; it mainly controls strict empty-response failure.
 - Response decoding uses global message encoding path, not the serialized `Encoding` setting.
 - `FrameStart`/`FrameEnd` are runtime-significant and can break interoperability if changed from standard MLLP values.
@@ -157,11 +158,11 @@ Runtime meaning:
 
 ### `AuthenticationCertificateThumbprint`
 
-Thumbprint used when `AuthenticationType = 2`.
+Client certificate selection for `AuthenticationType = 2`. A literal thumbprint selects that exact certificate. In a V5 host workflow, `soup-managed:client` selects the host-managed client certificate in force at connection time. A receiver/server certificate reference is not a sender credential.
 
 Important runtime outcomes:
 
-- certificate must exist in expected store.
+- the selected certificate and its private key must be available to the host; a managed reference is resolved by the host service, not by the desktop editor.
 - permission/store access failures can surface as Win32 errors.
 
 ## Timeout and encoding fields
@@ -266,7 +267,7 @@ New `MLLPSenderSetting` defaults:
 ## Pitfalls and hidden outcomes
 
 - `AuthenticationType = 1` (`Basic`) serializes but is not meaningfully implemented.
-- TLS certificate validation does not enforce strict trust.
+- A client-authentication certificate identifies your host to its partner; it does not make the partner's server certificate trusted. If the partner uses a private authority, have the server administrator configure the appropriate trust for that endpoint.
 - Changing `FrameStart`/`FrameEnd` away from standard MLLP breaks compatibility unless both ends agree.
 - `UseResponse` does not mean “store vs do not store”; `WaitForResponse` is the primary read gate.
 - Empty response errors occur only when both wait and strict-use mode are enabled.

@@ -10,17 +10,17 @@ Everything you need to **read**, **modify**, **add**, **remove**, **loop**, and 
 
 ## Table of Contents
 - [1. Overview of the HL7 Object Model](#1-overview-of-the-hl7-object-model)
-- [2. IHL7Message – The Main Interface](#2-ihl7message--the-main-interface)
+- [2. IHL7Message – The Main Interface](#2-ihl7message-the-main-interface)
 - [3. Path Navigation System](#3-path-navigation-system)
-- [4. IHL7Segment – Working with Segments](#4-ihl7segment--working-with-segments)
-- [5. IHL7Field – Working with Fields & Repeats](#5-ihl7field--working-with-fields--repeats)
-- [6. IHL7Component & IHL7SubComponent](#6-ihl7component--ihl7subcomponent)
-- [7. BeginUpdate / EndUpdate – Performance Critical](#7-beginupdate--endupdate--performance-critical)
+- [4. IHL7Segment – Working with Segments](#4-ihl7segment-working-with-segments)
+- [5. IHL7Field – Working with Fields & Repeats](#5-ihl7field-working-with-fields-repeats)
+- [6. IHL7Component & IHL7SubComponent](#6-ihl7component-ihl7subcomponent)
+- [7. BeginUpdate / EndUpdate – Performance Critical](#7-beginupdate-endupdate-performance-critical)
 - [8. Looping Through Messages](#8-looping-through-messages)
-- [9. Adding & Removing Segments](#9-adding--removing-segments)
-- [10. Reading & Writing Values](#10-reading--writing-values)
+- [9. Adding & Removing Segments](#9-adding-removing-segments)
+- [10. Reading & Writing Values](#10-reading-writing-values)
 - [11. Real-World Code Examples](#11-real-world-code-examples)
-- [12. Best Practices & Gotchas](#12-best-practices--gotchas)
+- [12. Best Practices & Gotchas](#12-best-practices-gotchas)
 - [13. Quick Cheat Sheet](#13-quick-cheat-sheet)
 
 ---

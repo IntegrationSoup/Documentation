@@ -10,15 +10,15 @@ Everything you need to know — the `CodeContext`, helpers, message handling, va
 - [1. Introduction](#1-introduction)
 - [2. The Code Transformer](#2-the-code-transformer)
 - [3. The CodeContext Object](#3-the-codecontext-object)
-- [4. Available Helpers & Extensions](#4-available-helpers--extensions)
+- [4. Available Helpers & Extensions](#4-available-helpers-extensions)
 - [5. Working with Messages](#5-working-with-messages)
 - [6. Variables](#6-variables)
 - [7. Notifications](#7-notifications)
 - [8. Data Tables](#8-data-tables)
 - [9. HL7-Specific Helpers](#9-hl7-specific-helpers)
-- [10. String Extensions](#10-string-extensions)
+- [10. String Extensions](#10-string-extensions-recommended)
 - [11. Full Working Examples](#11-full-working-examples)
-- [12. Best Practices & Gotchas](#12-best-practices--gotchas)
+- [12. Best Practices & Gotchas](#12-best-practices-gotchas)
 - [13. Quick Cheat Sheet](#13-quick-cheat-sheet)
 
 ---

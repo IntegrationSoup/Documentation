@@ -264,11 +264,11 @@ Whether to attach a client certificate.
 
 ### `AuthenticationCertificateThumbprint`
 
-Thumbprint used when `UseAuthenticationCertificate = true`.
+Client certificate selection when `UseAuthenticationCertificate = true`. A literal thumbprint identifies a specific certificate. In a V5 host workflow, `soup-managed:client` selects the managed client certificate in force for the request.
 
 Important runtime outcome:
 
-- certificate lookup requires machine store availability; missing certificates fail the request.
+- the selected certificate must be available to the host. Selecting a client certificate does not establish trust in the remote HTTPS server.
 
 ### `PreAuthenticate`
 
