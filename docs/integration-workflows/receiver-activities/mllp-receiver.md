@@ -181,7 +181,7 @@ Server certificate thumbprint used when:
 - `UseSsl = true`
 - `UseDefaultSSLCertificate = false`
 
-If no valid certificate can be loaded, listener startup fails.
+A V5 host can select its managed **server** certificate with `soup-managed:server`; a literal thumbprint selects a particular certificate. This identifies the listener to its clients, not the remote client to the receiver. A managed client-authentication reference is not a server certificate. If no valid certificate can be loaded, listener startup fails.
 
 ### `AuthenticationType`
 

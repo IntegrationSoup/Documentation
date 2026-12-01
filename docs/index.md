@@ -64,6 +64,7 @@ Use the navigation menu to explore workflow concepts, activity specifications, v
 
 ## Documentation Entry Points
 
+- [Version 5 beta: editor, workflow host, and first sign-in](version-5/index.md)
 - [Integration Workflows](integration-workflows/index.md)
 - [Receiver Activities](integration-workflows/receiver-activities/index.md)
 - [Sender Activities](integration-workflows/sender-activities/index.md)

@@ -61,17 +61,22 @@ Each **MessageType** has its own path syntax. The most important rule is: **alwa
 ## JSON Paths
 
 ### Syntax
-Integration Soup uses the same style as XML here:
-- Nodes separated by `/`
-- Attributes use `@`
-- Always include the full path from the root
 
-### Examples
-- Value path:  
-  `Patient/Demographics/Name/First`
+Use property names separated by `/`, without a leading slash. For an array, put a **1-based** index after its property name. JSON properties are not XML attributes; a property called `type` is just `type`.
 
-- Attribute-style path:  
-  `Patient/Demographics/Name/@type`
+Given this sample:
+
+```json
+{"patient":{"name":[{"given":"Ada"},{"given":"Mira"}],"type":"sample"}}
+```
+
+| Workflow field path | Value |
+| --- | --- |
+| `patient/name[1]/given` | `Ada` |
+| `patient/name[2]/given` | `Mira` |
+| `patient/type` | `sample` |
+
+In the designer and when authoring workflow bindings via MCP, use the **workflow field path**. A JSON Pointer such as `/patient/name/0/given` identifies a location in JSON using a different, zero-based notation. Do not copy the pointer or a dotted JSONPath into a saved workflow binding.
 
 ### Receiver vs Sender access
 - Receiver value:  

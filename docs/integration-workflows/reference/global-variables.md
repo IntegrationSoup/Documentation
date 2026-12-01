@@ -63,7 +63,7 @@ API values:
 
 ### `AzureVault`
 
-- no local value is stored by Integration Soup
+- the vault-backed value is not written to a local Global Variable value file or database row
 - the host reads the secret from Azure Key Vault using the Global Variable name as the secret name
 - the Azure Vault URL is configured separately on the workflow host
 
@@ -106,7 +106,7 @@ Meaning:
 - `EncryptValue`: whether file/database storage should be written in protected form
 - `HasStoredValue`: whether a local stored value exists
 - `Value`: returned for normal text variables in metadata calls; secure values are not exposed here
-- `Cache`: whether the host should cache the resolved value in memory
+- `Cache`: whether later lookups may reuse the previously resolved host-process value
 
 ## Encryption behavior
 
@@ -127,7 +127,7 @@ Operational implications:
 
 ## Caching behavior
 
-The `Cache` flag controls whether the resolved value is kept in memory after it is first read.
+The `Cache` flag controls **reuse on the next lookup**, not whether the host ever holds the value in memory. In the V5 beta, a successful lookup puts the resolved value in the host's in-memory dictionary even when `Cache = false`. With caching off, the next lookup bypasses the saved entry and reads the backing store again. Do not use this flag as a guarantee that a secret is absent from process memory.
 
 | Storage type | Cache = false | Cache = true |
 |---|---|---|

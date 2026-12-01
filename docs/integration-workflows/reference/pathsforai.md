@@ -51,24 +51,11 @@ Notes I treat as canonical:
 - If indexes are omitted, the **first instance is assumed**.
 - Examples that show explicit segment indexing: `OBX[2]` and `OBX[2]-5.2`. 
 
-### XML/JSON locator grammar
+### XML and JSON field paths
 
-Integration Soup uses a **simplified XPath-like** locator for XML and JSON:
+Both formats use `/` between names and one-based positions in brackets. For XML, `Patient/ID/@type` selects an attribute. For JSON, `patient/name[1]/given` selects the first array item's `given` property. A JSON property named `type` does not need `@`. Use the [JSON field path examples](../paths.md#json-paths) when authoring bindings, including via MCP.
 
-```text
-<xmljson-path> := node ( "/" node )*
-node := NAME [ "[" n "]" ] | "@" ATTRNAME
-```
-
-Canonical traits:
-- Hierarchy uses `/` separators; repeating nodes use `[n]`; attributes use a final node beginning with `@`.
-- Integration Soup explicitly calls this “a simplified XPath expression.”
-- If strict .NET XPath is required, prefix with `xpath:` (usually unnecessary).
-
-XPath grounding (why `@attr` and `[n]` mean what they mean):
-- W3C XPath defines `@` as the attribute abbreviation. citeturn7view1
-- W3C XPath examples interpret `[5]` as selecting the fifth matching node (positional predicate).
-- W3C XPath positions are 1-based in the data model (“position of the first item … is always 1”).
+Do not save dotted JSONPath or zero-based JSON Pointer syntax in place of a workflow field path. XML's optional `xpath:` syntax is not the JSON binding syntax.
 
 ### CSV locator grammar
 
@@ -196,7 +183,8 @@ I include this table so an AI can quickly choose the correct syntax without inve
 | Message type | Canonical locator shape | Key tokens | Index base (canonical) |
 |---|---|---|---|
 | HL7 | `SEG[idx]-FIELD[rep].COMP.SUB` | `-` field, `.` components, `[...]` repeats | Treat as 1-based, first implied when omitted (validate) |
-| XML/JSON | `A/B/C[n]/@attr` | `/` hierarchy, `[n]` position, `@` attribute | 1-based (XPath model) |
+| XML | `A/B/C[n]/@attr` | `/` hierarchy, `[n]` position, `@` attribute | 1-based |
+| JSON | `patient/name[1]/given` | `/` between names, `[n]` for each array position | 1-based |
 | CSV | `[col]` | `[...]` column ordinal | 0-based |
 | SQL result | `[col]` | `[...]` column ordinal | Declared 1-based here, but ambiguous—confirm |
 

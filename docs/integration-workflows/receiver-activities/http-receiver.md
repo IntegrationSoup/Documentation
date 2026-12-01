@@ -157,6 +157,8 @@ Use this when the environment already has a central host process terminating TLS
 
 ## TLS and certificate fields
 
+**V5 Linux host:** A receiver listening on its own port can accept plain HTTP but cannot start its own HTTPS listener. For HTTPS, use the Integration Host service address with HTTPS configured, or terminate TLS at a trusted proxy in front of the plain HTTP listener. Changing a certificate thumbprint on the receiver does not add standalone HTTPS support on Linux.
+
 ### `UseDefaultSSLCertificate`
 
 Selects the certificate source for self-hosted HTTPS.

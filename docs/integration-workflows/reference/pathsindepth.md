@@ -80,25 +80,9 @@ Integration Soup supports automatic encoding when setting values, and the platfo
 
 ### XML and JSON paths
 
-Integration Soup supports a **simplified XPath-like path** for both XML and JSON messages:
+For XML, use slash-separated node names, one-based positions for repeated nodes, and `@` for attributes. For example, `Patient/ID/@type` selects an XML attribute; `breakfast/food[2]/name` selects the second food's name.
 
-* Hierarchy steps separated by `/`
-* Item indexes in square brackets (for repeating nodes / arrays)
-* A final node starting with `@` represents an attribute (or attribute-like node)
-
-The Workflow Designer tutorial explicitly groups **FHIR, XML and JSON** into this simplified XPath model and also notes that if you require strict .NET XPath, you can prefix the expression with `xpath:`.
-
-This matches core XPath conventions—`/` is the path separator, and `@name` is abbreviated syntax for selecting an attribute named `name`.
-
-**Indexing note (XPath convention)**
-Classic XPath is **1-based** for positional predicates (e.g., `para[1]` selects the first `para` child).
-Integration Soup describes its XML/JSON addressing as “simplified XPath,” so you should treat `[1]` as “first” in XML/JSON unless the Binding Tree for your concrete message indicates otherwise.
-
-**Examples (XML/JSON):**
-
-* `Patient/Demographics/Name/First`
-* `Patient/ID/@type`
-* `breakfast/food[2]/name`
+For JSON, use slash-separated **property names** and **one-based** array positions. For example, `patient/name[1]/given` selects the first name's `given` property. JSON Pointer and dotted JSONPath are not the saved workflow field path. See [JSON binding examples](../paths.md#json-paths).
 
 **Mapping between HL7 and XML demonstrates the dual syntax**
 In the HL7→XML tutorial transcript, mapping `PID-5.2` into an XML “First Name” field is described as producing HL7 syntax on one side and XPath representing the destination XML on the other.

@@ -10,17 +10,17 @@ Everything you need to read, create, modify, and route messages using `IWorkflow
 
 ## Table of Contents
 - [1. Overview](#1-overview)
-- [2. IWorkflowInstance – The Workflow Container](#2-iworkflowinstance--the-workflow-container)
-- [3. IActivityInstance – One Executed Activity](#3-iactivityinstance--one-executed-activity)
+- [2. IWorkflowInstance – The Workflow Container](#2-iworkflowinstance-the-workflow-container)
+- [3. IActivityInstance – One Executed Activity](#3-iactivityinstance-one-executed-activity)
 - [4. Accessing Them in Code Transformers](#4-accessing-them-in-code-transformers)
-- [5. Full Property & Method Reference – IWorkflowInstance](#5-full-property--method-reference--iworkflowinstance)
-- [6. Full Property & Method Reference – IActivityInstance](#6-full-property--method-reference--iactivityinstance)
-- [7. Working with Messages – The Core Focus](#7-working-with-messages--the-core-focus)
+- [5. Full Property & Method Reference – IWorkflowInstance](#5-full-property-method-reference-iworkflowinstance-message-focused)
+- [6. Full Property & Method Reference – IActivityInstance](#6-full-property-method-reference-iactivityinstance)
+- [7. Working with Messages – The Core Focus](#7-working-with-messages-the-core-focus)
 - [8. Variables (Message Manipulation Companion)](#8-variables-message-manipulation-companion)
-- [9. Activity Lookup & Navigation](#9-activity-lookup--navigation)
+- [9. Activity Lookup & Navigation](#9-activity-lookup-navigation)
 - [10. Creating New Messages](#10-creating-new-messages)
 - [11. Real-World Message Examples](#11-real-world-message-examples)
-- [12. Best Practices & Gotchas](#12-best-practices--gotchas)
+- [12. Best Practices & Gotchas](#12-best-practices-gotchas)
 - [13. Quick Cheat Sheet](#13-quick-cheat-sheet)
 
 ---
