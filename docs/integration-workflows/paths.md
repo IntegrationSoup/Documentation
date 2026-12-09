@@ -40,7 +40,8 @@ Each **MessageType** has its own path syntax. The most important rule is: **alwa
 ### Syntax
 - Nodes separated by `/`
 - Attributes use `@`
-- Always include the full path from the root
+- Always include the full path from the root.
+- Prefix an XML expression with `xpath:` to use standard .NET XPath instead of the default workflow path syntax.
 
 ### Examples
 - Element path:  
@@ -60,18 +61,25 @@ Each **MessageType** has its own path syntax. The most important rule is: **alwa
 
 ## JSON Paths
 
+The Version 4 and Version 5 workflow engines use the same JSON field path syntax shown below.
+
 ### Syntax
-Integration Soup uses the same style as XML here:
-- Nodes separated by `/`
-- Attributes use `@`
-- Always include the full path from the root
 
-### Examples
-- Value path:  
-  `Patient/Demographics/Name/First`
+Use property names separated by `/`, without a leading slash. For an array, put a **1-based** index after its property name. Write a JSON property name as it appears in the message, such as `type`.
 
-- Attribute-style path:  
-  `Patient/Demographics/Name/@type`
+Given this sample:
+
+```json
+{"patient":{"name":[{"given":"Ada"},{"given":"Mira"}],"type":"sample"}}
+```
+
+| Workflow field path | Value |
+| --- | --- |
+| `patient/name[1]/given` | `Ada` |
+| `patient/name[2]/given` | `Mira` |
+| `patient/type` | `sample` |
+
+Use the **workflow field path** for saved bindings in both versions, including when authoring workflows via MCP in Version 5. A JSON Pointer such as `/patient/name/0/given` identifies a location in JSON using a different, zero-based notation. Save the slash-separated workflow field path shown in the first column.
 
 ### Receiver vs Sender access
 - Receiver value:  

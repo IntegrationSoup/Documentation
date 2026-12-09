@@ -453,11 +453,11 @@ Attach a client certificate to the outbound request.
 
 ### `AuthenticationCertificateThumbprint`
 
-Thumbprint of the client certificate to use.
+Selects the client certificate for outbound SOAP. A V5 host workflow can use `soup-managed:client` to present the host-managed client certificate, or a literal thumbprint to select a particular certificate.
 
 Runtime impact:
 
-- the runtime looks in the Windows `LocalMachine\My` certificate store
+- for a literal thumbprint, the sender looks in the local machine Personal (`My`) certificate store; the managed reference is resolved by the host service instead
 - if the certificate cannot be found, sending fails with a certificate-not-found error
 
 Editor crossover:

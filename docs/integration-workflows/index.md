@@ -8,6 +8,7 @@ Integration Soup uses the term workflow for the end-to-end integration definitio
 
 ## Core Concepts
 
+- [Version 5 beta: editor, workflow host, and first sign-in](../version-5/index.md)
 - [Variables](variables.md)
 - [Paths](paths.md)
 - [Paths For AI](reference/pathsforai.md)

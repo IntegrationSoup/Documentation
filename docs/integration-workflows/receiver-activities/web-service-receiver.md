@@ -1,4 +1,9 @@
-**Web Service Receiver (WebServiceReceiverSetting)**
+# Web Service Receiver (WCF)
+
+!!! warning "Version 5 compatibility"
+    The V5 host can display a saved WCF receiver workflow but cannot create, import, or run it. Its saved settings do not start a SOAP listener. For an existing integration that must keep its SOAP endpoint, keep that receiver on Integration Host 4.0 and forward its messages to V5 using a supported [HTTP](http-receiver.md) or [MLLP](mllp-receiver.md) receiver. Test the forwarding workflow before changing your production endpoint.
+
+    The fields and operating model below describe the legacy receiver. The restriction does **not** apply to the outbound [Web Service Sender](../sender-activities/web-service-sender.md).
 
 ## What this setting controls
 

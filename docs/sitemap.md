@@ -1,9 +1,9 @@
 # Documentation Sitemap
 
-Last updated: 2026-08-02
-
 ## Root
 
+- [Version 5 beta: editor, workflow host, and first sign-in](version-5/index.md)
+- [Working with messages in the HL7 Soup editor](version-5/message-editor.md)
 - [Documentation Home](index.md)
 - [Integration Workflows Home](integration-workflows/index.md)
 

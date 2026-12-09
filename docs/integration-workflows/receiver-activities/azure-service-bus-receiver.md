@@ -85,10 +85,18 @@ Behavior:
 
 Used only when `ReceiveMode = PeekLock`.
 
-Behavior after workflow failure:
+When processing messages from the main queue or subscription fails:
 
 - `false`: abandon the message
-- `true`: dead-letter the message
+- `true`: move the message to the dead-letter subqueue
+
+### Sessions, dead-letter input, and lock renewal (V5)
+
+| Field | How it affects the receiver |
+| --- | --- |
+| `SessionMode` | `0` = None (default); `1` = Specified, which requires a `SessionId`; `2` = Next, which accepts an available session. Select a session mode for a session-enabled queue or subscription. |
+| `ReceiveDeadLetterMessages` | Read the dead-letter subqueue instead of the main queue or subscription. Default: `false`. Set `SessionMode` to `None` for dead-letter input. See [Version 5 dead-letter settlement](#version-5-dead-letter-settlement) for what happens on failure. |
+| `MaxLockRenewalSeconds` | With `PeekLock`, allow renewal during processing for up to this many seconds. Range: 0–3600; 0 (default) disables renewal. Configure processing timeouts separately. |
 
 ### `PrefetchCount`
 
@@ -154,10 +162,12 @@ Variable-name behavior:
 - letters, digits, and `_` are preserved
 - other characters are converted to `_`
 
-Important design-time behavior:
+Design-time behavior:
 
-- these dynamic variables are **not** listed in the binding tree, because their names depend on the message that actually arrives
-- only the fixed Service Bus variables are listed in the binding tree
+- **Version 4:** Dynamic application-property variables are created when a message arrives. The binding tree lists the fixed variables, not the names of dynamic properties.
+- **Version 5:** Add known property names to `ExpectedApplicationProperties` to offer them in the binding tree alongside the fixed variables. For example, declare `EventType` to offer `ServiceBusAppEventType`.
+
+In both versions, the broker supplies the values at run time. In Version 5, properties you did not declare are also available when a message supplies them.
 
 ## Message settlement
 
@@ -165,7 +175,11 @@ Important design-time behavior:
 
 - success: complete the message
 - workflow error with `DeadLetterOnError = false`: abandon the message
-- workflow error with `DeadLetterOnError = true`: dead-letter the message
+- workflow error on the main queue or subscription with `DeadLetterOnError = true`: move the message to the dead-letter subqueue
+
+### Version 5 dead-letter settlement
+
+When `ReceiveDeadLetterMessages` is enabled with `PeekLock`, successful processing completes the message. On failure the receiver abandons it, regardless of `DeadLetterOnError`.
 
 ### `ReceiveAndDelete`
 
@@ -186,7 +200,7 @@ New `AzureServiceBusReceiverSetting` defaults:
 ## Pitfalls and hidden outcomes
 
 - `ConnectionString`, `EntityName`, and sometimes `SubscriptionName` are startup settings, not per-message values.
-- Dynamic Service Bus application-property variable names are only known when a message arrives.
+- If a workflow depends on an application property, handle messages where it is missing.
 - Most real business data should come from the inbound message body. Service Bus application properties are best treated as transport metadata.
 - `ReceiveAndDelete` removes the safety net of retry, abandon, and dead-letter handling.
 
