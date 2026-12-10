@@ -12,6 +12,8 @@ Choose the package for the product and platform you are testing. The editor has 
 
 For local versus remote editor sessions, message filtering, highlighting, and validation, see [Working with messages in the HL7 Soup editor](message-editor.md).
 
+To see a sender's outbound message while you edit its transformer rows, see [Transformers: the destination message beside the rows](transformers-destination-message.md).
+
 ## Install the desktop editor
 
 - **Windows:** Use the desktop setup EXE if you are unsure whether Microsoft Edge WebView2 is installed. The EXE can install WebView2 and needs internet access if it is missing. The standalone desktop MSI expects WebView2 to be present. The classic editor keeps its own installation.
