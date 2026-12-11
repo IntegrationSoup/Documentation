@@ -11,7 +11,7 @@ With **Transformers** open on a sender that has a message template, the **Bindin
 - **Destination Message:** the name and message type of the sender.
 - **Message Template (outbound):** the sender's message template. It is the same template shown on the **Details** tab, so a change made here appears on **Details** too, and **Undo** reverses it in either place.
 - **Result:** the message the template and the transformer rows produce for the current sample. Open **transformer results** under it to see each row.
-- **Source:** a folded line at the bottom. Open it to see the source message instead.
+- **Source:** a folded line at the bottom. Open it to see the source message below the Result.
 
 Receivers, database senders, and senders without a message template show the source message in the **Binding** tab.
 
