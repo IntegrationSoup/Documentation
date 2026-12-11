@@ -4,6 +4,7 @@
 
 - [Version 5 beta: editor, workflow host, and first sign-in](version-5/index.md)
 - [Working with messages in the HL7 Soup editor](version-5/message-editor.md)
+- [Transformers: the destination message beside the rows](version-5/transformers-destination-message.md)
 - [Documentation Home](index.md)
 - [Integration Workflows Home](integration-workflows/index.md)
 
