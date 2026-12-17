@@ -43,7 +43,7 @@ Press **Import** to add it, or **Not now** to forget it and go to the **Workflow
 
 An imported workflow is never started by itself. After **Import**, the **Workflows** page opens with the workflow selected.
 
-If the server still needs its license, its security setup, or a sign-in, those pages come first. The workflow waits in the browser tab, and an administrator returns to **Import this workflow?** when they are done.
+If the server needs its license, its security setup, or a sign-in, those pages come first. The workflow waits in the browser tab, and an administrator returns to **Import this workflow?** when they are done.
 
 ## The four steps
 

@@ -137,7 +137,7 @@ The footer says how many things are left: "1 thing to set", "3 things to set", "
 - **Check again** asks the server to check every line again. While it runs, the footer says "Checking again…" and the old lines stay until the new answer comes.
 - **Start** starts the workflow, as the **Start** in the workflow's header does. It stays off while any line is crossed, while the check is running, and until the first answer has come. The header's **Start**, **Edit** and **More** are unaffected by the list.
 
-The whole answer comes within about 10 seconds. A line still unanswered then gets a dash, such as "could not be checked in time" or "The database did not answer in time". If no answer can be had, the list says "The check could not be made." and offers **Check again**. The header's **Start** works as usual.
+The whole answer comes within about 10 seconds. A line with no answer by then gets a dash, such as "could not be checked in time" or "The database did not answer in time". If no answer can be had, the list says "The check could not be made." and offers **Check again**. The header's **Start** works as usual.
 
 The list goes away once the workflow is running or has taken a message.
 
