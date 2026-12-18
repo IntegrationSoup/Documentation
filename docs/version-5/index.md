@@ -24,7 +24,8 @@ To see a sender's outbound message while you edit its transformer rows, see [Tra
 
 1. On a new Windows host installation, open `http://localhost:22000` **on the host computer**. If the host already has an address configured, use that address, including its scheme and port. When connecting from another computer, use the host’s configured network address.
 2. If **Set up security** appears, follow the options shown for that server. If it asks for a one-time setup or recovery code, use a code issued for that server. **Sign in** on an already configured server uses the methods its administrator has enabled.
-3. Open **Integration Workflows** and choose the workflow you intend to edit. If you use multiple servers, check the selected server before changing a workflow.
+3. If **License required** appears on a new server, enter your license number, or [request a 30-day free trial](free-trial.md) from the same page.
+4. Open **Integration Workflows** and choose the workflow you intend to edit. If you use multiple servers, check the selected server before changing a workflow.
 
 ### Where to find things
 
