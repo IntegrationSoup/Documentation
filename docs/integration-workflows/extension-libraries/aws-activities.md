@@ -1,15 +1,27 @@
 # AWS Activities
 
-The AWS Activities Extension Library adds the **AWS S3 Upload** activity to Integration Soup.
+The AWS Activities Extension Library adds Amazon S3, SQS and SNS activities to Integration Soup:
 
-Use it to archive messages, store exports or file content, or hand workflow output to downstream AWS-based processes.
+- **AWS S3 Upload**, **AWS S3 Download**, **AWS S3 List** and **AWS S3 Delete**
+- **AWS SQS Send**, **AWS SQS Receive**, **AWS SQS Acknowledge** and **AWS SQS Release**
+- **AWS SNS Publish**
+
+Use them to archive messages and files in S3, pick up files that other systems drop into a bucket, and send or receive messages through SQS queues and SNS topics.
 
 ## Download
 
 - [IntegrationSoup.AwsActivities.msi](https://www.integrationsoup.com/downloads/CustomActivities/IntegrationSoup.AwsActivities.msi)
 - [Website tutorial page](https://www.integrationsoup.com/ExtensionLibraries/AwsActivities.html)
 
-## Using it in a workflow
+## Prerequisites
+
+- Integration Soup or Integration Host on Windows, with .NET Framework 4.8 or later
+- An AWS access key whose policy allows the operations you use (for example `s3:PutObject`, `s3:GetObject`, `s3:ListBucket`, `s3:DeleteObject`, `sqs:SendMessage`, `sqs:ReceiveMessage`, `sqs:DeleteMessage`, `sqs:ChangeMessageVisibility`, `sns:Publish`)
+- Network access from the Integration Soup server to the AWS endpoints for your region
+
+The installer adds the activity DLL to each product's `Custom Libraries` folder and a persistent out-of-process runner under Integration Host Server. The runner uses the AWS SDK for .NET version 4. Every activity uses the same **Region**, **Access Key ID** and **Secret Access Key** settings, and the designer masks the Secret Access Key.
+
+## AWS S3 Upload
 
 1. Install the MSI on the Integration Soup server.
 2. Restart the Integration Soup service if needed.
@@ -17,35 +29,35 @@ Use it to archive messages, store exports or file content, or hand workflow outp
 4. In the activity message template, use **Insert Activity Message** to bring in the content from the receiver or earlier activity.
 5. Fill in the AWS parameter fields below. For reused settings such as credentials or region, insert workflow or global variables.
 
-## Parameters
+### Parameters
 
-### Bucket Name
+#### Bucket Name
 
 Enter the destination bucket name, for example `integration-archive`.
 
-### File Name
+#### File Name
 
 Enter the S3 object key to create, for example:
 
 - `adt/2026/03/20/ADT_A01_120000.hl7`
 - `exports/patients/patient-export.json`
 
-### Region
+#### Region
 
 Enter the AWS region in system-name format, for example:
 
 - `us-west-1`
 - `ap-southeast-2`
 
-### Access Key ID
+#### Access Key ID
 
 Enter the AWS access key ID used for the upload.
 
-### Secret Access Key
+#### Secret Access Key
 
 Enter the matching secret access key.
 
-## Activity message
+### Activity message
 
 Place the content you want stored in S3 into the activity message.
 
@@ -61,9 +73,84 @@ Typical examples:
 
 Text-based message types are uploaded as UTF-8 bytes. Binary and DICOM messages upload their underlying file bytes.
 
-## Response message
+### Response message
 
 The response message is a **Text** message confirming the upload succeeded.
+
+## AWS S3 Download
+
+**AWS S3 Download** reads one object. It needs no input message.
+
+- **Bucket Name** and **File Name** (the object key) name the object exactly.
+- **Version ID** (optional) reads that version of the object.
+- **Expected ETag** (optional) fails the step if the object has changed since you listed or last read it.
+- **Maximum Download MB** defaults to 8 and accepts 1 to 8. Larger objects fail the step.
+
+A Binary or DICOM response keeps the file bytes. A Text, HL7 or JSON response must be valid UTF-8; invalid bytes fail the step rather than being replaced. Variables give **S3 Metadata** (JSON), **S3 ETag**, **S3 Version ID**, **S3 Content Type** and **S3 Size**.
+
+## AWS S3 List
+
+**AWS S3 List** returns one page of objects as JSON:
+
+```json
+{"bucket":"integration-inbox","objects":[{"name":"inbound/a.hl7","size":412,"lastModifiedUtc":"2026-12-01T03:04:05.0000000Z","etag":"\"9b2c...\""}],"nextToken":"...","isTruncated":true}
+```
+
+- **Prefix** (optional) lists only keys that start with it, for example `inbound/`.
+- **Page Size** accepts 1 to 1000 (default 100).
+- To read the next page, put the previous `nextToken` in **Continuation Token**, with the same bucket and prefix. Stop when it is empty. **S3 Next Token** gives the same token as a variable.
+
+A listing is not a snapshot across pages, and the step keeps no checkpoint of what it has seen.
+
+## AWS S3 Delete
+
+**AWS S3 Delete** deletes the exact key given. Place it after the steps that need the object, so a failure earlier in the workflow leaves the object in place.
+
+Give the **Version ID** from Download to delete exactly the version you read. Without it, the current key is deleted; in a versioned bucket S3 adds a delete marker. Download and List never delete.
+
+### A simple S3 inbox
+
+List one page, download each key with **Expected ETag**, do the work, and then delete the version you read. Keep any checkpoint in the workflow's own storage.
+
+## AWS SQS Send and AWS SNS Publish
+
+**AWS SQS Send** sends the activity message to **Queue URL** and returns JSON with the message ID, sequence number and body MD5. **SQS Message ID** gives the ID as a variable. A FIFO queue needs **Message Group ID**; give **Message Deduplication ID** unless the queue has content-based deduplication.
+
+**AWS SNS Publish** publishes the activity message to **Topic ARN** and returns JSON with the message ID and sequence number. **SNS Message ID** gives the ID. **Subject** is optional, and the FIFO settings work as for SQS.
+
+Both accept **Message Attributes JSON**, with at most ten uniquely named attributes:
+
+```json
+{"kind":{"DataType":"String","StringValue":"HL7"},"bytes":{"DataType":"Binary","BinaryValue":"AP8="}}
+```
+
+Use `StringValue` for String and Number attributes, and a base64 `BinaryValue` for Binary ones.
+
+Type the Queue URL or Topic ARN; the designer does not load a list of queues or topics.
+
+## AWS SQS Receive
+
+**AWS SQS Receive** receives at most one message each time it runs. It is a workflow step, not a receiver that polls on its own: run it from a timer or another trigger.
+
+- **Wait Seconds** accepts 0 to 20 (default 0) for long polling.
+- When there is no message, the response is empty and **SQS Found** is `False`.
+- A received message becomes the response, and variables give **SQS Found**, **SQS Message ID**, **SQS Receipt Handle**, **SQS Delivery Count**, **SQS Visibility Until UTC**, **SQS Renewal Until UTC** and **SQS Metadata** (system and message attributes as JSON).
+- **Visibility Seconds** accepts 30 to 43200 (default 120). **Maximum Renewal Seconds** accepts 0 to 43200 (default 3600); 0 turns renewal off. While the workflow works on the message, the runner renews its visibility up to that limit and never beyond SQS's 12-hour limit.
+
+### Settling a received message
+
+With **Settlement Mode** set to **Workflow Success** (the default), the message is deleted when the workflow run that received it succeeds. When the run fails or rolls back, renewal stops and the message reappears after its visibility ends. Nothing is deleted or retried automatically.
+
+Activity and response queue workflows have no success or rollback point, so set **Settlement Mode** to **Explicit** there. Receive then also gives **SQS Receipt Token**:
+
+- **AWS SQS Acknowledge** with that token deletes the message. Place it after all the work has succeeded, and check **SQS Found** is `True` first.
+- **AWS SQS Release** with that token stops renewal, and the message reappears when its visibility ends.
+
+A token works only until it is acknowledged, released or expires, or the Integration Soup service stops. If visibility has ended, or a renewal's result is unknown, settlement fails and nothing is deleted. SQS can deliver a message more than once, so the work that follows must cope with duplicates.
+
+## Retries and timeouts
+
+The Download, List, Delete, SQS and SNS steps make one request each and never retry automatically. A send, delete or renewal that times out may still have happened; check before you repeat it by hand.
 
 ## Typical uses
 
@@ -71,3 +158,6 @@ The response message is a **Text** message confirming the upload succeeded.
 - Publishing message exports, XML, JSON, or text reports into AWS
 - Storing documents, binary exports, or DICOM files in S3
 - Handing workflow output to downstream systems that already expect data in S3
+- Picking up files that partners or other systems drop into an S3 bucket
+- Feeding HL7 or JSON into SQS queues for other services, or reading work from a queue
+- Notifying subscribers through an SNS topic when a workflow finishes
