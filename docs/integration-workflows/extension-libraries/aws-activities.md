@@ -139,7 +139,7 @@ Type the Queue URL or Topic ARN; the designer does not load a list of queues or 
 
 ### Settling a received message
 
-With **Settlement Mode** set to **Workflow Success** (the default), the message is deleted when the workflow run that received it succeeds. When the run fails or rolls back, renewal stops and the message reappears after its visibility ends. Nothing is deleted or retried automatically.
+With **Settlement Mode** set to **On Success** (the default), the message is deleted when the workflow run that received it succeeds. When the run fails or rolls back, renewal stops and the message reappears after its visibility ends. Nothing is deleted or retried automatically.
 
 Activity and response queue workflows have no success or rollback point, so set **Settlement Mode** to **Explicit** there. Receive then also gives **SQS Receipt Token**:
 
