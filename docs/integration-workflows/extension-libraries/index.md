@@ -15,6 +15,7 @@ These extensions are distributed as MSI installers and are documented here as pr
 - [ZIP Activities](zip-activities.md)
 - [Validate HL7 Transformer](validate-hl7-transformer.md)
 - [HL7 Value Transformers](hl7-value-transformers.md)
+- [Anonymize HL7](anonymize-hl7.md)
 
 ## Download installers
 
@@ -33,12 +34,13 @@ Direct MSI links:
 - [IntegrationSoup.ZipActivities.msi](https://www.integrationsoup.com/downloads/CustomActivities/IntegrationSoup.ZipActivities.msi)
 - [IntegrationSoup.ValidateHl7Transformer.msi](https://www.integrationsoup.com/downloads/CustomActivities/IntegrationSoup.ValidateHl7Transformer.msi)
 - [IntegrationSoup.HL7ValueTransformers.msi](https://www.integrationsoup.com/downloads/CustomActivities/IntegrationSoup.HL7ValueTransformers.msi)
+- [IntegrationSoup.AnonymizeHl7Activities.msi](https://www.integrationsoup.com/downloads/CustomActivities/IntegrationSoup.AnonymizeHl7Activities.msi)
 
 ## .NET Framework prerequisite
 
 The bridge-enabled Extension Library installers require **Microsoft .NET Framework 4.8 or later** on each
-computer where their MSI is installed. This applies to all ten packages, including
-HL7 Value Transformers and Validate HL7 Transformer, because installation uses a
+computer where their MSI is installed. This applies to every package, including
+HL7 Value Transformers, Validate HL7 Transformer and Anonymize HL7, because installation uses a
 shared helper built for .NET Framework 4.8. .NET Framework 4.8.1 also satisfies this
 requirement; .NET Framework 4.7.2 does not.
 
@@ -59,7 +61,7 @@ A release value of **528040 or higher** meets the requirement. The value
 **461814** identifies .NET Framework 4.7.2 and requires an update. See
 [Microsoft's framework detection guidance](https://learn.microsoft.com/en-us/dotnet/framework/install/how-to-determine-which-versions-are-installed).
 
-The HL7 validation runner additionally requires the [Microsoft .NET 10 Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Its installer reports a missing runtime before a new installation or upgrade.
+The HL7 validation runner and the Anonymize HL7 runner additionally require the [Microsoft .NET 10 Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Their installers report a missing runtime before a new installation or upgrade.
 
 ## Installation errors
 
