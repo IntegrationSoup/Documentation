@@ -15,6 +15,13 @@
 - [Variables](integration-workflows/variables.md)
 - [Paths](integration-workflows/paths.md)
 
+## FHIR
+
+- [FHIR in Integration Soup](integration-workflows/fhir/index.md)
+- [FHIR fields and codes](integration-workflows/fhir/fields-and-codes.md)
+- [Check FHIR messages](integration-workflows/fhir/checking.md)
+- [Sign in to a FHIR server with SMART](integration-workflows/fhir/smart-sign-in.md)
+
 ## Workflow API
 
 - [API Index](integration-workflows/api/index.md)
@@ -56,6 +63,7 @@
 
 - [Receiver Activities Index](integration-workflows/receiver-activities/index.md)
 - [HTTP Receiver](integration-workflows/receiver-activities/http-receiver.md)
+- [FHIR Receiver](integration-workflows/receiver-activities/fhir-receiver.md)
 - [Web Service Receiver](integration-workflows/receiver-activities/web-service-receiver.md)
 - [MLLP Receiver](integration-workflows/receiver-activities/mllp-receiver.md)
 - [Directory Scan Receiver](integration-workflows/receiver-activities/directory-scan-receiver.md)
@@ -70,6 +78,7 @@
 - [File Writer](integration-workflows/sender-activities/file-writer.md)
 - [Database Query](integration-workflows/sender-activities/database-query.md)
 - [HTTP Sender](integration-workflows/sender-activities/http-sender.md)
+- [FHIR Sender](integration-workflows/sender-activities/fhir-sender.md)
 - [Azure Service Bus Sender (Azure extension)](integration-workflows/sender-activities/azure-service-bus-sender.md)
 - [MLLP Sender](integration-workflows/sender-activities/mllp-sender.md)
 - [Web Service Sender](integration-workflows/sender-activities/web-service-sender.md)

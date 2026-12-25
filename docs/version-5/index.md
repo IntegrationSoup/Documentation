@@ -14,6 +14,8 @@ For local versus remote editor sessions, message filtering, highlighting, and va
 
 To see a sender's outbound message while you edit its transformer rows, see [Transformers: the destination message beside the rows](transformers-destination-message.md).
 
+To exchange records with an EHR or another FHIR server, see [FHIR in Integration Soup](../integration-workflows/fhir/index.md).
+
 To bring in a workflow you made in the online designer, see [Bring in a workflow made in the online designer](get-my-workflow.md). Before a workflow's first Start, the Workflows page checks what it needs from the server; see [Before you start: the ready check](ready-check.md).
 
 ## Install the desktop editor

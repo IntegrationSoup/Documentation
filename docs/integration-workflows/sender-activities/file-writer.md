@@ -114,6 +114,7 @@ Critical behavior:
 Editor allows:
 
 - `1` = `HL7`
+- `3` = `FHIR`
 - `4` = `XML`
 - `5` = `CSV`
 - `11` = `JSON`

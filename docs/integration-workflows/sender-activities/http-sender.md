@@ -244,15 +244,25 @@ JSON enum values:
 
 - `0` = `BasicAuthenticationHeader`
 - `1` = `RequestBody`
+- `2` = `SignedKey`
 
 Behavior:
 
 - `BasicAuthenticationHeader`: token request uses `Authorization: Basic ...`
 - `RequestBody`: token request sends `client_id` and `client_secret` in the form body
+- `SignedKey`: token request sends a statement that is signed with a private key (SMART Backend Services, `private_key_jwt`). `ClientSecret` is not used. See [Sign in to a FHIR server with SMART](../fhir/smart-sign-in.md).
 
 Important runtime outcome:
 
 - this affects the token request only, not the activity message body
+
+#### `SigningKey`, `SigningKeyId`, `KeySetAddress`
+
+Used when `ClientAuthenticationStyle = SignedKey`.
+
+- `SigningKey`: `soup-managed:signing` or empty for the server's own key, or the thumbprint of a certificate with a private key
+- `SigningKeyId`: the name of the key (`kid`). Empty makes it from the key.
+- `KeySetAddress`: the address where the public key is published (`jku`). Empty sends none.
 
 #### `ExpirySkewSeconds`
 
@@ -348,6 +358,7 @@ Useful JSON enum values:
 For this sender, the editor allows:
 
 - `1` = `HL7`
+- `3` = `FHIR`
 - `4` = `XML`
 - `5` = `CSV`
 - `11` = `JSON`
@@ -525,6 +536,8 @@ New `HttpSenderSetting` defaults:
 ```
 
 ### OAuth 2.0 client-credentials example
+
+This one sends a FHIR record as plain JSON. The [FHIR Sender](fhir-sender.md) builds the request, asks for the right scope, and checks the message by itself.
 
 ```json
 {

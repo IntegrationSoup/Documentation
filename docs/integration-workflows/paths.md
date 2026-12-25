@@ -90,6 +90,24 @@ Use the **workflow field path** for saved bindings in both versions, including w
 
 ---
 
+## FHIR Paths
+
+A FHIR message uses the syntax of JSON paths, in JSON and in XML. Words in brackets can also choose an item by what it is, and a record of a bundle starts with its kind.
+
+### Examples
+- `Patient/name/family`  
+  The family name of the patient in a bundle
+
+- `Patient/identifier[MR]/value`  
+  The medical record number, wherever it stands in the list
+
+- `Observation[8867-4]/valueQuantity/value`  
+  The value of the result with the LOINC code 8867-4
+
+See [FHIR fields and codes](fhir/fields-and-codes.md) for all of the syntax.
+
+---
+
 ## CSV Paths
 
 ### Syntax
