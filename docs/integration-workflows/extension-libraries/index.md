@@ -65,6 +65,17 @@ The HL7 validation runner additionally requires the [Microsoft .NET 10 Runtime (
 
 Interactive installers display errors and an Installation failed screen with the diagnostic log location. Verbose MSI logging is automatic: logs normally appear as MSI*.log in the installing account's temporary folder. Send the log to support if setup fails. Quiet deployments return an error code and write a log without showing dialogs. If Windows cannot open the MSI file, package-defined logging cannot start.
 
+### Upgrade, repair or remove an extension in version 5
+
+A version 5 Host keeps extension runners open while it works, so setup does not change an installed extension while the Host is running. Plan a short maintenance window, then:
+
+1. In Windows Services, stop **Integration Soup Host Service**.
+2. Close any open Integration Soup Designer.
+3. Run the installer, or remove the extension in Windows Settings.
+4. Start **Integration Soup Host Service** again.
+
+If the Host is still running, setup stops and changes nothing. An extension that is not installed yet can be added while the Host is running. If the installation of a new extension fails while the Host is running, download the current installer and try again.
+
 ## General installation flow
 
 1. Run the MSI on the Integration Soup server.
