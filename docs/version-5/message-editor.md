@@ -2,6 +2,8 @@
 
 Use the HL7 Soup editor to inspect messages and narrow a document to the ones you need. A filter in the editor changes the message list. To filter messages in an Integration Soup workflow, configure a filter in the workflow itself.
 
+FHIR records and CDA documents open in windows of their own: see [HL7 Soup Inferno and HL7 Soup on Record](../hl7-soup/index.md).
+
 ## Choose where the editor connects
 
 Open **Desktop connection settings**. On Windows, press **Alt+Space** and choose that menu item. Select **Self-hosted on this computer** to use the desktop app’s local editor backend. Multiple windows can share that backend. To use a server, select **Connect to an Integration Soup server**. On Linux the option is labeled **Connect directly to an Integration Soup server**. Apply the setting before opening a new window for your document. To run ordinary background integration workflows, use the [workflow host](index.md#open-the-workflow-host).
