@@ -265,6 +265,8 @@ Important behavior:
 
 - The request body is always read from the HTTP stream as text before message creation.
 - `Binary` affects Integration Soup message handling and response writing, but inbound capture is not raw-byte safe.
+- `FHIR` messages are checked first. One with errors is refused: the integration does not run for it, the message log has the reason, and the caller gets the list of problems (an OperationOutcome) with the status 422, or 400 if it is not FHIR or its structure is wrong. See [Check FHIR messages](../fhir/checking.md).
+- With `FHIR`, the status also says when the integration rejects a message (422) or has an error with it (500). The other message types say that only in the response itself, with the status 200.
 
 ### `MessageTypeOptions`
 
@@ -385,7 +387,7 @@ This is the normal HTTP receiver mode.
 
 ### `ReturnNoResponse`
 
-When `true`, the receiver returns an empty response body instead of returning the workflow response message.
+When `true`, the receiver returns an empty response body instead of returning the workflow response message. A FHIR message that is refused is answered all the same, so that its sender does not take it for received.
 
 This is advanced JSON-only behavior for HTTP receiver. The current HTTP receiver dialog does not expose it and will revert it if the setting is opened and saved in the UI.
 
