@@ -37,7 +37,7 @@ Direct MSI links:
 ## .NET Framework prerequisite
 
 The bridge-enabled Extension Library installers require **Microsoft .NET Framework 4.8 or later** on each
-computer where their MSI is installed. This applies to all ten packages, including
+computer where their MSI is installed. This applies to every package, including
 HL7 Value Transformers and Validate HL7 Transformer, because installation uses a
 shared helper built for .NET Framework 4.8. .NET Framework 4.8.1 also satisfies this
 requirement; .NET Framework 4.7.2 does not.
@@ -64,6 +64,17 @@ The HL7 validation runner additionally requires the [Microsoft .NET 10 Runtime (
 ## Installation errors
 
 Interactive installers display errors and an Installation failed screen with the diagnostic log location. Verbose MSI logging is automatic: logs normally appear as MSI*.log in the installing account's temporary folder. Send the log to support if setup fails. Quiet deployments return an error code and write a log without showing dialogs. If Windows cannot open the MSI file, package-defined logging cannot start.
+
+### Upgrade, repair or remove an extension in version 5
+
+A version 5 Host keeps extension runners open while it works, so setup does not change an installed extension while the Host is running. Plan a short maintenance window, then:
+
+1. In Windows Services, stop **Integration Soup Host Service**.
+2. Close any open Integration Soup Designer.
+3. Run the installer, or remove the extension in Windows Settings.
+4. Start **Integration Soup Host Service** again.
+
+If the Host is still running, setup stops and changes nothing. An extension that is not installed yet can be added while the Host is running. If the installation of a new extension fails while the Host is running, download the current installer and try again.
 
 ## General installation flow
 
