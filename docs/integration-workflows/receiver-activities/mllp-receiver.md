@@ -224,6 +224,7 @@ Defines how the de-framed payload is interpreted inside Integration Soup and how
 For `MLLPReceiverSetting`, the message types exposed by the current UI are:
 
 - `1` = `HL7`
+- `3` = `FHIR`
 - `4` = `XML`
 - `5` = `CSV`
 - `11` = `JSON`

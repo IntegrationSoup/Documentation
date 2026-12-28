@@ -20,6 +20,13 @@ Integration Soup uses the term workflow for the end-to-end integration definitio
 - [Sender Activities](sender-activities/index.md)
 - [Extension Libraries](extension-libraries/index.md)
 
+## FHIR
+
+- [FHIR in Integration Soup](fhir/index.md)
+- [FHIR fields and codes](fhir/fields-and-codes.md)
+- [Check FHIR messages](fhir/checking.md)
+- [Sign in to a FHIR server with SMART](fhir/smart-sign-in.md)
+
 ## Source Control and Deployment
 
 - [Workflow Source Control and Deployment](source-control/index.md)

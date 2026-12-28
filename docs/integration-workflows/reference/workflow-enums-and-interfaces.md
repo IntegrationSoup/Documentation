@@ -20,6 +20,7 @@ These values describe the message object created/used by the activity.
 |---|---|---|
 | `0` | `Unknown` | Placeholder/default in inherited response fields. |
 | `1` | `HL7V2` (`HL7`) | HL7 v2 payloads and ACK-driven workflows. |
+| `3` | `FHIR` | FHIR R4 payloads in JSON or XML, with FHIR path access. |
 | `4` | `XML` | XML payload parsing and XML path access. |
 | `5` | `CSV` | CSV row/message payloads. |
 | `6` | `SQL` | SQL text in Database Query sender `MessageTemplate`. |
@@ -34,6 +35,7 @@ These values describe how a binding expression should be interpreted, not what t
 
 | Value | Name | Meaning |
 |---|---|---|
+| `3` | `FHIR` | FHIR path extraction (for example `Patient/identifier[MR]/value`). |
 | `7` | `TextWithVariables` | Literal text with `${Variable}` expansion. |
 | `8` | `HL7V2Path` | HL7 path syntax (for example `PID-5.1`). |
 | `9` | `XPath` | XML/XPath-style extraction. |
@@ -77,6 +79,14 @@ These values describe how a binding expression should be interpreted, not what t
 | `1` | `ManualProxy` | Use `ProxyAddress`/credentials fields. |
 | `2` | `None` | Disable proxy usage for request client. |
 
+### OAuth `ClientAuthenticationStyle`
+
+| Value | Name | Meaning |
+|---|---|---|
+| `0` | `BasicAuthenticationHeader` | Client ID and secret in the `Authorization` header. |
+| `1` | `RequestBody` | Client ID and secret in the form body. |
+| `2` | `SignedKey` | A statement signed with a private key (SMART Backend Services, `private_key_jwt`). |
+
 ### MLLP sender/receiver `AuthenticationType`
 
 | Value | Name | Meaning |
@@ -84,6 +94,54 @@ These values describe how a binding expression should be interpreted, not what t
 | `0` | `None` | No client-auth requirement. |
 | `1` | `Basic` | Serialized; not meaningfully enforced for MLLP transport. |
 | `2` | `Certificate` | Certificate-auth mode (thumbprint-driven). |
+
+## FHIR enums
+
+### FHIR Sender `Action`
+
+| Value | Name | Request |
+|---|---|---|
+| `0` | `SendBundle` | `POST` to the address of the server |
+| `1` | `Create` | `POST /Patient` |
+| `2` | `Update` | `PUT /Patient/123` |
+| `3` | `CreateOrUpdate` | `PUT /Patient?identifier=...`, or by ID |
+| `4` | `Patch` | `PATCH /Patient/123` |
+| `5` | `Delete` | `DELETE /Patient/123` |
+| `6` | `Read` | `GET /Patient/123` |
+| `7` | `Search` | `GET /Patient?...` |
+| `8` | `Operation` | `POST` or `GET`, such as `/Patient/123/$everything` |
+
+### FHIR Sender `ExistingRecords`
+
+| Value | Name | Meaning |
+|---|---|---|
+| `0` | `AsWritten` | Each entry of the bundle says what to do. |
+| `1` | `Update` | A record that the server has is updated. |
+| `2` | `Leave` | A record that the server has stays as it is. |
+
+### FHIR Receiver `Actions`
+
+The value is the sum of what others may do.
+
+| Value | Name |
+|---|---|
+| `1` | `Create` |
+| `2` | `Update` |
+| `4` | `Patch` |
+| `8` | `Delete` |
+| `16` | `Read` |
+| `32` | `Search` |
+| `64` | `Bundle` |
+| `128` | `Operation` |
+
+### FHIR Sender and FHIR Receiver `Check`
+
+| Value | Name | Meaning |
+|---|---|---|
+| `0` | `Basic` | FHIR structure, values, and codes. |
+| `1` | `UsCore` | The same, and what US Core asks for. |
+| `2` | `Full` | HL7's full rules, and the profiles that a record names. |
+| `3` | `None` | No check. |
 
 ## Database enums
 

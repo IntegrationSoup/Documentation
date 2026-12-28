@@ -125,6 +125,22 @@ Examples:
 
 ---
 
+## FHIR options (`FhirMessageTypeOption`)
+
+`$type`: `HL7Soup.Workflow.MessageTypeOptions.FhirMessageTypeOption, HL7SoupWorkflow`
+
+### Fields
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `TimeZone` | string | empty | The time zone for times that come without one, such as `America/New_York`. Empty is the zone of the server. |
+
+### Runtime impact
+
+- FHIR wants a zone with every time. A time from HL7 v2, CSV, or a database that has none gets this one.
+
+---
+
 ## Authoring guidance
 
 1. Always include `$type` when setting `MessageTypeOptions`.
@@ -139,4 +155,5 @@ Examples:
 - [Directory Scan Receiver](../receiver-activities/directory-scan-receiver.md)
 - [File Writer](../sender-activities/file-writer.md)
 - [DICOM Receiver](../receiver-activities/dicom-receiver.md)
+- [FHIR fields and codes](../fhir/fields-and-codes.md)
 - [Workflow Enum and Interface Reference](./workflow-enums-and-interfaces.md)

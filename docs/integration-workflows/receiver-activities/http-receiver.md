@@ -253,6 +253,7 @@ Defines how the inbound request body is interpreted and how the response templat
 For `HttpReceiverSetting`, the message types exposed by the current UI are:
 
 - `1` = `HL7`
+- `3` = `FHIR`
 - `4` = `XML`
 - `5` = `CSV`
 - `11` = `JSON`

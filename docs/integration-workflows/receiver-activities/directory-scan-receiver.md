@@ -217,6 +217,7 @@ Defines how each extracted message is interpreted.
 For `DirectoryScanReceiverSetting`, the current UI exposes:
 
 - `1` = `HL7`
+- `3` = `FHIR`
 - `4` = `XML`
 - `5` = `CSV`
 - `11` = `JSON`
