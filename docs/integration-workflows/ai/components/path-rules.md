@@ -52,7 +52,7 @@ The built-in path rule selector is token-driven:
 
 ## Composition recipes
 
-### Native workflow design (HL7 receiver -> JSON sender)
+### Native integration design (HL7 receiver -> JSON sender)
 
 - Filter text: `hl7 json`
 - Include selected rule text in:
@@ -83,7 +83,7 @@ Generated instruction text should satisfy all of the following:
 - path expressions are concrete, not descriptive prose
 - cross-activity reads include quoted activity name/id prefix (`'Sender Name' PID-3.1`)
 - variable references use `${VariableName}` shape where appropriate
-- mappings update only the current activity message or workflow variables
+- mappings update only the current activity message or integration variables
 
 ---
 

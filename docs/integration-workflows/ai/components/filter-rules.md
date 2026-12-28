@@ -30,10 +30,10 @@ Use these with message-filter generation and instruction-generation tasks that d
 
 ## Receiver vs sender semantics
 
-- Receiver filter `false`: workflow execution is filtered and sender processing does not proceed.
+- Receiver filter `false`: the run is filtered and sender processing does not proceed.
 - Sender filter `false`: only that sender is skipped; other sender activities may still run.
 
-This is critical when authoring multi-sender workflows.
+This is critical when authoring multi-sender integrations.
 
 ---
 

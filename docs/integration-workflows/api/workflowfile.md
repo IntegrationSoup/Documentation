@@ -1,13 +1,13 @@
 # WorkflowFile in Integration Soup
 **Definitive JSON Root Contract**
 
-`WorkflowFile` is the top-level JSON object for a workflow export/import payload.
+`WorkflowFile` is the top-level JSON object for an integration export/import payload.
 
-This page documents the JSON contract only: what properties exist, what they mean, and how they affect workflow behavior.
+This page documents the JSON contract only: what properties exist, what they mean, and how they affect integration behavior.
 
 For activity-level fields inside `WorkflowPattern`, use the receiver/sender activity docs.
 
-For shared enum values, use [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For shared enum values, use [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 ---
 
@@ -47,9 +47,9 @@ Typical structure:
 | `Comments` | string | optional | Free-text notes for this saved file/version. | Metadata only; not used to process messages. |
 | `Modified` | datetime string | recommended | UTC timestamp for when this file version was created/saved. | Metadata only; not used to process messages. |
 | `ImportedDate` | datetime string | optional | UTC timestamp for when this file was imported into a host. | Metadata only; not used for routing/transform logic. |
-| `Name` | string | recommended | Friendly workflow file name. | Metadata only; not the execution contract. |
-| `WorkflowId` | string (GUID text) | recommended | Workflow identifier captured in the file wrapper. | Metadata/identity helper; activity IDs and links still drive execution. |
-| `WorkflowPattern` | array of setting objects | required | Full workflow graph as serialized settings objects. | Core execution contract. |
+| `Name` | string | recommended | Friendly integration file name. | Metadata only; not the execution contract. |
+| `WorkflowId` | string (GUID text) | recommended | Integration identifier captured in the file wrapper. | Metadata/identity helper; activity IDs and links still drive execution. |
+| `WorkflowPattern` | array of setting objects | required | Full integration graph as serialized settings objects. | Core execution contract. |
 
 ---
 
@@ -88,7 +88,7 @@ Each element is a concrete setting object and should include:
 - `Name`, `Comments`, `Modified`, `ImportedDate`, and `WorkflowId` are primarily file metadata; changing them does not directly change message processing behavior.
 - Processing behavior comes from `WorkflowPattern` objects and their GUID links.
 - A file can deserialize even with metadata mismatches, but operational clarity degrades quickly if `Name`, `WorkflowId`, and root receiver metadata are inconsistent.
-- Empty or incomplete `WorkflowPattern` may still parse as JSON but is not a usable workflow definition.
+- Empty or incomplete `WorkflowPattern` may still parse as JSON but is not a usable integration definition.
 
 ---
 
@@ -106,7 +106,7 @@ Each element is a concrete setting object and should include:
 
 ## Related docs
 
-- [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md)
+- [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md)
 - [HTTP Receiver](../receiver-activities/http-receiver.md)
 - [MLLP Receiver](../receiver-activities/mllp-receiver.md)
 - [Directory Scan Receiver](../receiver-activities/directory-scan-receiver.md)

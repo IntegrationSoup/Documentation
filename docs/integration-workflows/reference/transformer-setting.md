@@ -1,6 +1,6 @@
 # Transformer Setting (TransformerSetting)
 
-`TransformerSetting` is the reusable JSON object referenced by `Transformers` and `VariableTransformers` GUID fields across workflow settings.
+`TransformerSetting` is the reusable JSON object referenced by `Transformers` and `VariableTransformers` GUID fields across integration settings.
 
 It stores an ordered list of transformer actions.
 
@@ -121,7 +121,7 @@ Key fields:
 
 Use case:
 
-- Create/update a workflow variable from a source path or literal `${}`-style text.
+- Create/update an integration variable from a source path or literal `${}`-style text.
 
 ### `CreateMappingTransformerAction`
 
@@ -356,4 +356,4 @@ Use case:
 
 - [Filter Host (FilterHostSetting)](./filter-host-setting.md)
 - [Variable Creator JSON Reference](./variable-creator.md)
-- [Workflow Enum and Interface Reference](./workflow-enums-and-interfaces.md)
+- [Enum and Interface Reference](./workflow-enums-and-interfaces.md)

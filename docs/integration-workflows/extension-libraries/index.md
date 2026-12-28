@@ -1,8 +1,8 @@
 # Extension Libraries
 
-Integration Soup Extension Libraries add extra workflow features that you can install alongside Integration Soup and Integration Host.
+Integration Soup Extension Libraries add extra features that you can install alongside Integration Soup and Integration Host.
 
-These extensions are distributed as MSI installers and are documented here as product features you can add to your workflows.
+These extensions are distributed as MSI installers and are documented here as product features you can add to your integrations.
 
 ## Available extension libraries
 
@@ -80,7 +80,7 @@ If the Host is still running, setup stops and changes nothing. An extension that
 
 1. Run the MSI on the Integration Soup server.
 2. Restart the Integration Soup service if it is not restarted automatically.
-3. Open the Workflow Designer and add the new activity to your workflow.
+3. Open the designer and add the new activity to your integration.
 4. Configure the activity parameters and message template as described on the extension page for that feature.
 
 ## Notes

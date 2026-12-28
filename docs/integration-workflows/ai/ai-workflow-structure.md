@@ -1,4 +1,4 @@
-# AI Workflow Structure (AiWorkflowStructure)
+# AI Integration Structure (AiWorkflowStructure)
 **Definitive JSON Contract + Runtime API Notes**
 
 `AiWorkflowStructure` is the AI planning contract used before a real `WorkflowFile` is built.
@@ -9,8 +9,8 @@ It is an intermediate model for:
 - producing filter/transformer instructions
 - then materializing concrete receiver/sender/filter/transformer settings
 
-It is not the executable workflow JSON format.  
-For executable workflow JSON, use [WorkflowFile](../api/workflowfile.md).
+It is not the executable integration JSON format.  
+For executable integration JSON, use [WorkflowFile](../api/workflowfile.md).
 
 ---
 
@@ -242,7 +242,7 @@ Key behavior:
 
 ## Authoring guidance for AI agents
 
-1. Treat this as a planning contract, not as final executable workflow JSON.
+1. Treat this as a planning contract, not as final executable integration JSON.
 2. Keep `MessageSource`, `MessageType`, and `SenderAction` canonical to reduce repair iterations.
 3. Put connection/config requirements in `Instructions`; keep field-level mapping logic in transformer `Instruction` blocks.
 4. Include message templates when pathing/mapping precision matters.
@@ -251,9 +251,9 @@ Key behavior:
 
 ---
 
-## AI-Driven Workflow File Authoring (Multi-Activity)
+## AI-Driven Integration File Authoring (Multi-Activity)
 
-This section is the practical recipe an AI can follow to build an importable workflow file.
+This section is the practical recipe an AI can follow to build an importable integration file.
 
 Use this when the target output is a `.hl7Workflow` file (JSON payload) with one receiver and multiple sender activities.
 
@@ -270,9 +270,9 @@ This matches the staged behavior in the AI flow and avoids most structural error
 
 ## Hard generation rules
 
-1. Exactly one receiver per workflow.
+1. Exactly one receiver per integration.
 2. Receiver runs first; senders run in order.
-3. Filters are opt-in: receiver filter false stops the workflow; sender filter false skips that sender only.
+3. Filters are opt-in: receiver filter false stops the integration; sender filter false skips that sender only.
 4. Message templates are immutable: do not rewrite user templates; if reusing a full message from another activity, leave template empty and state the binding in `Instructions`.
 5. Keep connection/config in `Instructions`; put map/update/filter logic in transformer/filter instruction blocks.
 6. Use `VariableTransformers` only when variables are explicitly needed (reuse, preprocessing, filter support).
@@ -300,7 +300,7 @@ From `AiWorkflowStructure` intent to activity class family:
 `Dicom` -> DICOM sender  
 `Code` -> Code sender
 
-For final workflow JSON, use fully-qualified `$type` values from exported workflow objects, not short names.
+For final integration JSON, use fully-qualified `$type` values from exported integration objects, not short names.
 
 ## Deterministic assembly algorithm for `WorkflowFile`
 
@@ -395,7 +395,7 @@ Use this as a structure template, then fill sender/receiver-specific properties 
 Use this structure for high-faithfulness results:
 
 ```text
-Create an Integration Soup workflow with:
+Create an integration in Integration Soup with:
 1) Source:
 - Receiver type:
 - Connection details:
@@ -421,7 +421,7 @@ Output:
 
 ## Related docs
 
-- [AI Workflow Docs Index](./index.md)
+- [AI Authoring Index](./index.md)
 - [WorkflowFile](../api/workflowfile.md)
 - [CodeContext](../api/codingcontext.md)
 - [Paths For AI](../reference/pathsforai.md)

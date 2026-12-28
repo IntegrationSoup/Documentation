@@ -1,6 +1,6 @@
 # Variable Creator JSON Reference
 
-`IVariableCreator` is a shared JSON object contract used in multiple workflow settings.
+`IVariableCreator` is a shared JSON object contract used in multiple integration settings.
 
 You see this shape in places like:
 
@@ -41,7 +41,7 @@ Extended concrete shape (when `VariableType` is present):
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `VariableName` | string | yes | Variable key name used in workflow. |
+| `VariableName` | string | yes | Variable key name used in the integration. |
 | `SampleVariableValue` | string | optional | Example/default-like value used for binding context and optional initialization behavior. |
 | `SampleValueIsDefaultValue` | boolean | optional | If true, consumers that support initialization may pre-seed the variable using `SampleVariableValue`. |
 | `VariableType` | integer enum | optional | Variable category metadata when concrete `VariableCreator` shape is serialized. |
@@ -118,4 +118,4 @@ Runtime value assignment usually comes from transformer source evaluation, not f
 
 - [HTTP Receiver](../receiver-activities/http-receiver.md)
 - [Transformer Setting (TransformerSetting)](./transformer-setting.md)
-- [Workflow Enum and Interface Reference](./workflow-enums-and-interfaces.md)
+- [Enum and Interface Reference](./workflow-enums-and-interfaces.md)

@@ -2,24 +2,24 @@
 
 ## What this setting controls
 
-`HttpReceiverSetting` defines an HTTP endpoint that receives a request body, converts it into an Integration Soup message, optionally extracts request metadata into workflow variables, runs the workflow, and optionally returns an HTTP response.
+`HttpReceiverSetting` defines an HTTP endpoint that receives a request body, converts it into an Integration Soup message, optionally extracts request metadata into integration variables, runs the integration, and optionally returns an HTTP response.
 
-This document is intentionally about the workflow JSON contract, not the implementation classes.
+This document is intentionally about the integration JSON contract, not the implementation classes.
 
 ## Scope
 
 This setting is primarily a receiver definition. It also inherits common receiver fields that control:
 
 - the inbound message type
-- workflow activity chaining
+- activity chaining
 - filters and transformers
 - response generation
 
-Only fields that are persisted in workflow JSON are described here.
+Only fields that are persisted in integration JSON are described here.
 
 ## Shared reference
 
-For canonical enum numeric mappings used across workflow JSON, see [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For canonical enum numeric mappings used across integration JSON, see [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 For Integrations code API interface contracts used by custom code, see [IMessage in Integration Soup](../api/imessage.md).
 
@@ -33,7 +33,7 @@ flowchart TD
     B --> C[Read request body]
     C --> D[Optional query string extraction]
     D --> E[Optional URL section extraction]
-    E --> F[Create workflow message using MessageType]
+    E --> F[Create message using MessageType]
     F --> G[Run filters, variable transformers, activities]
     G --> H[Build response]
     H --> I[Return HTTP response body]
@@ -44,8 +44,8 @@ Important non-obvious points:
 - The request body is read as text, even when `MessageType` is `Binary`.
 - Query string values are only exposed if they are declared in `QueryStringParameters`.
 - URL sections are positional, not named in the URL itself.
-- HTTP method and client IP are always available as workflow variables: `HttpMethod` and `ClientIP`.
-- `HEAD` requests are treated as a health check and return HTTP 200 with an empty body. They do not enter normal workflow processing.
+- HTTP method and client IP are always available as integration variables: `HttpMethod` and `ClientIP`.
+- `HEAD` requests are treated as a health check and return HTTP 200 with an empty body. They do not enter normal integration processing.
 
 ## JSON shape
 
@@ -144,7 +144,7 @@ Effects:
 
 Controls where the endpoint is hosted.
 
-- `false`: the workflow registers and opens its own `HttpListener`.
+- `false`: the integration registers and opens its own `HttpListener`.
 - `true`: the receiver is attached to the Integration Soup service address instead of opening its own listener.
 
 Key differences:
@@ -302,7 +302,7 @@ Additional variables can be created from query string parameters and URL section
 
 ### `ExtractParameters`
 
-When `true`, declared query string parameters are mapped into workflow variables.
+When `true`, declared query string parameters are mapped into integration variables.
 
 ### `QueryStringParameters`
 
@@ -323,7 +323,7 @@ Meaningful fields:
 
 - `VariableName`: should match the object key. New JSON should keep them identical.
 - `SampleVariableValue`: sample/default value.
-- `SampleValueIsDefaultValue`: when `true`, the workflow variable is initialized with the sample value before request values are applied.
+- `SampleValueIsDefaultValue`: when `true`, the integration variable is initialized with the sample value before request values are applied.
 
 Behavior:
 
@@ -333,7 +333,7 @@ Behavior:
 
 ### `ExtractUrlSections`
 
-When `true`, path segments after `ServiceName` are mapped positionally into workflow variables.
+When `true`, path segments after `ServiceName` are mapped positionally into integration variables.
 
 ### `UrlSections`
 
@@ -385,7 +385,7 @@ This is the normal HTTP receiver mode.
 
 ### `ReturnNoResponse`
 
-When `true`, the receiver returns an empty response body instead of returning the workflow response message.
+When `true`, the receiver returns an empty response body instead of returning the integration's response message.
 
 This is advanced JSON-only behavior for HTTP receiver. The current HTTP receiver dialog does not expose it and will revert it if the setting is opened and saved in the UI.
 
@@ -401,19 +401,19 @@ Behavior:
 
 - `UponArrival`: generate the response before filters and activities complete; activities continue asynchronously.
 - `AfterValidation`: run receiver filters and variable transformers first, then generate the response; activities continue asynchronously.
-- `AfterAllProcessing`: wait for the workflow activities and return the final response after processing completes.
+- `AfterAllProcessing`: wait for the activities and return the final response after processing completes.
 
 Practical effects:
 
 - Earlier response priorities reduce HTTP wait time.
 - Earlier response priorities cannot depend on later activity outputs.
-- If the workflow later fails after an early response was already returned, the caller does not see that failure.
+- If the integration later fails after an early response was already returned, the caller does not see that failure.
 
 ### `Transformers`
 
 If `ReturnCustomResponse = true`, these receiver response transformers run against the generated response message after the response template is materialized.
 
-This is how the response body can be dynamically adjusted using workflow values.
+This is how the response body can be dynamically adjusted using values from the integration.
 
 ## Advanced JSON-only response modes
 
@@ -457,13 +457,13 @@ Critical limitation:
 - For non-HL7 message types such as JSON, XML, Text, and Binary, the built-in generated accept/reject/error methods return no message body.
 - In practice, if you want a non-empty HTTP response for non-HL7 traffic, use `ReturnCustomResponse = true` or `ReturnResponseFromActivity = true`.
 
-## Workflow linkage fields
+## Integration linkage fields
 
 ### `Activities`
 
 Ordered list of downstream activity GUIDs.
 
-These are the workflow steps executed after the receiver accepts the message.
+These are the steps executed after the receiver accepts the message.
 
 ### `Filters`
 
@@ -471,7 +471,7 @@ GUID of the receiver filter set.
 
 If filters reject the message:
 
-- the workflow stops at the receiver
+- the integration stops at the receiver
 - a reject response may be generated depending on response mode
 
 ### `VariableTransformers`
@@ -492,7 +492,7 @@ If `true`, the setting is disabled.
 
 ### `WorkflowPatternName`
 
-Workflow display/pattern name persisted with the root setting.
+The display name of the integration persisted with the root setting.
 
 ### `Id`
 

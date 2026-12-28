@@ -1,4 +1,4 @@
-# Task: Validate Workflow Structure (`AiFunctionType.ValidateWorkflowStructure`)
+# Task: Validate Integration Structure (`AiFunctionType.ValidateWorkflowStructure`)
 
 Validates faithfulness of current `AiWorkflowStructure` against user intent.
 

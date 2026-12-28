@@ -1,4 +1,4 @@
-# Task: Create Workflow Settings List (`AiFunctionType.CreateWorkflowFileFromWorkflowStructure`)
+# Task: Create Integration Settings List (`AiFunctionType.CreateWorkflowFileFromWorkflowStructure`)
 
 Creates concrete setting objects from a prepared `AiWorkflowStructure`.
 
@@ -89,7 +89,7 @@ Return only JSON array of settings.
 ## Important assembly reminder
 
 This function output is activity objects only.  
-Final workflow-file composition still needs:
+Final integration-file composition still needs:
 
 - filter host objects for activity `Filters` references
 - transformer setting objects for activity `Transformers`/`VariableTransformers` references

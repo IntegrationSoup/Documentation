@@ -1,6 +1,6 @@
-# AI Mega Guide (Workflow Authoring)
+# AI Mega Guide (Integration Authoring)
 
-This is the entry point for AI agents that need to generate Integration Soup workflows end-to-end.
+This is the entry point for AI agents that need to generate integrations for Integration Soup end-to-end.
 
 Goal:
 - produce valid, importable `*.hl7Workflow` JSON
@@ -20,13 +20,13 @@ Goal:
 7. Assemble final `WorkflowFile` JSON.
 8. Save as UTF-8 `*.hl7Workflow` and import.
 
-Use [AI Workflow Structure (AiWorkflowStructure)](ai-workflow-structure.md) as the planning contract.
+Use [AI Integration Structure (AiWorkflowStructure)](ai-workflow-structure.md) as the planning contract.
 
 ---
 
 ## Quickstart generation chains
 
-### A. New workflow from requirements
+### A. New integration from requirements
 
 1. `CreateWorkflow`
 2. `ValidateWorkflowStructure`
@@ -36,7 +36,7 @@ Use [AI Workflow Structure (AiWorkflowStructure)](ai-workflow-structure.md) as t
 6. `CreateTransformers`
 7. `CreateCodeTransformers` (only if code steps are required)
 
-### B. Import/migration workflow
+### B. Import or migration
 
 1. `ImportWorkflow`
 2. `CreateReceiverVariableInstructions` (if extraction text is weak or missing)
@@ -45,7 +45,7 @@ Use [AI Workflow Structure (AiWorkflowStructure)](ai-workflow-structure.md) as t
 5. `CreateFilters`
 6. `CreateTransformers` and `CreateCodeTransformers` as required
 
-### C. Add one activity to existing workflow
+### C. Add one activity to an existing integration
 
 1. `CreateActivity`
 2. `CreateFilters` (activity-specific)
@@ -58,7 +58,7 @@ Use [AI Workflow Structure (AiWorkflowStructure)](ai-workflow-structure.md) as t
 
 Rule families used during generation:
 
-- workflow task rules (structure, validation, refinement, assembly)
+- task rules (structure, validation, refinement, assembly)
 - path rules (cross-activity and message-type path syntax)
 - transformer rules (mapping/variable/update/code conversion patterns)
 - filter rules (receiver and sender pass criteria)
@@ -69,8 +69,8 @@ Rule families used during generation:
 
 ## Task catalog
 
-- [Workflow JSON Task Catalog](task-catalog.md)
-- [Workflow Construction Tasks](tasks/index.md)
+- [Integration JSON Task Catalog](task-catalog.md)
+- [Integration Construction Tasks](tasks/index.md)
 - [Generation Rule Components](components/index.md)
 
 ---

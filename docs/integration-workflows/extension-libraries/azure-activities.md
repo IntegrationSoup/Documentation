@@ -1,6 +1,6 @@
 # Azure Activities
 
-The Azure Activities Extension Library adds Azure-specific workflow activities to Integration Soup.
+The Azure Activities Extension Library adds Azure activities to Integration Soup.
 
 ## Activities included
 
@@ -11,7 +11,7 @@ The Azure Activities Extension Library adds Azure-specific workflow activities t
 - **Azure Service Bus Sender**
 - **Azure Service Bus Receiver**
 
-Use this extension library to archive workflow output in Azure Blob Storage, pick up and clear files from a container, publish messages to Azure Service Bus, or receive messages from Azure Service Bus.
+Use this extension library to archive integration output in Azure Blob Storage, pick up and clear files from a container, publish messages to Azure Service Bus, or receive messages from Azure Service Bus.
 
 ## Download
 
@@ -27,8 +27,8 @@ Use this extension library to archive workflow output in Azure Blob Storage, pic
 
 1. Install the MSI on the Integration Soup server.
 2. Restart the Integration Soup service if needed.
-3. Restart the workflow host service if needed.
-4. Open the Workflow Designer. The Azure activities appear only after the extension is installed on the server you are connected to.
+3. Restart the Integration Soup service if needed.
+4. Open the Integration Soup Designer. The Azure activities appear only after the extension is installed on the server you are connected to.
 5. Add the Azure activity you want to use.
 
 ## Activity references
@@ -44,11 +44,11 @@ In the activity message template, use **Insert Activity Message** to bring in th
 
 **New Container Access** is optional. Blank or `Private` requests private access when creating a container; `Blob` explicitly requests anonymous blob reads for a newly created container, without anonymous container listing. Azure account policy must permit public access. An account-policy rejection fails the activity without a permission fallback.
 
-**Create Container If Missing** defaults to blank/`False`, writing to an existing container only. Select `True` to permit a creation request; New Container Access then applies. Public creation requires both explicit options. Separate provisioning lets the workflow use narrower write credentials.
+**Create Container If Missing** defaults to blank/`False`, writing to an existing container only. Select `True` to permit a creation request; New Container Access then applies. Public creation requires both explicit options. Separate provisioning lets the integration use narrower write credentials.
 
-Existing containers retain their ACLs, including public access. Existing saved workflows contain no creation or public/private setting and require an existing container when those options are omitted. Select Create Container If Missing=True to create future containers, and select `Blob` explicitly if they must support anonymous reads. This does not migrate saved settings or existing Azure permissions. Azure's `$web` static website endpoint has separate public-serving semantics.
+Existing containers retain their ACLs, including public access. Existing saved integrations contain no creation or public/private setting and require an existing container when those options are omitted. Select Create Container If Missing=True to create future containers, and select `Blob` explicitly if they must support anonymous reads. This does not migrate saved settings or existing Azure permissions. Azure's `$web` static website endpoint has separate public-serving semantics.
 
-**Overwrite Existing Blob** defaults to blank/`False`, using `If-None-Match: *` to fail on an existing blob. Select `True` to replace content; optional **Expected ETag** then requires an atomic content/properties match. Expected ETag without explicit replacement is rejected. Saved workflows with no replacement setting fail on duplicate names; set True explicitly where replacement is intended.
+**Overwrite Existing Blob** defaults to blank/`False`, using `If-None-Match: *` to fail on an existing blob. Select `True` to replace content; optional **Expected ETag** then requires an atomic content/properties match. Expected ETag without explicit replacement is rejected. Saved integrations with no replacement setting fail on duplicate names; set True explicitly where replacement is intended.
 
 Uploads accept up to 8 MiB and use one known-length PUT. Larger input is rejected before an Azure request. The activity does not delete the blob or snapshots first; Azure retains snapshots on replacement. **AzureBlobETag** and **AzureBlobVersionId** return the write result. Replacement uses default content properties and empty metadata rather than merging the old metadata, properties or tags. ETags do not guard tag-only changes; no tag-preservation guarantee is made.
 
@@ -82,7 +82,7 @@ Listing only reads. It does not create containers, read blob content, upload, de
 
 Delete needs no input message. Set **Connection String**, **Container Name** and the exact **File Name**, with the same exact-key rules as Download.
 
-- Place Delete after the steps that need the blob, so a failure earlier in the workflow leaves the blob in place.
+- Place Delete after the steps that need the blob, so a failure earlier in the integration leaves the blob in place.
 - **Version ID** (optional) deletes one stored version.
 - **Expected ETag** (optional), for example from Download's **AzureBlobMetadataJson** or a List item, deletes the blob only if it has not changed. Wildcard `*` is rejected.
 - Snapshots are never deleted implicitly. A blob that has snapshots, or an active lease, is kept and the step fails.
@@ -91,7 +91,7 @@ Delete needs no input message. Set **Connection String**, **Container Name** and
 
 A delete is one request and is never retried; a lost response may mean the delete completed. List and Delete share Download's failure rules: request retries are off, one two-minute limit covers the request, and a failure names Azure's HTTP status without the credential.
 
-A simple inbox workflow lists one page, downloads each blob, does its work, and then deletes the blob with the ETag it read.
+A simple inbox integration lists one page, downloads each blob, does its work, and then deletes the blob with the ETag it read.
 
 ## Runtime requirements
 
@@ -100,14 +100,14 @@ The activity DLL remains dependency-light and calls its paired persistent .NET F
 ## What the installer adds
 
 - **Blob Storage** support through **Azure Blob Upload**, **Azure Blob Download**, **Azure Blob List** and **Azure Blob Delete**, including text, Binary and DICOM content
-- **Azure Service Bus** support through the built-in receiver and sender workflow types
+- **Azure Service Bus** support through the built-in receiver and sender types
 
 ## Typical uses
 
 - Archiving inbound or outbound messages to Azure
 - Publishing CSV, XML, JSON, or other text output to Blob Storage
 - Storing binary exports or DICOM files in Azure Blob Storage
-- Dropping workflow output where other Azure services will pick it up
+- Dropping integration output where other Azure services will pick it up
 - Picking up files that other systems drop into a container, then removing them once processed
-- Sending workflow messages to Azure Service Bus queues or topics
-- Receiving inbound Azure Service Bus messages into a workflow
+- Sending messages to Azure Service Bus queues or topics
+- Receiving inbound Azure Service Bus messages into an integration

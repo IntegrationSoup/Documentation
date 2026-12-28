@@ -85,7 +85,7 @@ SetVariable("FullName", string.IsNullOrEmpty(last) ? first : last + ", " + first
 ## Common failure modes
 
 - returning explanations instead of code
-- using APIs unavailable in workflow code context
+- using APIs unavailable in integration code context
 - forgetting string/null handling for missing paths
 
 ---

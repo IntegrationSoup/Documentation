@@ -10,7 +10,7 @@ Everything you need to read, create, modify, and route messages using `IWorkflow
 
 ## Table of Contents
 - [1. Overview](#1-overview)
-- [2. IWorkflowInstance – The Workflow Container](#2-iworkflowinstance-the-workflow-container)
+- [2. IWorkflowInstance – The Integration Container](#2-iworkflowinstance-the-integration-container)
 - [3. IActivityInstance – One Executed Activity](#3-iactivityinstance-one-executed-activity)
 - [4. Accessing Them in Code Transformers](#4-accessing-them-in-code-transformers)
 - [5. Full Property & Method Reference – IWorkflowInstance](#5-full-property-method-reference-iworkflowinstance-message-focused)
@@ -27,7 +27,7 @@ Everything you need to read, create, modify, and route messages using `IWorkflow
 
 ## 1. Overview
 
-- **`IWorkflowInstance`** – The single object that represents the entire running workflow for one message.  
+- **`IWorkflowInstance`** – The single object that represents the entire running integration for one message.  
   It holds all state, all executed activities, and is your primary way to **create and route messages**.
 
 - **`IActivityInstance`** – A snapshot of one activity (Receiver, Transformer, Sender, etc.).  
@@ -37,10 +37,10 @@ Everything you need to read, create, modify, and route messages using `IWorkflow
 
 ---
 
-## 2. IWorkflowInstance – The Workflow Container
+## 2. IWorkflowInstance – The Integration Container
 
-One instance per workflow run.  
-Created when a message enters the Receiver and destroyed when the workflow completes.
+One instance per run of an integration.  
+Created when a message enters the Receiver and destroyed when the integration completes.
 
 **Key roles for messages:**
 - Create new messages (`CreateMessage`)
@@ -78,7 +78,7 @@ IActivityInstance receiver = Receiver();
 ## 5. Full Property & Method Reference – IWorkflowInstance (Message-Focused)
 
 ### Identification
-- `Guid Id` – Workflow definition ID (same as Receiver ID)
+- `Guid Id` – Integration definition ID (same as Receiver ID)
 - `int InstanceId` – Unique run counter
 
 ### Activity & Message Access

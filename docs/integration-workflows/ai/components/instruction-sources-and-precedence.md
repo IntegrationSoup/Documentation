@@ -12,8 +12,8 @@ This controls how system/user/import/instruction text is stored and retrieved ac
 |---|---|
 | `System` | Base system-level behavior for a function type. |
 | `User` | User-specific extension/override content for a function type. |
-| `Import` | Imported-definition context for a specific workflow/activity pair. |
-| `Instruction` | User instruction context for a specific workflow/activity pair. |
+| `Import` | Imported-definition context for a specific integration/activity pair. |
+| `Instruction` | User instruction context for a specific integration/activity pair. |
 
 ---
 
@@ -36,7 +36,7 @@ AI_{WorkflowId}_{ActivityId}_{SourceType}
 ## Read/write behavior
 
 - function-scoped source text can be read or updated by function type + source type
-- activity-scoped import/instruction text can be read or updated by workflow/activity ids
+- activity-scoped import/instruction text can be read or updated by integration/activity ids
 - imported text and user instruction text are tracked separately
 
 All stored values are trimmed before persistence/retrieval usage.

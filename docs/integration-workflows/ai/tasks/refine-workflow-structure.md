@@ -1,4 +1,4 @@
-# Task: Refine Workflow Structure (`AiFunctionType.RefineWorkflowStructure`)
+# Task: Refine Integration Structure (`AiFunctionType.RefineWorkflowStructure`)
 
 Repairs `AiWorkflowStructure` based on validator findings.
 

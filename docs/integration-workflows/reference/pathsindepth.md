@@ -1,40 +1,40 @@
-# Integration Soup Paths in Workflows Detailed
+# Integration Soup Paths in Detail
 
 ## Why paths matter
 
-A **path** is the way you point to a specific value inside a message in a workflow. Anywhere the product needs to *read* data from a message, *write* data into a message, or *bind* a value to a setting/parameter, you’ll see paths (or UI fields that store a path behind the scenes). The message type determines the path syntax: HL7 uses segment/field/component style; XML/JSON use a simplified XPath-like style; CSV uses column ordinals.
+A **path** is the way you point to a specific value inside a message in an integration. Anywhere the product needs to *read* data from a message, *write* data into a message, or *bind* a value to a setting/parameter, you’ll see paths (or UI fields that store a path behind the scenes). The message type determines the path syntax: HL7 uses segment/field/component style; XML/JSON use a simplified XPath-like style; CSV uses column ordinals.
 
 Paths are used across the whole product—not just in code—especially in:
 
 * **Bindings and Message Templates** (dragging values into templates creates bindings/variables driven by paths).
 * **Transformers** (mapping, set-variable, conditions, loops).
 * **Filters / conditional logic** (criteria commonly references paths like `MSH-9.2`).
-* **Database work** (query parameters are bound to incoming message values; query can also return results to include in workflow processing).
+* **Database work** (query parameters are bound to incoming message values; query can also return results to include in later steps).
 * **HTTP work** (REST hosting/calling; values can come from message content *and* from URL segments/query string).
 
 The foundational point: a “path” is not a vague instruction like “get the patient name.” It must be a locator that resolves to a precise element in the actual message structure.
 
 ## Mental model of a path in Integration Soup
 
-In Integration Soup workflows, a usable “path reference” is really two things:
+In Integration Soup, a usable “path reference” is really two things:
 
 **A. Which activity’s message is the source of data**
 **B. The message-type-specific locator string**
 
-In the Workflow Designer, the **Source Path** field includes an **anchor control** that lets you select *which activity* the path is acquiring data from. That selection is part of the binding: the same locator string means something different depending on which activity/message is the source.
+In the Integration Soup Designer, the **Source Path** field includes an **anchor control** that lets you select *which activity* the path is acquiring data from. That selection is part of the binding: the same locator string means something different depending on which activity/message is the source.
 
 ### Path vs literal text (and why “paths showing up in output” happens)
 
-Many workflow fields can be treated either as:
+Many fields can be treated either as:
 
 * **A path bound to an activity** (UI indicated as green; red if invalid), or
 * **Literal text + variables** (“Text and variables”, UI indicated as blue, variables shown in purple).
 
-A classic failure mode is: you intended to bind a field to a message value, but the field is set to **Text and variables**, so the text you typed (which looks like a path) is inserted literally. The Workflow Designer tutorial explicitly calls this out: if you start seeing paths in outbound output, check that the source is actually an activity (via the anchor button) rather than “Text and variables.”
+A classic failure mode is: you intended to bind a field to a message value, but the field is set to **Text and variables**, so the text you typed (which looks like a path) is inserted literally. The designer tutorial explicitly calls this out: if you start seeing paths in outbound output, check that the source is actually an activity (via the anchor button) rather than “Text and variables.”
 
 ### Where mappings are allowed to write
 
-Transformers run **inside an activity**, just before the activity executes, and are intended to manipulate that activity’s outbound message (its message template instance at runtime) and/or workflow variables.
+Transformers run **inside an activity**, just before the activity executes, and are intended to manipulate that activity’s outbound message (its message template instance at runtime) and/or integration variables.
 
 This is why the practical rule is:
 
@@ -43,7 +43,7 @@ This is why the practical rule is:
 
 ### A note on “default source”
 
-By default, many workflows start with a receiving activity, and downstream activities often begin life **bound to the received message** unless you deliberately replace/rebuild the outgoing message template.
+By default, many integrations start with a receiving activity, and downstream activities often begin life **bound to the received message** unless you deliberately replace/rebuild the outgoing message template.
 
 Operationally: if you’re referencing “the inbound message,” you are usually referencing the receiver’s message unless you’ve explicitly chosen another source via the anchor selector.
 
@@ -67,7 +67,7 @@ This aligns with the way HL7 v2 messages are structured: each message has segmen
 * `OBX[2]-5.2` → component 2 of field 5 in the **second** OBX segment (segment repeats are indexed).
 
 **Indexes for repeating segments/fields/components**
-HL7 paths can include indexes for repeated segments or repeated fields; if indexes are omitted, the workflow designer documentation states that the first instance is assumed.
+HL7 paths can include indexes for repeated segments or repeated fields; if indexes are omitted, the designer documentation states that the first instance is assumed.
 
 **How to discover HL7 paths quickly**
 In the HL7 Soup editor, you can right-click on text inside an HL7 message and use **Copy Path** to copy its HL7 path.
@@ -80,7 +80,7 @@ Integration Soup supports automatic encoding when setting values, and the platfo
 
 ### XML and JSON paths
 
-For XML, use slash-separated node names, one-based positions for repeated nodes, and `@` for attributes. For example, `Patient/ID/@type` selects an XML attribute; `breakfast/food[2]/name` selects the second food's name. Prefix an XML expression with `xpath:` to use standard .NET XPath instead of the default workflow path syntax.
+For XML, use slash-separated node names, one-based positions for repeated nodes, and `@` for attributes. For example, `Patient/ID/@type` selects an XML attribute; `breakfast/food[2]/name` selects the second food's name. Prefix an XML expression with `xpath:` to use standard .NET XPath instead of the default integration path syntax.
 
 For Version 4 and Version 5 JSON bindings, save slash-separated **property names** and **one-based** array positions. For example, `patient/name[1]/given` selects the first name’s `given` property. See [JSON binding examples](../paths.md#json-paths).
 
@@ -91,7 +91,7 @@ In the HL7→XML tutorial transcript, mapping `PID-5.2` into an XML “First Nam
 
 CSV paths are column ordinals in square brackets.
 
-* Workflow Designer description: “A CSV path is just the index of the field in square brackets.”
+* Description in the designer: “A CSV path is just the index of the field in square brackets.”
 * Coding cheat sheet is explicit about the base: “Just use the **0 based index** in a square bracket. E.g. `[0]` is the 1st and `[1]` is the 2nd item in the CSV.”
 
 **Examples (CSV):**
@@ -104,7 +104,7 @@ CSV paths are column ordinals in square brackets.
 Integration Soup includes built-in database activities:
 
 * **Database Query** can run SQL, and if you use a `SELECT`, it can retrieve results that you can include in your messages.
-* Database activities emphasize parameter usage (to help avoid SQL injection) and UI workflows that bind message values to `@Parameters`.
+* Database activities emphasize parameter usage (to help avoid SQL injection) and offer a UI that binds message values to `@Parameters`.
 
 **Binding values into SQL parameters**
 When writing a Database Query, parameters (like `@PatientID`) appear and you can drag corresponding fields from the binding tree onto parameters.
@@ -113,19 +113,19 @@ For locating values in a returned single-row result, apply the same “column or
 
 Because CSV ordinals are **explicitly 0-based** in Integration Soup, while SQL in general commonly treats “column position” references as **1-based** (“first column”, “second column”), the safest operational approach is:
 
-* Use the **Binding Tree / logs** to confirm what ordinal Integration Soup exposes for your database result output when you need to reference it by index. (Workflow logs can highlight the path used by a binding/transformer when you click a faulty binding in logs.)
+* Use the **Binding Tree / logs** to confirm what ordinal Integration Soup exposes for your database result output when you need to reference it by index. (Integration logs can highlight the path used by a binding/transformer when you click a faulty binding in logs.)
 
-## Using paths in workflow features
+## Using paths in an integration
 
 ### Bindings and message templates
 
 A **Message Template** is an example of the message structure you expect to receive/send; it doesn’t need real data—its purpose is to drive mapping and binding. When you paste a template, the Bindings panel is populated with a tree representing that structure.
 
-When you drag fields from the Binding Tree into a template, the product often creates a variable placeholder and the transformers needed to set that variable “behind the scenes.” This is described explicitly in the Workflow Designer tutorial: dropping a binding into a message template creates a Set Variable transformer and inserts a variable placeholder into the message.
+When you drag fields from the Binding Tree into a template, the product often creates a variable placeholder and the transformers needed to set that variable “behind the scenes.” This is described explicitly in the designer tutorial: dropping a binding into a message template creates a Set Variable transformer and inserts a variable placeholder into the message.
 
 ### Mapping transformers
 
-Mapping transformers connect a **Source Path** (read) to a **To** path (write). The Workflow Designer calls out that these fields are populated with syntax representing where in the message to get and set values—and you can either drag from the trees or type paths like `PID-5.1`.
+Mapping transformers connect a **Source Path** (read) to a **To** path (write). The designer calls out that these fields are populated with syntax representing where in the message to get and set values—and you can either drag from the trees or type paths like `PID-5.1`.
 
 Two powerful behaviors matter for “definitive path usage”:
 
@@ -138,7 +138,7 @@ This is also consistent with the message API behavior described in the coding ch
 
 Filters and conditionals use paths as operands within logical criteria—for example filtering only appointment messages by `MSH-9.2 = S12`.
 
-The Workflow Designer supports complex criteria with AND/OR groupings; the tutorial describes adding multiple criteria arguments and grouping “like brackets.”
+The designer supports complex criteria with AND/OR groupings; the tutorial describes adding multiple criteria arguments and grouping “like brackets.”
 
 For repeating content, Integration Soup supports **For Each / Next** transformers to loop over repeated values (e.g., OBX segments). When inside a loop, any binding/mapping that references something in the loop item uses the iterated item’s value.
 
@@ -146,7 +146,7 @@ For repeating content, Integration Soup supports **For Each / Next** transformer
 
 ### Variables as the bridge between “path world” and “string/template world”
 
-Workflow variables are a core technique for using path-located values in places that aren’t themselves “a path field”—for example, filenames, HTTP payloads, or (in some cases) DB connection strings.
+Integration variables are a core technique for using path-located values in places that aren’t themselves “a path field”—for example, filenames, HTTP payloads, or (in some cases) DB connection strings.
 
 * Variables can be inserted into messages and text settings using `${VariableName}` syntax and are replaced at runtime.
 * Many activity properties can use variables; a tutorial example uses variables to build a file name from patient identifiers and names, pulled from HL7 paths like `PID-3`, `PID-5.1`, `PID-5.2`.
@@ -183,14 +183,14 @@ https://Server:8080/HL7Soup/Urology?PatientID=1000
 
 Headers are also part of the HTTP surface area; release notes indicate headers can be added to HTTP senders, and specifically note that only the Receivers version supports bound values for headers.
 
-For practice, treat URL path segments, query string parameters, and headers like any other bindable field: if it can be bound, it will have a path/variable strategy. Where Integration Soup exposes those values in a binding tree, use that tree (and Workflow Designer log highlighting) to confirm the exact path syntax for your particular workflow.
+For practice, treat URL path segments, query string parameters, and headers like any other bindable field: if it can be bound, it will have a path/variable strategy. Where Integration Soup exposes those values in a binding tree, use that tree (and the log highlighting in the designer) to confirm the exact path syntax for your particular integration.
 
 ## Reliability rules: precision, escaping, and troubleshooting
 
 ### Precision rules that prevent ambiguous or fragile mappings
 
 HL7 integration guides consistently describe addressing down to the component level (e.g., `OBX-5.2` denoting the second component of field 5 of `OBX`).
-In practical workflow design, prefer “as specific as necessary” paths:
+When you design an integration, prefer “as specific as necessary” paths:
 
 * Use components where composite fields exist (`PID-3.1`, `PID-5.2`, etc.).
 * Use segment indexes where segments repeat (`OBX[2]...`).
@@ -210,13 +210,13 @@ At the message-API level, the same concept is exposed as:
 
 When troubleshooting “wrong value mapped” or “path not found,” use product features that surface path/location:
 
-* Workflow logs can highlight the current path in Message Template, Binding Tree, and Transformers when you click a faulty binding value.
+* Integration logs can highlight the current path in Message Template, Binding Tree, and Transformers when you click a faulty binding value.
 * In the HL7 Soup editor, right-click > Copy Path speeds up correct HL7 path acquisition.
 * Watch the binding color conventions (green = valid path binding; red = invalid path; blue = literal text/variables).
 
-### Canonical examples for workflow instructions
+### Canonical examples for instructions
 
-The patterns below reflect how the product’s workflow model expects you to think about paths (source → destination), and they align with transformer/filter behaviors described in tutorials and release notes.
+The patterns below reflect how the product expects you to think about paths (source → destination), and they align with transformer/filter behaviors described in tutorials and release notes.
 
 **Mapping transformer examples**
 

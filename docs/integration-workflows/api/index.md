@@ -1,6 +1,6 @@
-# Workflow API
+# Integration API
 
-API-focused documentation for workflow runtime/code interfaces and file contracts.
+API-focused documentation for the runtime/code interfaces and file contracts of integrations.
 
 - [Code Context](codingcontext.md)
 - [HL7 Message Cookbook](hl7messagecookbook.md)

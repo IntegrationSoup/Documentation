@@ -1,15 +1,15 @@
 # Web Service Receiver (WCF)
 
 !!! warning "Version 5 compatibility"
-    The V5 host can display a saved WCF receiver workflow but cannot create, import, or run it. Its saved settings do not start a SOAP listener. For an existing integration that must keep its SOAP endpoint, keep that receiver on Integration Host 4.0 and forward its messages to V5 using a supported [HTTP](http-receiver.md) or [MLLP](mllp-receiver.md) receiver. Test the forwarding workflow before changing your production endpoint.
+    The V5 host can display a saved integration with a WCF receiver but cannot create, import, or run it. Its saved settings do not start a SOAP listener. For an existing integration that must keep its SOAP endpoint, keep that receiver on Integration Host 4.0 and forward its messages to V5 using a supported [HTTP](http-receiver.md) or [MLLP](mllp-receiver.md) receiver. Test the forwarding integration before changing your production endpoint.
 
     The fields and operating model below describe the legacy receiver. The restriction does **not** apply to the outbound [Web Service Sender](../sender-activities/web-service-sender.md).
 
 ## What this setting controls
 
-`WebServiceReceiverSetting` defines a SOAP web service endpoint that accepts a single string message parameter, converts that payload into an Integration Soup message, runs the workflow, and returns a string response through the SOAP operation.
+`WebServiceReceiverSetting` defines a SOAP web service endpoint that accepts a single string message parameter, converts that payload into an Integration Soup message, runs the integration, and returns a string response through the SOAP operation.
 
-This document is about the persisted workflow JSON contract and the runtime effects of those fields.
+This document is about the persisted integration JSON contract and the runtime effects of those fields.
 
 ## Scope
 
@@ -18,13 +18,13 @@ This setting combines:
 - WCF/SOAP endpoint hosting
 - optional HTTPS and username/password authentication
 - inbound message typing
-- workflow response generation
+- response generation
 
-Only serialized workflow JSON fields are covered.
+Only serialized integration JSON fields are covered.
 
 ## Shared reference
 
-For canonical enum numeric mappings used across workflow JSON, see [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For canonical enum numeric mappings used across integration JSON, see [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 For Integrations code API interface contracts used by custom code, see [IMessage in Integration Soup](../api/imessage.md).
 
@@ -34,7 +34,7 @@ For Integrations code API interface contracts used by custom code, see [IMessage
 flowchart TD
     A[SOAP client calls SendMessage(string message)] --> B[Optional HTTPS and username/password validation]
     B --> C[Extract string payload from SOAP body]
-    C --> D[Create workflow message using MessageType]
+    C --> D[Create message using MessageType]
     D --> E[Run filters, variable transformers, activities]
     E --> F[Choose response mode]
     F --> G[Return string result in SOAP response body]
@@ -44,7 +44,7 @@ Important non-obvious points:
 
 - The SOAP contract is effectively one string-in, string-out operation.
 - The payload inside the SOAP body is treated as plain text and then parsed according to `MessageType`.
-- The receiver is not supported in the .NET Core host path. It only runs when the workflow is hosted in the older .NET Framework application path.
+- The receiver is not supported in the .NET Core host path. It only runs when the integration is hosted in the older .NET Framework application path.
 - The endpoint URL is built from the machine name, port, and `ServiceName`. It is not authored as an arbitrary full URL.
 
 ## JSON shape
@@ -177,7 +177,7 @@ These fields still serialize but are not the practical way to author new JSON fo
 - `CertificateStoreName`
 - `CertificateX509FindType`
 
-For current Web Service receiver behavior, `CertificateThumbPrint` is the meaningful custom-certificate selector. New JSON should omit the legacy certificate-location fields unless you are maintaining older existing workflow files.
+For current Web Service receiver behavior, `CertificateThumbPrint` is the meaningful custom-certificate selector. New JSON should omit the legacy certificate-location fields unless you are maintaining older existing integration files.
 
 ## Authentication fields
 
@@ -274,7 +274,7 @@ For most SOAP/XML or SOAP/JSON scenarios, this is omitted.
 
 Sample inbound payload used for bindings and design-time structure.
 
-This does not change the generated SOAP contract. It only helps workflow authoring.
+This does not change the generated SOAP contract. It only helps you author the integration.
 
 ## Response fields
 
@@ -369,17 +369,17 @@ Critical limitation:
 - For non-HL7 payloads such as XML, JSON, Text, Binary, and DICOM, built-in generated responses may be empty or not useful.
 - For most SOAP integrations, `ReturnCustomResponse = true` is the correct mode.
 
-## Workflow linkage fields
+## Integration linkage fields
 
 ### `Activities`
 
-Ordered list of downstream workflow activity GUIDs.
+Ordered list of downstream activity GUIDs.
 
 ### `Filters`
 
 GUID of the receiver filter set.
 
-If filters reject the message, workflow processing stops at the receiver and the response behavior depends on the configured response mode.
+If filters reject the message, processing stops at the receiver and the response behavior depends on the configured response mode.
 
 ### `VariableTransformers`
 
@@ -399,7 +399,7 @@ If `true`, the setting is disabled.
 
 ### `WorkflowPatternName`
 
-Workflow display/pattern name.
+The display name of the integration.
 
 ### `Id`
 
@@ -469,7 +469,7 @@ Do not expect this to protect a plain HTTP endpoint.
 
 ## Pitfalls and hidden outcomes
 
-- The Web Service receiver is not supported when the workflow runs in the .NET Core host path. It requires the .NET Framework host path.
+- The Web Service receiver is not supported when the integration runs in the .NET Core host path. It requires the .NET Framework host path.
 - `UseSoap12` is runtime-significant but not exposed by the current receiver dialog.
 - `Authentication = true` has no meaningful effect unless `UseSsl = true`.
 - The service URL is based on the machine name, not an arbitrary host name and not the caller's preferred alias.
@@ -544,5 +544,5 @@ Do not expect this to protect a plain HTTP endpoint.
 ## Useful public references
 
 - [Integration Soup](https://www.integrationsoup.com/)
-- [Workflow Designer Help](https://www.integrationsoup.com/InAppTutorials/WorkflowDesignerHelp.html)
+- [Create Simple HL7 Receivers](https://www.integrationsoup.com/InAppTutorials/WorkflowDesignerHelp.html)
 - [Send HL7 To a Database With Activities](https://www.integrationsoup.com/hl7tutorialaddpatienttodatabasewithactivities.html)

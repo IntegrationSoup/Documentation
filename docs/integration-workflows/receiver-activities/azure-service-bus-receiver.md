@@ -2,7 +2,7 @@
 
 This is an **Azure Activities Extension Library** activity.
 
-It is available only when the Azure extension library is installed on the workflow host. For the extension package and install notes, see [Azure Activities](../extension-libraries/azure-activities.md).
+It is available only when the Azure extension library is installed on the Integration Soup host. For the extension package and install notes, see [Azure Activities](../extension-libraries/azure-activities.md).
 
 ## What this setting controls
 
@@ -47,7 +47,7 @@ Azure Service Bus connection string.
 Important runtime behavior:
 
 - this field supports **Global Variable** replacement
-- it does **not** support per-message workflow variable processing
+- it does **not** support integration variables per message
 - the receiver resolves it when the receiver starts, not once per message
 
 ### `TargetType`
@@ -78,7 +78,7 @@ JSON enum values:
 
 Behavior:
 
-- `PeekLock`: message is completed after successful workflow processing
+- `PeekLock`: message is completed after the integration has processed it successfully
 - `ReceiveAndDelete`: message is removed as soon as it is received
 
 ### `DeadLetterOnError`
@@ -106,7 +106,7 @@ Azure Service Bus prefetch count. Negative values are treated as `0`.
 
 ### `MessageType`
 
-Controls how the inbound bytes are converted into the workflow message.
+Controls how the inbound bytes are converted into the integration's message.
 
 Behavior:
 
@@ -119,7 +119,7 @@ Text encoding used for inbound text decoding.
 
 If the encoding name is empty or invalid, UTF-8 is used.
 
-## Workflow variables created by the receiver
+## Integration variables created by the receiver
 
 ### Fixed Service Bus variables
 
@@ -145,7 +145,7 @@ These are always created when a message is received:
 
 ### Dynamic application-property variables
 
-At runtime, each incoming Service Bus application property is also exposed as a workflow variable:
+At runtime, each incoming Service Bus application property is also exposed as an integration variable:
 
 ```text
 ServiceBusApp<PropertyName>
@@ -174,8 +174,8 @@ In both versions, the broker supplies the values at run time. In Version 5, prop
 ### `PeekLock`
 
 - success: complete the message
-- workflow error with `DeadLetterOnError = false`: abandon the message
-- workflow error on the main queue or subscription with `DeadLetterOnError = true`: move the message to the dead-letter subqueue
+- an error in the integration with `DeadLetterOnError = false`: abandon the message
+- an error in the integration on the main queue or subscription with `DeadLetterOnError = true`: move the message to the dead-letter subqueue
 
 ### Version 5 dead-letter settlement
 
@@ -200,7 +200,7 @@ New `AzureServiceBusReceiverSetting` defaults:
 ## Pitfalls and hidden outcomes
 
 - `ConnectionString`, `EntityName`, and sometimes `SubscriptionName` are startup settings, not per-message values.
-- If a workflow depends on an application property, handle messages where it is missing.
+- If an integration depends on an application property, handle messages where it is missing.
 - Most real business data should come from the inbound message body. Service Bus application properties are best treated as transport metadata.
 - `ReceiveAndDelete` removes the safety net of retry, abandon, and dead-letter handling.
 
