@@ -192,9 +192,9 @@ Supporting references for the table’s rules: HL7/XML/JSON/CSV path definitions
 
 ```mermaid
 flowchart LR
-  A[Source Activity\n(Receiver default or selected via anchor)] --> B[Locator\n(HL7 / XML-JSON / CSV / SQL)]
-  B --> C[Transformer\n(Map / Set Variable / Filter)]
-  C --> D[Destination\n(Current activity message path\nor integration variable)]
+  A["Source Activity<br/>(Receiver default or selected via anchor)"] --> B["Locator<br/>(HL7 / XML-JSON / CSV / SQL)"]
+  B --> C["Transformer<br/>(Map / Set Variable / Filter)"]
+  C --> D["Destination<br/>(Current activity message path<br/>or integration variable)"]
 ```
 
 The “Source Activity” selection is the anchor/button behavior described in the designer tutorial; transformers execute before the activity and operate on the current activity message and variables.

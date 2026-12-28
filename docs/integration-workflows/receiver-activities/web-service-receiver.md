@@ -32,7 +32,7 @@ For Integrations code API interface contracts used by custom code, see [IMessage
 
 ```mermaid
 flowchart TD
-    A[SOAP client calls SendMessage(string message)] --> B[Optional HTTPS and username/password validation]
+    A["SOAP client calls SendMessage(string message)"] --> B[Optional HTTPS and username/password validation]
     B --> C[Extract string payload from SOAP body]
     C --> D[Create message using MessageType]
     D --> E[Run filters, variable transformers, activities]

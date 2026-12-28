@@ -29,7 +29,7 @@ flowchart TD
     C -- true --> E[Create initial response message object]
     E --> D
     D --> F[Script reads/updates messages and variables]
-    F --> G[Response (if present) becomes activity response]
+    F --> G["Response (if present) becomes activity response"]
 ```
 
 Important non-obvious behavior:
@@ -231,5 +231,5 @@ New `CodeSenderSetting` defaults:
 ## Useful public references
 
 - [Integration Soup](https://www.integrationsoup.com/)
-- [Using Variables in HL7 Soup](https://www.integrationsoup.com/hl7tutorialusingvariables.html)
-- [Using Transformers](https://www.integrationsoup.com/hl7tutorialusingtransformers.html)
+- [What Are Variables](https://www.integrationsoup.com/inapptutorials/whatarevariables.html)
+- [What Are Transformers](https://www.integrationsoup.com/inapptutorials/whataretransformers.html)
