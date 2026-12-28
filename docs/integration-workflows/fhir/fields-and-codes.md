@@ -99,6 +99,8 @@ You can map a whole HL7 v2 field, or one component of it.
 | OBX-5 `13.50` | `valueQuantity/value` | `13.50`, with its last zero |
 | OBX-8 `H` | `interpretation` | code H, High |
 | OBX-11 `F` | `status` | `final` |
+| ORC-2 `1234^EHR^2.16.840.1.113883.19.5^ISO` | `identifier` | value `1234`, system `urn:oid:2.16.840.1.113883.19.5`, assigned by EHR |
+| TQ1-3 `BID` | `dosageInstruction/timing` | code BID, twice a day |
 
 It works in the other direction too. A FHIR birth date that you map to PID-7 arrives as `19800131`, and `female` arrives in PID-8 as `F`. To get a whole field for HL7 v2, end the path with `$hl7`:
 
@@ -123,12 +125,31 @@ You seldom have to type that either. Drop a FHIR field on an HL7 v2 field, or ch
 - **The unit of a reference range** is left out when it is the unit of the result, because OBX-6 has it. Another unit stays: `3.9-5.5 mmol/L`.
 - **A status that is unknown** leaves the field empty, because HL7 v2 has no code for it.
 
+Many HL7 v2 fields and components take one part of a FHIR field: a family name, a code, an amount, or one of two dates. A drop picks the part by the data type of the HL7 v2 field, and the path shows which part it is, so you can change it:
+
+| FHIR field | Dropped on | Path | Result |
+| --- | --- | --- | --- |
+| `name` | PID-5.1 | `name/family` | `Miller` |
+| `telecom[phone]` | PID-13.2 | `telecom[phone]/use/$hl7` | `PRN` |
+| `code` | OBX-3 | `code/$hl7` | `8867-4^Heart rate^LN` |
+| `code` | OBX-3.1 | `code/coding/code` | `8867-4` |
+| `code` | OBX-3.3 | `code/coding/system/$hl7` | `LN` |
+| `valueQuantity` | OBX-5 | `valueQuantity/$hl7` | `72` |
+| `period`, of a visit | PV1-44 | `period/start/$hl7` | `20260105083000-0500` |
+| `period`, of a visit | PV1-45 | `period/end/$hl7` | `20260107140000-0500` |
+| `identifier[MR]` | PID-3 | `identifier[MR]/$hl7` | `12345^^^&http://hospital.example.org/mrn&URI^MR` |
+| `identifier[SS]` | PID-19 | `identifier[SS]/value` | `444-22-2222` |
+| `identifier`, of an order | ORC-2 | `identifier/$hl7` | `1234^EHR^2.16.840.1.113883.19.5^ISO` |
+| `relationship`, wife | NK1-3 | `relationship/$hl7` | `SPO^wife^HL70063` |
+| `dosageInstruction/timing`, every 8 hours | TQ1-3 | `dosageInstruction/timing/$hl7` | `Q8H` |
+| `performer`, of an immunization | RXA-10 | `performer/actor` | the name of the person |
+
 ### Codes
 
 Codes are converted the way HL7's own guide from v2 to FHIR says. A few things to know:
 
 - **A code without a counterpart stays as it is.** If a system sends `X` in PID-8, the FHIR message has `X` too, and [the check](checking.md) reports it. Use a data table to turn a hospital's own codes into the codes of FHIR.
-- **An identifier needs a system.** From `12345^^^HOSP^MR` the patient's identifier gets the type, the value, and the name HOSP, but no system, because HOSP is not an address or an OID. Write the system into the message yourself, such as `http://hospital.example.org/mrn`. The owner of the FHIR server can tell you which one they use. If the HL7 v2 field names a system as well, as PID-3 in the table above does, that one is used. To keep the one in the message, map only the number: PID-3.1 to `identifier[MR]/value`.
+- **An identifier needs a system.** From `12345^^^HOSP^MR` the patient's identifier gets the type, the value, and the name HOSP, but no system, because HOSP is not an address or an OID. Write the system into the message yourself, such as `http://hospital.example.org/mrn`. The owner of the FHIR server can tell you which one they use. If the HL7 v2 field names a system as well, as PID-3 in the table above does, that one is used. To keep the one in the message, map only the number: PID-3.1 to `identifier[MR]/value`, or ORC-2.1 to `identifier/value`.
 - **Marital status.** `A` means separated in HL7 v2 and annulled in FHIR. A value that comes straight from an HL7 v2 field is read as HL7 v2, and one from a data table as FHIR. From a variable, a CSV file, or a script, only the letters that mean the same in both become a code: S, M, D, W, and I. Send words for the others, such as `Legally Separated`, or use a data table. A letter that could mean two things is kept as text.
 - **Relationship.** A letter in NK1-3 is kept as text, because hospitals have their own tables for it. NK1-7 uses a table that FHIR uses as well, and becomes a code.
 
