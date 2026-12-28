@@ -42,6 +42,8 @@ You can also paste text or drop a file into any of the three. The window looks a
 | **Servers, senders, receivers** | Practice ones, inside the page | Real ones | Real ones, for administrators |
 | **Your files** | Stay on your computer. Nothing is uploaded. | Stay on your computer until you send something. | Stay in your browser until you send something. |
 
+On Windows, the setup asks which of the three you want in the Start menu and on the desktop. All three are installed, and each opens the others. To change it later, find HL7 Soup in the Windows list of installed apps and choose **Modify**.
+
 When HL7 Soup Desktop is [connected to a server](../version-5/message-editor.md#choose-where-the-editor-connects), the windows come from that server:
 
 - The server has to have them. If the window says **Page not found**, choose **Self-hosted on this computer** in the **Desktop connection settings**, or use a server that has them.

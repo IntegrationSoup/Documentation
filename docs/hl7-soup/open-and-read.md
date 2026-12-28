@@ -30,12 +30,22 @@ Click something in one part, and the others go to the same place.
 | **List** | The records of the file. Beside **Records** are the tabs **Problems**, **Compare**, and those for [servers and receivers](servers-and-receivers.md). |
 | **Story** | What the selected record says, in plain English. |
 | **Text** | The record as it stands in the file. In Inferno, switch between **JSON** and **XML**. |
-| **Fields** | Every field with a name that you can read. Below it are its name in the standard and the HL7 v2 field that it goes with, such as `PID-5` for the name. |
+| **Fields** | Every field with a name that you can read. With it stand its name in the standard and the HL7 v2 field that it goes with, such as `PID-5` for the name. |
 | **Statistics** | What the selected field holds in every record of the file. |
 
 On a phone, the parts are tabs at the bottom.
 
 If you don't need the HL7 v2 names, choose **Tools → Hide the HL7 v2 names**.
+
+## Choose how the form looks
+
+Click the icon at the top right of **Fields**, or choose **Tools → How the form looks…**, and pick what suits you. The form changes at once, and the window remembers your choice.
+
+| Setting | What you can choose |
+| --- | --- |
+| **Look** | **Adapts to the width** puts the labels beside the boxes in a narrow form, and above them in a wide one. **Paper form** has boxes that touch, each with its label in the corner. **Labels beside** keeps the labels beside the boxes, in one column or two. |
+| **Spacing** | **Compact** shows as many fields as fit. **Roomy** leaves plenty of space around them. **Normal** is in between. |
+| **Parts of a name** | While you type a name, an address, or a dose, the window shows what it made of each word: **Tiny, under it** in the same box, or **On a line below**, which moves the other fields down. |
 
 ## Read the story
 
