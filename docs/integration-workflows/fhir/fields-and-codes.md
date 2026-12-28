@@ -108,6 +108,21 @@ It works in the other direction too. A FHIR birth date that you map to PID-7 arr
 | `Patient/birthDate/$hl7` | `19800131` |
 | `Patient/gender/$hl7` | `F` |
 
+You seldom have to type that either. Drop a FHIR field on an HL7 v2 field, or choose **Whole field, for HL7 v2** in the field list, and the value gets the form that HL7 v2 has for it:
+
+| FHIR field | HL7 v2 | Result |
+| --- | --- | --- |
+| `interpretation`, high | OBX-8 | `H` |
+| `referenceRange` from 70 to 99 | OBX-7 | `70-99` |
+| `referenceRange` with one end | OBX-7 | `>60` or `<5` |
+| `status`, amended or corrected | OBX-11 | `C` |
+| `extension[us-core-race]` | PID-10 | `2106-3^White^CDCREC` |
+| `class`, an observation stay | PV1-2 | `O` |
+| `participant/type`, the attending doctor | ROL-3 | `AT^attender^HL70443` |
+
+- **The unit of a reference range** is left out when it is the unit of the result, because OBX-6 has it. Another unit stays: `3.9-5.5 mmol/L`.
+- **A status that is unknown** leaves the field empty, because HL7 v2 has no code for it.
+
 ### Codes
 
 Codes are converted the way HL7's own guide from v2 to FHIR says. A few things to know:
