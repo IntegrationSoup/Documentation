@@ -45,7 +45,8 @@ Compilation or MSI database inspection alone does not prove these scenarios.
 Extension release 5.0.3 and a version 5 browser build with designer assistance
 provide optional help while configuring activities. SFTP shows the private-key
 passphrase field when a private-key path is present; hiding it does not clear its
-saved value. AWS S3 offers **Load buckets**, and Azure Blob offers **Load containers**.
+saved value. AWS S3 offers **Load buckets**, AWS SQS offers **Load queues**, AWS SNS
+offers **Load topics**, and Azure Blob offers **Load containers**.
 These buttons use literal connection settings to list choices from the service.
 The server account needs network access and the supplied credentials need list
 permission. Names can also be entered manually, including workflow expressions;
