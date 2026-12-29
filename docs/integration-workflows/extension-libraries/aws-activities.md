@@ -126,7 +126,7 @@ Both accept **Message Attributes JSON**, with at most ten uniquely named attribu
 
 Use `StringValue` for String and Number attributes, and a base64 `BinaryValue` for Binary ones.
 
-Type the Queue URL or Topic ARN; the designer does not load a list of queues or topics.
+In the version 5 designer, **Load queues** and **Load topics** list what the account has in the chosen region, so you can pick the Queue URL or Topic ARN. **Load queues** is also on **AWS SQS Receive**. The buttons need a literal Region, Access Key ID and Secret Access Key, and a key that may list (`sqs:ListQueues` or `sns:ListTopics`). Without that permission, or when the account has more than 256, type the Queue URL or Topic ARN; the step works the same.
 
 ## AWS SQS Receive
 
