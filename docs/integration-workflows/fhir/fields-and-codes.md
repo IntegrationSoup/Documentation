@@ -145,6 +145,13 @@ Many HL7 v2 fields and components take one part of a FHIR field: a family name, 
 | `dosageInstruction/timing`, every 8 hours | TQ1-3 | `dosageInstruction/timing/$hl7` | `Q8H` |
 | `performer`, of an immunization | RXA-10 | `performer/actor` | the name of the person |
 
+In a message template, two kinds of drops fill the whole HL7 v2 field, wherever in it you let go. The mark shows this while you drag:
+
+- **A whole name, address, phone number, ID, or code** on a field that already has a value. `name` on `Smith` in `Smith^John^A` replaces all of `Smith^John^A`, so no part of the example stays beside the new value. A single part, such as the family name, goes to the part under the pointer.
+- **A link to a person**, such as the attending doctor of a visit, on a field for a person, such as PV1-7. The field gets the person's number, last name, and first name from the linked record, if that record is in the message.
+
+To drop at the exact character under the pointer, hold Ctrl.
+
 ### Codes
 
 Codes are converted the way HL7's own guide from v2 to FHIR says. A few things to know:
