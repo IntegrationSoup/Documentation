@@ -1,8 +1,8 @@
 # Examples
 
-End-to-end workflow examples, including message templates and mappings.
+End-to-end integration examples, including message templates and mappings.
 
-## Tutorial Workflow Files
+## Tutorial Integration Files
 
 - [SenderExample.hl7workflow](SenderExample.hl7workflow)  
   Based on the Getting Started tutorial (Part 1): directory scan receiver (HL7 files) -> CSV file writer sender.
@@ -12,5 +12,5 @@ End-to-end workflow examples, including message templates and mappings.
 
 ## Notes
 
-- Import these files into Integration Soup Integration Host as workflow files.
+- Import these files into Integration Soup.
 - File paths and endpoints use tutorial-style placeholders and should be adjusted for your environment.

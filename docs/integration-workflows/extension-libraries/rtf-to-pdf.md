@@ -2,7 +2,7 @@
 
 The RTF to PDF Extension Library adds the **Convert RTF to PDF** activity to Integration Soup.
 
-Use it when your workflow receives referrals, letters, or reports as RTF and you want a PDF result for storage, review, or onward delivery.
+Use it when your integration receives referrals, letters, or reports as RTF and you want a PDF result for storage, review, or onward delivery.
 
 ## Download
 
@@ -14,7 +14,7 @@ Use it when your workflow receives referrals, letters, or reports as RTF and you
 - LibreOffice must be installed on the Integration Soup server.
 - If LibreOffice is not installed in the default location, set `RTFTOPDF_LIBREOFFICE_PATH` to `soffice.exe` or `soffice.com`.
 
-## Using it in a workflow
+## Using it in an integration
 
 1. Install the MSI on the Integration Soup server.
 2. Install LibreOffice on that same server if it is not already present.
@@ -39,7 +39,7 @@ Example:
 {\rtf1\ansi\deff0{\fonttbl{\f0 Calibri;}}\f0\fs24 Sample RTF content.\par}
 ```
 
-If the RTF is produced earlier in the workflow, insert that earlier activity message so the converter always uses the current content.
+If the RTF is produced earlier in the integration, insert that earlier activity message so the converter always uses the current content.
 
 ## Response message
 
@@ -51,7 +51,7 @@ Inside Integration Soup, binary content is represented as base64 text.
 
 - Converting embedded clinical letters into PDF
 - Normalizing rich text content into a consistent output format
-- Producing PDF documents before a later workflow step stores or delivers them
+- Producing PDF documents before a later step stores or delivers them
 
 ## Troubleshooting
 

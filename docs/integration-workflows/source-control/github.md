@@ -2,11 +2,11 @@
 
 ## What this page covers
 
-This page explains how to use GitHub around the workflow directory:
+This page explains how to use GitHub around the integration folder:
 
-- storing workflow files in a GitHub repository
+- storing integration files in a GitHub repository
 - seeing Integration Soup saves as normal git changes
-- using GitHub Actions to deploy workflow files
+- using GitHub Actions to deploy integration files
 - understanding where GitHub ends and target-side automation begins
 
 ---
@@ -15,11 +15,11 @@ This page explains how to use GitHub around the workflow directory:
 
 ```mermaid
 flowchart LR
-    A[Integration Soup saves workflow file] --> B[Git working tree shows file change]
+    A[Integration Soup saves integration file] --> B[Git working tree shows file change]
     B --> C[Commit and push to GitHub]
     C --> D[GitHub repository]
     D --> E[GitHub Actions workflow]
-    E --> F[Target host workflow directory]
+    E --> F[Integration folder of the target host]
     F --> G[Integration Soup imports the file]
 ```
 
@@ -29,13 +29,13 @@ flowchart LR
 
 Two layouts work well.
 
-### Layout A: repository working copy equals the workflow directory
+### Layout A: repository working copy equals the integration folder
 
 Use this when:
 
 - one host is the main authoring host
 - operators are comfortable committing directly from that machine
-- the repository contains mostly workflow files
+- the repository contains mostly integration files
 
 Typical shape:
 
@@ -49,15 +49,15 @@ C:\ProgramData\popokey\HL7SoupIntegrationServer\Workflows
 Benefits:
 
 - Integration Soup saves become normal git file modifications
-- deleting a workflow becomes a normal git deletion
+- deleting an integration becomes a normal git deletion
 - no extra copy step is required on the authoring host
 
 Trade-offs:
 
-- repository metadata lives in the workflow directory
+- repository metadata lives in the integration folder
 - this pattern is most natural on the host that owns the working copy
 
-### Layout B: repository contains a `workflows/` folder that is deployed into the workflow directory
+### Layout B: repository contains a `workflows/` folder that is deployed into the integration folder
 
 Use this when:
 
@@ -81,25 +81,25 @@ Benefits:
 
 - cleaner repository structure
 - easier to add CI/CD and deployment assets
-- easier to package the same workflow set for multiple targets
+- easier to package the same set of integrations for multiple targets
 
 Trade-offs:
 
-- requires an explicit copy or deploy step into the host workflow directory
+- requires an explicit copy or deploy step into the host's integration folder
 
 ---
 
 ## Local authoring flow
 
-When the workflow directory is a Git working copy, the normal operator flow is:
+When the integration folder is a Git working copy, the normal operator flow is:
 
-1. Edit or import a workflow in Integration Soup.
-2. Integration Soup writes the current `.hl7Workflow` file to the workflow directory when workflow history and archive saving is enabled.
+1. Edit or import an integration in Integration Soup.
+2. Integration Soup writes the current `.hl7Workflow` file to the integration folder when history and archive saving is enabled.
 3. Git sees the change as a normal modified, added, or deleted file.
 4. Review the change with normal git tooling.
 5. Commit and push to GitHub.
 
-This keeps source control outside the product while still making the workflow directory the source-controlled working set.
+This keeps source control outside the product while still making the integration folder the source-controlled working set.
 
 ---
 
@@ -109,7 +109,7 @@ GitHub Actions is useful when you want GitHub to coordinate deployment after a p
 
 Typical model:
 
-- push workflow file changes to GitHub
+- push integration file changes to GitHub
 - let a GitHub Actions workflow react to `push`
 - optionally allow manual redeploy with `workflow_dispatch`
 - run the deployment on a self-hosted runner that can reach the target host or target share
@@ -128,12 +128,12 @@ One of these still has to exist on the target side:
 
 The example below assumes:
 
-- the repository keeps workflow files in `workflows/`
-- a Windows self-hosted runner can reach the target workflow directory
-- the target host is already configured to import from its local workflow directory
+- the repository keeps integration files in `workflows/`
+- a Windows self-hosted runner can reach the target integration folder
+- the target host is already configured to import from its local integration folder
 
 ```yaml
-name: Deploy Integration Soup workflows
+name: Deploy integrations
 
 on:
   push:
@@ -152,7 +152,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Copy workflow files to the target workflow directory
+      - name: Copy the integration files to the target integration folder
         shell: powershell
         run: |
           $source = Join-Path $env:GITHUB_WORKSPACE "workflows"
@@ -192,7 +192,7 @@ In all of these cases, GitHub is only triggering the workflow. A runner or other
 
 ## Practical recommendations
 
-- Keep Integration Soup responsible only for local workflow load and save behavior.
+- Keep Integration Soup responsible only for loading and saving integrations locally.
 - Keep commit, review, branch, and deployment policy in GitHub and external automation.
 - Use a self-hosted runner when deployment needs access to private infrastructure.
 - Prefer complete-file copy or stage-then-rename patterns if large files or network shares are involved.
@@ -200,6 +200,6 @@ In all of these cases, GitHub is only triggering the workflow. A runner or other
 
 ## Related pages
 
-- [Workflow Directory and Source Control](workflow-directory.md)
+- [Integration Folder and Source Control](workflow-directory.md)
 - [Generic Git Patterns](generic-git.md)
 - [Deployment Patterns](deployment-patterns.md)

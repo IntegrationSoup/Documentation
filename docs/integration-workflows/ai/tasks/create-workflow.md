@@ -1,14 +1,14 @@
-# Task: Create Workflow Structure (`AiFunctionType.CreateWorkflow`)
+# Task: Create Integration Structure (`AiFunctionType.CreateWorkflow`)
 
 Builds `AiWorkflowStructure` from natural-language requirements.
 
-This is the planning step for workflow generation.
+This is the planning step for generating an integration.
 
 ---
 
 ## Use when
 
-- you have user requirements but no workflow JSON yet
+- you have user requirements but no integration JSON yet
 - you need one receiver + multiple sender activity plans
 - you want an AI-readable structure before creating concrete settings
 
@@ -25,7 +25,7 @@ This is the planning step for workflow generation.
 ## Instruction input template (copy/paste)
 
 ```text
-Create an Integration Soup workflow structure from the requirements below.
+Create an integration structure for Integration Soup from the requirements below.
 
 Requirements:
 - Receiver/source:
@@ -151,6 +151,6 @@ CSV columns: [0]=MRN, [1]=LastName, [2]=FirstName, [3]=DOB.
 
 ## Next pipeline step
 
-1. [Validate Workflow Structure](validate-workflow-structure.md)
-2. [Refine Workflow Structure](refine-workflow-structure.md) if needed
-3. [Create Workflow Settings List](create-workflow-file-from-workflow-structure.md)
+1. [Validate Integration Structure](validate-workflow-structure.md)
+2. [Refine Integration Structure](refine-workflow-structure.md) if needed
+3. [Create Integration Settings List](create-workflow-file-from-workflow-structure.md)

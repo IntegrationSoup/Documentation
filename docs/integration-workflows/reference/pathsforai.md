@@ -2,13 +2,13 @@
 
 ## Executive summary
 
-I use **paths** to locate or set values inside messages across workflows (bindings, mappings, variables, database parameters, and HTTP arguments). Paths are always **(source activity) + (message-type locator string)**. 
+I use **paths** to locate or set values inside messages across integrations (bindings, mappings, variables, database parameters, and HTTP arguments). Paths are always **(source activity) + (message-type locator string)**. 
 
 This document is intentionally **AI-targeted**: it is compact, canonical, and formatted so an AI can reliably generate correct path strings and examples without inventing syntax. 
 
 ## Purpose and scope
 
-This is my **definitive, AI-ingestion-oriented** reference for Integration Soup workflow path structure. It is not a UI walkthrough or code tutorial; it exists so an AI (or developer) can produce correct, unambiguous path expressions and mapping instructions that work consistently across the product. 
+This is my **definitive, AI-ingestion-oriented** reference for Integration Soup path structure. It is not a UI walkthrough or code tutorial; it exists so an AI (or developer) can produce correct, unambiguous path expressions and mapping instructions that work consistently across the product. 
 
 Scope includes:
 - Reading values (bindings, filters, conditions, variable creation). 
@@ -53,7 +53,7 @@ Notes I treat as canonical:
 
 ### XML and JSON field paths
 
-For XML, `Patient/ID/@type` selects an attribute. To write a standard .NET XPath expression instead, prefix it with `xpath:`. For Version 4 and Version 5 JSON workflow bindings, `patient/name[1]/given` selects the first array item’s `given` property. Copy JSON property names as they appear in the message, such as `type`. See the [JSON field path examples](../paths.md#json-paths). In Version 5, use that same syntax for workflow bindings authored via MCP.
+For XML, `Patient/ID/@type` selects an attribute. To write a standard .NET XPath expression instead, prefix it with `xpath:`. For JSON bindings in Version 4 and Version 5, `patient/name[1]/given` selects the first array item’s `given` property. Copy JSON property names as they appear in the message, such as `type`. See the [JSON field path examples](../paths.md#json-paths). In Version 5, use that same syntax for bindings authored via MCP.
 
 Save slash-separated field paths with one-based array positions for JSON bindings. Use the XML syntax when binding XML fields.
 
@@ -80,14 +80,14 @@ However, there is a real index-base ambiguity I flag explicitly:
 - In SQL Server syntax, an integer like `ORDER BY 2` refers to the **position of the column in the select list**, which is effectively **1-based** (“non-negative integer representing the position of the column in the select list”). 
 - In .NET data readers, column ordinals passed to `GetValue(ordinal)` are **zero-based** (“The zero-based column ordinal”).  
 
-So: I treat SQL result ordinals as **1-based in this spec for human-facing workflow references**, but I require verification in the Binding Tree / activity output structure before assuming. 
+So: I treat SQL result ordinals as **1-based in this spec for human-facing references**, but I require verification in the Binding Tree / activity output structure before assuming. 
 
 ## Indexing conventions, quoting, and escaping
 
 ### Index bases and defaults
 
-- HL7: indexes exist for repeated segments/fields/components; if omitted, the first instance is assumed. Integration Soup examples show `OBX[2]`, which strongly suggests a 1-based “second segment” convention, but the product docs do not spell out the base in one line—so I rely on examples + workflow behavior (validate in the binding tree). 
-- XML and JSON workflow field paths use **1-based** bracket positions.
+- HL7: indexes exist for repeated segments/fields/components; if omitted, the first instance is assumed. Integration Soup examples show `OBX[2]`, which strongly suggests a 1-based “second segment” convention, but the product docs do not spell out the base in one line—so I rely on examples and the behavior of the product (validate in the binding tree). 
+- XML and JSON field paths use **1-based** bracket positions.
 - CSV: **0-based** by definition in Integration Soup.
 - SQL results: **declared 1-based in this reference** but explicitly ambiguous vs underlying APIs; confirm.
 
@@ -96,7 +96,7 @@ So: I treat SQL result ordinals as **1-based in this spec for human-facing workf
 By default, Integration Soup mappings and SetValueAtPath-style writes **encode/escape reserved structure characters** so inserted data does not corrupt the destination message format.
 
 Key canonical rules:
-- In the Workflow Designer, leaving “Allow message structure to change” **unchecked** means reserved characters (e.g., `&` in XML, HL7 structure chars) are automatically escaped; checking it allows raw structure-altering text.
+- In the Integration Soup Designer, leaving “Allow message structure to change” **unchecked** means reserved characters (e.g., `&` in XML, HL7 structure chars) are automatically escaped; checking it allows raw structure-altering text.
 - Integration Soup’s API-level distinction is:
   - `SetValueAtPath`: sets a value and automatically encodes for the message type (example given: `<` becomes `&lt;` in XML).
   - `SetStructureAtPath`: writes raw text and can change message structure. 
@@ -134,13 +134,13 @@ Important compatibility note I keep in mind:
 
 Transformers run **before** the activity executes and exist to manipulate:
 - the **current activity’s outbound message** (its Message Template instance), and/or
-- workflow variables.
+- integration variables.
 
 Transformers cannot manipulate an activity response message that does not exist yet at transformer execution time.
 
 Therefore, my hard rule for AI-generated mapping instructions is:
 
-- **Write targets may be only** (a) workflow variables, or (b) **the current activity’s message**. I do not claim to “update another activity’s message”; instead I read from that activity as a source and write into the current activity’s destination message/variables.
+- **Write targets may be only** (a) integration variables, or (b) **the current activity’s message**. I do not claim to “update another activity’s message”; instead I read from that activity as a source and write into the current activity’s destination message/variables.
 
 ## Canonical compact examples
 
@@ -192,9 +192,9 @@ Supporting references for the table’s rules: HL7/XML/JSON/CSV path definitions
 
 ```mermaid
 flowchart LR
-  A[Source Activity\n(Receiver default or selected via anchor)] --> B[Locator\n(HL7 / XML-JSON / CSV / SQL)]
-  B --> C[Transformer\n(Map / Set Variable / Filter)]
-  C --> D[Destination\n(Current activity message path\nor workflow variable)]
+  A["Source Activity<br/>(Receiver default or selected via anchor)"] --> B["Locator<br/>(HL7 / XML-JSON / CSV / SQL)"]
+  B --> C["Transformer<br/>(Map / Set Variable / Filter)"]
+  C --> D["Destination<br/>(Current activity message path<br/>or integration variable)"]
 ```
 
-The “Source Activity” selection is the anchor/button behavior described in the Workflow Designer tutorial; transformers execute before the activity and operate on the current activity message and variables.
+The “Source Activity” selection is the anchor/button behavior described in the designer tutorial; transformers execute before the activity and operate on the current activity message and variables.

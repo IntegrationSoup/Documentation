@@ -14,7 +14,7 @@ This page documents serialized JSON fields and runtime behavior.
 
 ## Shared reference
 
-For canonical enum numeric mappings used across workflow JSON, see [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For canonical enum numeric mappings used across integration JSON, see [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 For Integrations code API interface contracts used by custom code, see [IMessage in Integration Soup](../api/imessage.md).
 
@@ -119,13 +119,13 @@ This sender is not based on `SenderWithResponseSetting`.
 Runtime behavior:
 
 - on success, sets a text response describing C-STORE success status.
-- on failure, errors the workflow instance.
+- on failure, errors the run.
 
 Practical outcome:
 
 - downstream consumers should treat this activity response as text metadata.
 
-## Workflow linkage fields
+## Integration linkage fields
 
 ### `Filters`
 

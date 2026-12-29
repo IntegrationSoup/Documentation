@@ -1,12 +1,12 @@
-# Task: Import Workflow Definition (`AiFunctionType.ImportWorkflow`)
+# Task: Import Integration Definition (`AiFunctionType.ImportWorkflow`)
 
-Generates concrete activity settings from an external workflow description (for example Mirth).
+Generates concrete activity settings from the description of an integration in another system (for example, a Mirth channel).
 
 ---
 
 ## Use when
 
-- migrating an existing integration channel/workflow into Integration Soup
+- migrating an existing channel or workflow from another system into Integration Soup
 - source details are mostly imported text/config, not greenfield design
 
 ---
@@ -22,7 +22,7 @@ Generates concrete activity settings from an external workflow description (for 
 ## Instruction input template (copy/paste)
 
 ```text
-Import this workflow into Integration Soup setting objects.
+Import this integration into Integration Soup setting objects.
 
 Source platform:
 - Name:

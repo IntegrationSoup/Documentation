@@ -17,7 +17,7 @@ Execution order:
 
 1. Run `Transformers` in order (if present).
 2. Evaluate `Filters` as a condition expression.
-3. Mark the current activity/workflow as filtered when the condition expression evaluates to false.
+3. Mark the current activity/integration as filtered when the condition expression evaluates to false.
 
 Important non-obvious outcome:
 

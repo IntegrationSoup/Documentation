@@ -2,7 +2,7 @@
 
 This is an **Azure Activities Extension Library** activity.
 
-It is available only when the Azure extension library is installed on the workflow host. For the extension package and install notes, see [Azure Activities](../extension-libraries/azure-activities.md).
+It is available only when the Azure extension library is installed on the Integration Soup host. For the extension package and install notes, see [Azure Activities](../extension-libraries/azure-activities.md).
 
 ## What this setting controls
 
@@ -56,7 +56,7 @@ It controls:
 
 Azure Service Bus connection string.
 
-This field supports workflow variable processing at send time, so values such as `${AzureServiceBusConnection}` are resolved when the activity runs.
+This field supports integration variables at send time, so values such as `${AzureServiceBusConnection}` are resolved when the activity runs.
 
 ### `TargetType`
 
@@ -67,7 +67,7 @@ JSON enum values:
 
 ### `EntityName`
 
-Queue or topic name. Supports workflow variable processing at send time.
+Queue or topic name. Supports integration variables at send time.
 
 ## Message body behavior
 
@@ -78,7 +78,7 @@ Behavior by message type:
 - text-based message types use `Encoding`
 - `Binary` and `DICOM` first try to base64-decode the activity text
 - if base64 decoding fails, `Binary` and `DICOM` fall back to encoding the text directly
-- if the workflow message is already a DICOM message with raw DICOM bytes, those bytes are sent directly
+- if the message is already a DICOM message with raw DICOM bytes, those bytes are sent directly
 
 ### `Encoding`
 
@@ -88,7 +88,7 @@ If the encoding name is empty or invalid, UTF-8 is used.
 
 ## Standard Service Bus properties
 
-The following fields support workflow variable processing at send time:
+The following fields support integration variables at send time:
 
 - `ContentType`
 - `Subject`
@@ -139,7 +139,7 @@ New `AzureServiceBusSenderSetting` defaults:
 
 - `TargetType` changes only the description and intent. The actual sender still requires a valid `EntityName`.
 - `ConnectionString` and `EntityName` are required.
-- The sender supports workflow variables in connection and header fields, unlike the receiver startup settings.
+- The sender supports integration variables in connection and header fields, unlike the receiver startup settings.
 - `Binary` and `DICOM` message bodies are safest when the activity message text contains base64.
 
 ## Example

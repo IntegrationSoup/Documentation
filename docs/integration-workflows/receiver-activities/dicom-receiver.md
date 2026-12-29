@@ -2,7 +2,7 @@
 
 ## What this setting controls
 
-`DicomReceiverSetting` defines a DICOM C-STORE listener that accepts inbound associations on a TCP port, validates calling AETs, converts each received DICOM payload into an Integration Soup message, and runs the workflow.
+`DicomReceiverSetting` defines a DICOM C-STORE listener that accepts inbound associations on a TCP port, validates calling AETs, converts each received DICOM payload into an Integration Soup message, and runs the integration.
 
 ## Scope
 
@@ -11,13 +11,13 @@ This setting combines:
 - DICOM listener binding (`Port`)
 - calling AET allow-list control (`AcceptedCallingAETs`)
 - DICOM payload JSON shaping (`MessageTypeOptions` via DICOM options)
-- workflow chaining (`Filters`, `VariableTransformers`, `Activities`)
+- activity chaining (`Filters`, `VariableTransformers`, `Activities`)
 
-Only serialized workflow JSON fields are covered.
+Only serialized integration JSON fields are covered.
 
 ## Shared reference
 
-For canonical enum numeric mappings used across workflow JSON, see [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For canonical enum numeric mappings used across integration JSON, see [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 For shared message-type-option objects, see [MessageTypeOptions JSON Reference](../reference/message-type-options.md).
 
@@ -34,14 +34,14 @@ flowchart TD
     E --> F[C-STORE request received]
     F --> G[Convert DICOM to DicomMessage JSON]
     G --> H[Queue message]
-    H --> I[Workflow dequeues message]
+    H --> I[Integration dequeues message]
     I --> J[Run receiver filters, variable transformers, activities]
 ```
 
 Important non-obvious points:
 
 - The receiver validates calling AET only; called AET (`OurAET`) is currently not enforced in listener acceptance logic.
-- DICOM inbound payloads are queued and processed asynchronously by workflow loop polling.
+- DICOM inbound payloads are queued and processed asynchronously by the integration's polling loop.
 - This receiver is request-ingest only; it does not use receiver response fields from `IReceiverWithResponseSetting`.
 
 ## JSON shape
@@ -153,7 +153,7 @@ Design-time sample payload for mapping/binding assistance.
 
 This is not the source of inbound DICOM runtime content.
 
-## Workflow linkage fields
+## Integration linkage fields
 
 ### `Activities`
 
@@ -181,7 +181,7 @@ If `true`, receiver is disabled.
 
 ### `WorkflowPatternName`
 
-Workflow display/pattern name.
+The display name of the integration.
 
 ### `Id`
 

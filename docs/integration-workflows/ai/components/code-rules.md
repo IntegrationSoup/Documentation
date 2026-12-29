@@ -35,7 +35,7 @@ Generated output should follow these constraints:
 - return plain C# only
 - no markdown fences
 - target .NET Framework 4.8 compatibility
-- use runtime APIs exposed to workflow code context
+- use runtime APIs exposed to integration code context
 - avoid inventing unsupported properties or helper classes
 
 ---

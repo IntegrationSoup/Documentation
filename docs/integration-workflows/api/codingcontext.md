@@ -1,6 +1,6 @@
 # Coding Context
 
-This is the **complete reference** for writing C# code inside Integration Soup workflows using the **Code Transformer**.
+This is the **complete reference** for writing C# code inside integrations using the **Code Transformer**.
 
 Everything you need to know — the `CodeContext`, helpers, message handling, variables, notifications, data tables, HL7-specific functions, extensions, and real-world patterns — is here.
 
@@ -25,10 +25,10 @@ Everything you need to know — the `CodeContext`, helpers, message handling, va
 
 ## 1. Introduction
 
-The **Code Transformer** lets you write arbitrary C# code that runs at any point in your workflow.  
+The **Code Transformer** lets you write arbitrary C# code that runs at any point in your integration.  
 It is the most powerful transformer in Integration Soup and gives you full access to:
 
-- The current workflow state (`workflowInstance`)
+- The current integration state (`workflowInstance`)
 - The current activity (`activityInstance`)
 - All previous activities
 - Messages (HL7, XML, JSON, CSV, etc.)
@@ -74,7 +74,7 @@ GetVariable("PatientID");
 
 | Member                        | Type                  | Description |
 |-------------------------------|-----------------------|-----------|
-| `workflowInstance`            | `IWorkflowInstance`   | Full workflow state |
+| `workflowInstance`            | `IWorkflowInstance`   | Full integration state |
 | `activityInstance`            | `IActivityInstance`   | Current activity |
 | `CurrentActivity`             | `IActivityInstance`   | Shortcut to current |
 | `Receiver()`                  | `IActivityInstance`   | First activity (receiver) |
@@ -269,7 +269,7 @@ workflowInstance.SetReponseMessage(ack);   // if in response path
 3. Prefer `Title()` and `McName()` extensions over calling `TitleCase()` / `McNameCase()`.
 4. Cast to strongly-typed interfaces (`CurrentHL7`, `CurrentXml`) — you get compile-time safety + full intellisense.
 5. `GetVariable("NonExistent")` returns `null` — always use `.Default()`.
-6. Setting `WORKFLOWERROR` to `"true"` immediately marks the workflow as errored.
+6. Setting `WORKFLOWERROR` to `"true"` immediately marks the integration as errored.
 7. Code runs **per activity iteration** — be careful with loops.
 8. All string operations are culture-invariant unless you explicitly use `CultureInfo`.
 9. Use `Notification.Create(..., uniquenessCode)` to avoid spam on the dashboard.

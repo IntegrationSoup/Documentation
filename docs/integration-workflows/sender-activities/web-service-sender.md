@@ -4,13 +4,13 @@
 
 `WebServiceSenderSetting` defines a SOAP sender activity. It posts a SOAP envelope to an HTTP endpoint, optionally authenticates, optionally uses a client certificate, optionally uses a proxy, and optionally captures the SOAP response as the activity response.
 
-This page is about the serialized workflow JSON contract and the actual runtime behavior implied by those serialized fields.
+This page is about the serialized integration JSON contract and the actual runtime behavior implied by those serialized fields.
 
 Only serialized properties are covered.
 
 ## Shared reference
 
-For canonical enum numeric mappings used across workflow JSON, see [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For canonical enum numeric mappings used across integration JSON, see [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 For Integrations code API interface contracts used by custom code, see [IMessage in Integration Soup](../api/imessage.md).
 
@@ -20,26 +20,26 @@ This activity is not a generic HTTP sender and it is not a generic XML sender.
 
 At runtime it behaves like this:
 
-1. The workflow message text is treated as the outbound SOAP XML envelope.
+1. The integration's message text is treated as the outbound SOAP XML envelope.
 2. The sender chooses SOAP action, SOAP version, and authentication placement from either:
    - the serialized `Operation` object, or
    - the manual root fields, depending on `ManualConfiguration`
 3. It always sends an HTTP `POST`.
 4. If a response is expected, it reads the response body and extracts SOAP XML.
-5. The extracted response is stored back into the workflow using the configured message type handling.
+5. The extracted response is stored back into the integration using the configured message type handling.
 
 Important consequences:
 
 - `MessageTemplate` must already produce a valid SOAP envelope.
 - This sender does not generate a SOAP body from business fields for you.
 - The serialized `Operation` object is not just descriptive metadata. In automatic mode it is the runtime contract.
-- MTOM responses are reduced to the SOAP XML part only. Attachments are not surfaced as workflow content.
+- MTOM responses are reduced to the SOAP XML part only. Attachments are not passed on to the integration.
 
 ## Operational model
 
 ```mermaid
 flowchart TD
-    A[Workflow message text becomes outbound SOAP XML] --> B{ManualConfiguration}
+    A[Message text becomes outbound SOAP XML] --> B{ManualConfiguration}
     B -- false --> C[Use serialized Operation]
     B -- true --> D[Build temporary operation from Action / UseSoap12 / PassAuthenticationInSoapHeader]
     C --> E[HTTP POST SOAP request]
@@ -211,7 +211,7 @@ Human-readable operation identity.
 Practical impact:
 
 - allows the editor to preserve the selected operation
-- useful for AI or developer inspection of workflow JSON
+- useful for AI or developer inspection of integration JSON
 
 ### `Operation.Action`
 
@@ -344,7 +344,7 @@ Outbound SOAP envelope template.
 
 Runtime expectation:
 
-- the workflow message text sent by the activity must be valid XML
+- the message text sent by the activity must be valid XML
 - practically, it must be a valid SOAP envelope for the target service
 
 Important editor behavior:
@@ -389,7 +389,7 @@ JSON values:
 
 Runtime impact:
 
-- when `false`, the sender does not process the response body as workflow content
+- when `false`, the sender does not process the response body as content for the integration
 - when `true`, the sender reads the response stream and extracts SOAP XML
 
 Important editor behavior:
@@ -411,7 +411,7 @@ If the service returns:
 - a normal SOAP XML response, the sender stores that XML
 - an MTOM multipart response, the sender extracts only the SOAP XML part
 
-Attachments are not surfaced as workflow attachments or binary payloads by this sender.
+This sender does not pass on attachments, either as attachments or as binary payloads.
 
 Practical consequence:
 
@@ -453,7 +453,7 @@ Attach a client certificate to the outbound request.
 
 ### `AuthenticationCertificateThumbprint`
 
-Selects the client certificate for outbound SOAP. A V5 host workflow can use `soup-managed:client` to present the host-managed client certificate, or a literal thumbprint to select a particular certificate.
+Selects the client certificate for outbound SOAP. An integration on a V5 host can use `soup-managed:client` to present the host-managed client certificate, or a literal thumbprint to select a particular certificate.
 
 Runtime impact:
 
@@ -550,7 +550,7 @@ Practical impact:
 
 This can serialize through shared sender infrastructure, but for this sender the meaningful operating mode is XML/SOAP.
 
-## Workflow linkage fields
+## Integration linkage fields
 
 ### `Filters`
 
@@ -562,7 +562,7 @@ GUID of the sender transformer chain.
 
 Practical impact:
 
-- these shape the outbound workflow message before it is sent as SOAP XML
+- these shape the outbound message before it is sent as SOAP XML
 
 ### `Disabled`
 

@@ -2,9 +2,9 @@
 
 ## What this setting controls
 
-`MLLPReceiverSetting` defines a TCP listener that receives inbound messages framed using MLLP, converts them into an Integration Soup message, runs the workflow, and optionally sends an acknowledgment or custom response back over the same socket.
+`MLLPReceiverSetting` defines a TCP listener that receives inbound messages framed using MLLP, converts them into an Integration Soup message, runs the integration, and optionally sends an acknowledgment or custom response back over the same socket.
 
-This document is about the persisted workflow JSON contract and the runtime effects of those fields.
+This document is about the persisted integration JSON contract and the runtime effects of those fields.
 
 ## Scope
 
@@ -14,13 +14,13 @@ This setting combines:
 - MLLP framing behavior
 - optional TLS/client-certificate behavior
 - inbound message typing
-- workflow response behavior
+- response behavior
 
-Only serialized workflow JSON fields are covered.
+Only serialized integration JSON fields are covered.
 
 ## Shared reference
 
-For canonical enum numeric mappings used across workflow JSON, see [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For canonical enum numeric mappings used across integration JSON, see [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 For Integrations code API interface contracts used by custom code, see [IMessage in Integration Soup](../api/imessage.md).
 
@@ -32,7 +32,7 @@ flowchart TD
     B --> C[Read bytes from socket]
     C --> D[Accumulate until MLLP frame end]
     D --> E[Remove frame characters]
-    E --> F[Create workflow message using MessageType]
+    E --> F[Create message using MessageType]
     F --> G[Run filters, variable transformers, activities]
     G --> H[Choose response mode]
     H --> I[Wrap response in MLLP frame]
@@ -133,7 +133,7 @@ Behavior:
 
 Important outcome:
 
-- When `true`, an active client connection can monopolize the current handler until it disconnects or the workflow is stopped.
+- When `true`, an active client connection can monopolize the current handler until it disconnects or the integration is stopped.
 - When `false`, the listener is more suitable for many shorter connections and timeout enforcement.
 
 ### `ConnectionTimeoutMilliseconds`
@@ -254,7 +254,7 @@ The most relevant case is CSV:
 }
 ```
 
-For most MLLP workflows, this is omitted.
+For most MLLP integrations, this is omitted.
 
 ### `ReceivedMessageTemplate`
 
@@ -383,17 +383,17 @@ Important outcome:
 
 - If the chosen activity does not execute, the receiver generates a reject-style failure response instead of returning the activity result.
 
-## Workflow linkage fields
+## Integration linkage fields
 
 ### `Activities`
 
-Ordered list of downstream workflow activity GUIDs.
+Ordered list of downstream activity GUIDs.
 
 ### `Filters`
 
 GUID of the receiver filter set.
 
-If the receiver filters reject the message, the workflow stops at the receiver and the response logic switches to reject/error handling as appropriate.
+If the receiver filters reject the message, the integration stops at the receiver and the response logic switches to reject/error handling as appropriate.
 
 ### `VariableTransformers`
 
@@ -413,7 +413,7 @@ If `true`, the setting is disabled.
 
 ### `WorkflowPatternName`
 
-Workflow display/pattern name.
+The display name of the integration.
 
 ### `Id`
 
@@ -436,7 +436,7 @@ Important defaults:
 - `CertificateThumbPrint = ""`
 - `AuthenticationType = 0`
 - `ReturnCustomResponse = false`
-- `ReturnApplicationAccept = false` at base-setting level, but the MLLP UI normally drives new HL7 workflows toward automatic HL7 response behavior
+- `ReturnApplicationAccept = false` at base-setting level, but the MLLP UI normally drives new HL7 integrations toward automatic HL7 response behavior
 - `AddIncomingMessageToCurrentTab = true`
 - `TransformersNotAvailable = true` unless custom response mode is used
 

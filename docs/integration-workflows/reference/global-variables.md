@@ -2,18 +2,18 @@
 
 ## What Global Variables are
 
-Global Variables are host-scoped named values that can be reused across workflows on the same workflow host.
+Global Variables are host-scoped named values that can be reused across integrations on the same Integration Soup host.
 
 They are typically used for:
 
 - shared text values
 - connection strings
 - secrets such as passwords, API keys, and OAuth client secrets
-- environment-specific values that should not be duplicated into many workflows
+- environment-specific values that should not be duplicated into many integrations
 
-This page covers the public feature behavior, storage layout, and workflow host API.
+This page covers the public feature behavior, storage layout, and host API.
 
-For workflow-instance variables created during a workflow run, see [Variables](../variables.md).
+For the variables of a single run of an integration, see [Variables](../variables.md).
 
 ## Purpose types
 
@@ -58,18 +58,18 @@ API values:
 
 ### `Database`
 
-- value is stored in the workflow host message log database
+- value is stored in the host's message log database
 - useful when database-backed host storage is preferred
 
 ### `AzureVault`
 
 - the vault-backed value is not written to a local Global Variable value file or database row
 - the host reads the secret from Azure Key Vault using the Global Variable name as the secret name
-- the Azure Vault URL is configured separately on the workflow host
+- the Azure Vault URL is configured separately on the host
 
 ## Where Global Variables are stored
 
-Default Windows workflow host paths:
+Default paths on a Windows host:
 
 - definitions: `C:\ProgramData\Popokey\SharedSettings\GlobalVariables.json`
 - file-backed values: `C:\ProgramData\Popokey\GlobalVariables\<Name>.txt`
@@ -155,8 +155,8 @@ This file controls definitions such as:
 
 Practical guidance:
 
-- stop the workflow host before editing the file directly
-- after saving the file, restart the workflow host so it reloads the definitions
+- stop the host before editing the file directly
+- after saving the file, restart the host so it reloads the definitions
 - direct edits are not hot-reloaded automatically
 
 ### Editing file-backed values directly
@@ -195,9 +195,9 @@ When `StorageLocation = AzureVault`:
 
 If the vault secret cannot be read, the host returns an error value instead of a usable secret.
 
-## Workflow Host API
+## Host API
 
-All routes below are relative to the workflow host base URL.
+All routes below are relative to the host's base URL.
 
 ## Legacy API
 
@@ -282,7 +282,7 @@ Routes:
 
 This configures the vault base URL used by `AzureVault` Global Variables.
 
-## Workflow usage
+## Use in an integration
 
 Global Variables are referenced with standard variable syntax:
 

@@ -18,7 +18,7 @@ This page documents serialized JSON fields and the runtime behavior they cause.
 
 ## Shared reference
 
-For canonical enum numeric mappings used across workflow JSON, see [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For canonical enum numeric mappings used across integration JSON, see [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 For Integrations code API interface contracts used by custom code, see [IMessage in Integration Soup](../api/imessage.md).
 
@@ -37,7 +37,7 @@ flowchart TD
     H --> I
     I --> J{WaitForResponse}
     J -- true --> K[Convert to FunctionMessage]
-    J -- false --> L[Discard body for workflow response]
+    J -- false --> L[Discard body for the response]
 ```
 
 Important non-obvious behavior:
@@ -182,7 +182,7 @@ Current support:
 
 Observable runtime behavior:
 
-- the workflow host acquires the token
+- the host acquires the token
 - the sender caches the access token in memory
 - the sender renews the token before expiry using `ExpirySkewSeconds`
 - if the endpoint returns `401`, the sender invalidates the cached token and retries once
@@ -196,11 +196,11 @@ JSON enum values:
 
 #### `TokenEndpoint`
 
-OAuth token endpoint URL. Supports workflow variables.
+OAuth token endpoint URL. Supports integration variables.
 
 #### `ClientId`
 
-OAuth client ID. Supports workflow variables.
+OAuth client ID. Supports integration variables.
 
 #### `ClientSecret`
 
@@ -213,12 +213,12 @@ Recommended use:
 
 Important runtime outcomes:
 
-- the workflow JSON stores the reference, not the secret value
-- the workflow host resolves the reference and reads the secret there
+- the integration JSON stores the reference, not the secret value
+- the host resolves the reference and reads the secret there
 
 #### `Scope`
 
-Optional `scope` value to include in the token request. Supports workflow variables.
+Optional `scope` value to include in the token request. Supports integration variables.
 
 #### `ResourceOrAudience`
 
@@ -274,7 +274,7 @@ Whether to attach a client certificate.
 
 ### `AuthenticationCertificateThumbprint`
 
-Client certificate selection when `UseAuthenticationCertificate = true`. A literal thumbprint identifies a specific certificate. In a V5 host workflow, `soup-managed:client` selects the managed client certificate in force for the request.
+Client certificate selection when `UseAuthenticationCertificate = true`. A literal thumbprint identifies a specific certificate. In an integration on a V5 host, `soup-managed:client` selects the managed client certificate in force for the request.
 
 Important runtime outcome:
 

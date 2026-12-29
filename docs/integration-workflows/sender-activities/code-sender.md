@@ -2,7 +2,7 @@
 
 ## What this setting controls
 
-`CodeSenderSetting` runs C# script code inside workflow execution.
+`CodeSenderSetting` runs C# script code while the integration runs.
 
 It controls:
 
@@ -15,7 +15,7 @@ This page documents serialized JSON fields and runtime behavior.
 
 ## Shared reference
 
-For canonical enum numeric mappings used across workflow JSON, see [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For canonical enum numeric mappings used across integration JSON, see [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 For Integrations code API interface contracts used by custom code, see [IMessage in Integration Soup](../api/imessage.md).
 
@@ -29,7 +29,7 @@ flowchart TD
     C -- true --> E[Create initial response message object]
     E --> D
     D --> F[Script reads/updates messages and variables]
-    F --> G[Response (if present) becomes activity response]
+    F --> G["Response (if present) becomes activity response"]
 ```
 
 Important non-obvious behavior:
@@ -82,7 +82,7 @@ Additional script conveniences are available through `CodeContext` methods/prope
 Runtime outcomes:
 
 - compile errors fail prepare with compile-oriented error text.
-- runtime script exceptions fail current workflow instance and return script stack trace context.
+- runtime script exceptions fail the current run and return script stack trace context.
 - common HL7Soup and .NET data access references/imports are preloaded.
 
 ### `VariableNames`
@@ -148,7 +148,7 @@ Practical outcome:
 
 - this sender’s response-object initialization logic is driven by `UseResponse`, `ResponseMessageType`, and `ResponseMessageTemplate`.
 
-## Workflow linkage fields
+## Integration linkage fields
 
 ### `Filters`
 
@@ -231,5 +231,5 @@ New `CodeSenderSetting` defaults:
 ## Useful public references
 
 - [Integration Soup](https://www.integrationsoup.com/)
-- [Using Variables in HL7 Soup](https://www.integrationsoup.com/hl7tutorialusingvariables.html)
-- [Using Transformers](https://www.integrationsoup.com/hl7tutorialusingtransformers.html)
+- [What Are Variables](https://www.integrationsoup.com/inapptutorials/whatarevariables.html)
+- [What Are Transformers](https://www.integrationsoup.com/inapptutorials/whataretransformers.html)

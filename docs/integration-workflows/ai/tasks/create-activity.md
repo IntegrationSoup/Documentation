@@ -6,14 +6,14 @@ Generates a single activity definition from a focused activity requirement.
 
 ## Use when
 
-- the user explicitly requests one activity, not a full workflow
+- the user explicitly requests one activity, not a full integration
 - prototyping a custom activity behavior before integrating into full pipeline
 
 ---
 
 ## Output contract
 
-- one activity-level definition that can be embedded in later workflow assembly
+- one activity-level definition that can be embedded in later integration assembly
 
 ---
 
@@ -60,7 +60,7 @@ Create a sender that emails ADT notifications. Use custom code because there is 
 
 ## Practical note
 
-For production workflow authoring, prefer:
+For production integration authoring, prefer:
 
-1. [Create Workflow Structure](create-workflow.md)  
-2. [Create Workflow Settings List](create-workflow-file-from-workflow-structure.md)
+1. [Create Integration Structure](create-workflow.md)  
+2. [Create Integration Settings List](create-workflow-file-from-workflow-structure.md)

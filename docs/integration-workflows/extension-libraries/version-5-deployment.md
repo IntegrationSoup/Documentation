@@ -13,13 +13,13 @@ The bridge-enabled MSI contains the version 4 DLL and a persistent isolated
 runner for version 5. The DLL is installed in the three product `Custom Libraries`
 folders; runner payloads are installed on Integration Host Server only. Install
 using an administrator account. Provider registration is created during
-installation, without first running a workflow. A subsequent host upgrade must
+installation, without first running an integration. A subsequent host upgrade must
 preserve these separately owned provider registrations.
 
 Version 5 gets activity and transformer metadata from the server catalog. Saved
 extension identifiers, parameter names, authored empty values and message
 templates are preserved. Hiding a library from authoring is separate from
-removing its provider connection; do not remove a provider required by a workflow.
+removing its provider connection; do not remove a provider required by an integration.
 
 The server service account needs access to the provider's protected manifest,
 executable and the files or services used by the activity. HTML to PDF needs a
@@ -47,7 +47,7 @@ passphrase field when a private-key path is present; hiding it does not clear it
 saved value. AWS S3 offers **Load buckets**, and Azure Blob offers **Load containers**.
 These buttons use literal connection settings to list choices from the service.
 The server account needs network access and the supplied credentials need list
-permission. Names can also be entered manually, including workflow expressions;
+permission. Names can also be entered manually, including expressions with variables;
 those expressions are not evaluated by the list buttons.
 
 Data from PDF permits an editable JSON **Response Message** sample below its

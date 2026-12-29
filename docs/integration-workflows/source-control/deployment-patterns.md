@@ -2,7 +2,7 @@
 
 ## What this page covers
 
-This page explains how to deploy the same workflow files to one or more Integration Soup hosts.
+This page explains how to deploy the same integration files to one or more Integration Soup hosts.
 
 The focus is operational:
 
@@ -17,10 +17,10 @@ The focus is operational:
 
 ```mermaid
 flowchart LR
-    A[Source-controlled workflow files] --> B[Deployment workflow or script]
-    B --> C[Host A workflow directory]
-    B --> D[Host B workflow directory]
-    B --> E[Host C workflow directory]
+    A[Source-controlled integration files] --> B[Deployment workflow or script]
+    B --> C[Integration folder of host A]
+    B --> D[Integration folder of host B]
+    B --> E[Integration folder of host C]
     C --> F[Integration Soup import]
     D --> G[Integration Soup import]
     E --> H[Integration Soup import]
@@ -35,7 +35,7 @@ For a single host, deployment can be very simple.
 Common models:
 
 - author directly on the host and commit from the same machine
-- push to a central repository and copy approved workflow files back to the host
+- push to a central repository and copy approved integration files back to the host
 
 Import choice:
 
@@ -48,46 +48,46 @@ This is usually the easiest place to start.
 
 ## Pattern 2: Docker
 
-Docker changes how the workflow directory is presented to the host process, but the same black-box model still applies.
+Docker changes how the integration folder is presented to the host process, but the same black-box model still applies.
 
-### Bind-mounted or externally managed workflow directory
+### Bind-mounted or externally managed integration folder
 
-This is usually the best fit when workflows change independently of the container image.
+This is usually the best fit when integrations change independently of the container image.
 
 Benefits:
 
-- workflow files can be updated without rebuilding the image
+- integration files can be updated without rebuilding the image
 - the same mounted directory can be updated by external deployment tooling
-- `Automatic` mode can react after files land in the mounted workflow directory
+- `Automatic` mode can react after files land in the mounted integration folder
 
-### Image-baked workflows
+### Image-baked integrations
 
 This is a good fit when:
 
-- workflow files are released together with the container image
-- image immutability is more important than changing workflows independently
+- integration files are released together with the container image
+- image immutability is more important than changing integrations independently
 
 Trade-off:
 
-- updating workflows normally means building and redeploying a new image
+- updating integrations normally means building and redeploying a new image
 
 ### Avoid relying on the container writable layer
 
-Treat workflow files as external data, not as disposable container-local state.
+Treat integration files as external data, not as disposable container-local state.
 
-If workflow files only live in the container writable layer, recreating the container can discard those changes.
+If integration files only live in the container writable layer, recreating the container can discard those changes.
 
 ---
 
 ## Pattern 3: multiple servers and load-balanced sites
 
-When several hosts serve the same workload, each host should receive the same approved workflow set.
+When several hosts serve the same workload, each host should receive the same approved set of integrations.
 
 Common model:
 
 - one authoritative repository
 - one coordinated deployment step
-- one workflow directory per node
+- one integration folder per node
 
 Recommended rollout approaches:
 
@@ -98,7 +98,7 @@ Use this when you want nodes to import updated files without waiting for a resta
 Typical sequence:
 
 1. Drain or reduce traffic to one node if required.
-2. Copy the new workflow files to that node.
+2. Copy the new integration files to that node.
 3. Let the host import them.
 4. Verify the node.
 5. Return it to service.
@@ -110,7 +110,7 @@ Use this when rollout is intentionally tied to service restart.
 
 Typical sequence:
 
-1. Copy the approved workflow files to the node.
+1. Copy the approved integration files to the node.
 2. Restart the host or container in the maintenance window.
 3. Verify startup import.
 4. Return the node to service.
@@ -130,13 +130,13 @@ This is usually easier to reason about.
 
 Benefits:
 
-- each node has a clearly owned local workflow directory
+- each node has a clearly owned local integration folder
 - rollout order can be controlled
 - storage or deployment issues stay isolated to the affected node
 
 ### Shared storage
 
-This can reduce duplication, but it makes the workflow directory part of shared infrastructure.
+This can reduce duplication, but it makes the integration folder part of shared infrastructure.
 
 Only use it when:
 
@@ -171,14 +171,14 @@ Possible strategies:
 - authoritative deployment:
   make the target directory match the repository exactly
 
-Authoritative deployment is powerful, but it should only be used when the target workflow directory is fully managed by source control and deployment automation.
+Authoritative deployment is powerful, but it should only be used when the target integration folder is fully managed by source control and deployment automation.
 
 ---
 
 ## Operational recommendations
 
 - Prefer complete-file copy or stage-then-rename rather than partial in-place writes.
-- Keep one clear source of truth for current workflow files.
+- Keep one clear source of truth for current integration files.
 - Make deletion behavior an intentional design decision.
 - Use `Automatic` when file arrival should trigger live import.
 - Use `On restart` when rollout should happen under maintenance control.
@@ -186,6 +186,6 @@ Authoritative deployment is powerful, but it should only be used when the target
 
 ## Related pages
 
-- [Workflow Directory and Source Control](workflow-directory.md)
+- [Integration Folder and Source Control](workflow-directory.md)
 - [GitHub Integration](github.md)
 - [Generic Git Patterns](generic-git.md)

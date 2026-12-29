@@ -17,7 +17,7 @@ This page documents serialized JSON fields and the runtime behavior they produce
 
 ## Shared reference
 
-For canonical enum numeric mappings used across workflow JSON, see [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For canonical enum numeric mappings used across integration JSON, see [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 For Integrations code API interface contracts used by custom code, see [IMessage in Integration Soup](../api/imessage.md).
 
@@ -158,7 +158,7 @@ Runtime meaning:
 
 ### `AuthenticationCertificateThumbprint`
 
-Client certificate selection for `AuthenticationType = 2`. A literal thumbprint selects that exact certificate. In a V5 host workflow, `soup-managed:client` selects the host-managed client certificate in force at connection time. A receiver/server certificate reference is not a sender credential.
+Client certificate selection for `AuthenticationType = 2`. A literal thumbprint selects that exact certificate. In an integration on a V5 host, `soup-managed:client` selects the host-managed client certificate in force at connection time. A receiver/server certificate reference is not a sender credential.
 
 Important runtime outcomes:
 

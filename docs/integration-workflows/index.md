@@ -1,14 +1,14 @@
-# Integration Workflows
+# Integrations
 
-This section covers how to build integration workflows in Integration Soup Integration Host.
+This section covers how to build integrations in Integration Soup (formerly Integration Host).
 
 In some other integration systems, these are known as Channels.
 
-Integration Soup uses the term workflow for the end-to-end integration definition that receives, transforms, routes, and sends messages.
+An integration receives, transforms, routes, and sends messages, from end to end. You build it in the Integration Soup Designer. Version 4 calls it a workflow, and its designer the Workflow Designer. The older word stays in file names (`.hl7Workflow`), page addresses, API routes, and code (`WorkflowFile`, `workflowInstance`).
 
 ## Core Concepts
 
-- [Version 5 beta: editor, workflow host, and first sign-in](../version-5/index.md)
+- [Version 5 beta: editor, host, and first sign-in](../version-5/index.md)
 - [Variables](variables.md)
 - [Paths](paths.md)
 - [Paths For AI](reference/pathsforai.md)
@@ -29,17 +29,17 @@ Integration Soup uses the term workflow for the end-to-end integration definitio
 
 ## Source Control and Deployment
 
-- [Workflow Source Control and Deployment](source-control/index.md)
-- [Workflow Directory and Source Control](source-control/workflow-directory.md)
+- [Source Control and Deployment](source-control/index.md)
+- [Integration Folder and Source Control](source-control/workflow-directory.md)
 - [GitHub Integration](source-control/github.md)
 - [Generic Git Patterns](source-control/generic-git.md)
 - [Deployment Patterns](source-control/deployment-patterns.md)
 
 ## API and JSON Contracts
 
-- [Workflow API](api/index.md)
-- [Workflow Reference](reference/index.md)
-- [Workflow Enum and Interface Reference](reference/workflow-enums-and-interfaces.md)
+- [Integration API](api/index.md)
+- [Integration Reference](reference/index.md)
+- [Enum and Interface Reference](reference/workflow-enums-and-interfaces.md)
 - [Filter Host (FilterHostSetting)](reference/filter-host-setting.md)
 - [Transformer Setting (TransformerSetting)](reference/transformer-setting.md)
 - [Variable Creator JSON Reference](reference/variable-creator.md)
@@ -47,7 +47,7 @@ Integration Soup uses the term workflow for the end-to-end integration definitio
 
 ## AI Authoring
 
-- [AI Workflow Docs](ai/index.md)
+- [AI Authoring](ai/index.md)
 
 ## Examples
 

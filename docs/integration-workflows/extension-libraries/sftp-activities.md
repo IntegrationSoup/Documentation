@@ -12,7 +12,7 @@ Use them when you need to exchange files securely with partner systems over SFTP
 - [IntegrationSoup.SftpActivities.msi](https://www.integrationsoup.com/downloads/CustomActivities/IntegrationSoup.SftpActivities.msi)
 - [Website tutorial page](https://www.integrationsoup.com/ExtensionLibraries/SftpActivities.html)
 
-## Using SFTP Upload in a workflow
+## Using SFTP Upload in an integration
 
 1. Install the MSI on the Integration Soup server.
 2. Restart the Integration Soup service if needed.
@@ -20,11 +20,11 @@ Use them when you need to exchange files securely with partner systems over SFTP
 4. In the activity message template, use **Insert Activity Message** from the receiver or earlier activity that contains the content to upload.
 5. Fill in the connection and destination parameters below.
 
-## Using SFTP Download in a workflow
+## Using SFTP Download in an integration
 
-1. Add **SFTP Download** where the workflow needs to fetch a file from a partner server.
+1. Add **SFTP Download** where the integration needs to fetch a file from a partner server.
 2. Fill in the connection and remote file parameters.
-3. Use the response message from this activity in the next workflow step.
+3. Use the response message from this activity in the next step.
 
 ## Parameters
 
@@ -59,7 +59,7 @@ Examples:
 
 Place the content to upload into the activity message.
 
-The incoming message type is selectable in the workflow designer.
+The incoming message type is selectable in the Integration Soup Designer.
 
 - For plain HL7, CSV, XML, JSON, or another UTF-8 text payload, choose the matching text-based message type, insert the text normally, and leave **Treat Message As Base64** as `false`.
 - For Binary or DICOM content, choose the matching message type and the activity uploads the underlying file bytes.
@@ -74,7 +74,7 @@ It works from the connection settings and the remote path you provide.
 ## Response message
 
 - **SFTP Upload** returns a **Text** message confirming the upload
-- **SFTP Download** lets you choose the response message type in the workflow designer
+- **SFTP Download** lets you choose the response message type in the designer
 - Choose **Binary** or **DICOM** when you want to preserve the downloaded file bytes for later file-style processing
 - Choose a text-based response type when the remote file is UTF-8 text and you want the downloaded content interpreted as HL7, text, XML, JSON, CSV, or another text message
 - If you select a text-based response type for a file that is not valid UTF-8, the activity returns an error
@@ -83,4 +83,4 @@ It works from the connection settings and the remote path you provide.
 
 - Sending generated reports or documents to external partners
 - Polling for partner files that need to be imported into Integration Soup
-- Automating traditional file-based integrations inside the Workflow Designer
+- Automating traditional file-based integrations inside the designer
