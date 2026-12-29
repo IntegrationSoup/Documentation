@@ -20,7 +20,7 @@ The activity cannot find every identifying detail, for example in free text. Loo
 
 The activity uses the anonymizer of the Integration Soup installation it runs in. The installer does not include its own copy of the anonymizer or the product runtime, and it keeps no separate algorithm or replacement data of its own.
 
-## Using it in a workflow
+## Using it in an integration
 
 1. Install the MSI on the Integration Soup server.
 2. Restart the Integration Soup service if it is not restarted automatically.
@@ -60,7 +60,7 @@ Look over the output, and check it against the requirements of your intended use
 
 ## Runner behavior
 
-The activity DLL stays lightweight and sends synchronous requests to a persistent out-of-process runner. One request is processed at a time, and each workflow caller waits for its own message. The runner exits when the Host process exits.
+The activity DLL stays lightweight and sends synchronous requests to a persistent out-of-process runner. One request is processed at a time, and each integration that calls it waits for its own message. The runner exits when the host process exits.
 
 ## Typical uses
 
