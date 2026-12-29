@@ -10,6 +10,14 @@
 - [Documentation Home](index.md)
 - [Integrations Home](integration-workflows/index.md)
 
+## HL7 Soup
+
+- [HL7 Soup Inferno and HL7 Soup on Record](hl7-soup/index.md)
+- [Open and read FHIR records and CDA documents](hl7-soup/open-and-read.md)
+- [Fix and fill in records](hl7-soup/fix-and-fill-in.md)
+- [Servers, senders, and receivers](hl7-soup/servers-and-receivers.md)
+- [What is checked](hl7-soup/what-is-checked.md)
+
 ## Core Concepts
 
 - [Variables](integration-workflows/variables.md)
