@@ -122,6 +122,7 @@ You seldom have to type that either. Drop a FHIR field on an HL7 v2 field, or ch
 | `class`, an observation stay | PV1-2 | `O` |
 | `participant/type`, the attending doctor | ROL-3 | `AT^attender^HL70443` |
 
+- **A range with one end** has the form that HL7 v2 defines for it: `>60` for a lower limit of 60, `<5` for an upper limit of 5. In FHIR, the limit itself is part of the range, so a result of exactly 60 is in it. HL7 v2 has no form that says so.
 - **The unit of a reference range** is left out when it is the unit of the result, because OBX-6 has it. Another unit stays: `3.9-5.5 mmol/L`.
 - **A status that is unknown** leaves the field empty, because HL7 v2 has no code for it.
 
