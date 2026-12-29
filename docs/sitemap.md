@@ -2,7 +2,7 @@
 
 ## Root
 
-- [Version 5 beta: editor, workflow host, and first sign-in](version-5/index.md)
+- [Version 5: the HL7 Soup editor, the Integration Soup beta, and first sign-in](version-5/index.md)
 - [Working with messages in the HL7 Soup editor](version-5/message-editor.md)
 - [Transformers: the destination message beside the rows](version-5/transformers-destination-message.md)
 - [Bring in a workflow made in the online designer](version-5/get-my-workflow.md)
