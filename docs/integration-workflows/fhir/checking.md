@@ -37,6 +37,7 @@ You choose what happens under **If It Has Errors**:
 | | **Send it all the same** | The message goes out. The problems are in the variable `FhirProblems`. |
 | FHIR Receiver | **Refuse it and say why** | The caller gets the list of problems, with the status 422, or 400 if the structure is wrong. The integration does not run for this message. The message log has the message and the reason. |
 | | **Take it all the same** | The integration runs. The problems are in the variable `FhirProblems`. |
+| HTTP Receiver with the message type FHIR | No choice | It makes the first check in the list above. It refuses a message with errors and says why, as the FHIR Receiver does. |
 
 ## HL7's full rules
 

@@ -5,10 +5,9 @@ older installer with the same download filename does not establish version 5
 compatibility. Use the release notes to verify its version; unpublished review
 MSIs are for controlled testing, not production deployment.
 
-Extension Libraries need the Integration Soup Host from version 5 beta update 4 or
-later. On an earlier version 5 beta, a newly installed Host does not list the
-installed extensions in the Integration Soup Designer. Upgrade the Host first, then
-install the extensions.
+Install the Integration Soup Host first, then the extensions. If the Integration Soup
+Designer does not list an extension that you installed, install the latest Host over
+the one you have.
 
 The bridge-enabled MSI contains the version 4 DLL and a persistent isolated
 runner for version 5. The DLL is installed in the three product `Custom Libraries`

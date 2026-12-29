@@ -2,7 +2,7 @@
 
 The FHIR Sender creates, updates, reads, and searches records on a FHIR R4 server, such as an EHR. You choose what to do, and it builds the request the way FHIR defines it: the address, the method, the headers, and the message in JSON or XML.
 
-The FHIR Sender needs Integration Soup version 5, beta update 4 or later. For a first example from start to end, see [FHIR in Integration Soup](../fhir/index.md).
+The FHIR Sender needs Integration Soup version 5. For a first example from start to end, see [FHIR in Integration Soup](../fhir/index.md).
 
 ## Connect to the server
 
