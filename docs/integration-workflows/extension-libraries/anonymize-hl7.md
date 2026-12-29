@@ -13,7 +13,7 @@ The activity cannot find every identifying detail, for example in free text. Loo
 
 ## Prerequisites
 
-- Integration Soup version 5 beta update 4 or later, on Windows. In earlier versions, version 4 included, the step fails with a message that names the version it needs, and no message is returned.
+- Integration Soup version 5 on Windows. In version 4, and in a version 5 beta that is too old for it, the step fails with a message that says so, and no message is returned. Install the [current beta](https://www.integrationsoup.com/v5-beta.html) over the older one.
 - Microsoft .NET Framework 4.8 or later
 - [Microsoft .NET 10 Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0); the installer reports it if it is missing
 - The product's replacement data tables in `C:\ProgramData\Popokey\DataTables`, readable by the Integration Soup service account. They are created when the product has been run; an unreadable data table fails the step rather than letting the original message through.
