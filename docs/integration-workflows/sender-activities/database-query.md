@@ -9,7 +9,7 @@ This page documents serialized JSON fields and their runtime impact.
 
 ## Shared reference
 
-For canonical enum numeric mappings used across workflow JSON, see [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For canonical enum numeric mappings used across integration JSON, see [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 For Integrations code API interface contracts used by custom code, see [IMessage in Integration Soup](../api/imessage.md).
 
@@ -365,8 +365,8 @@ Implications:
 
 - [Integration Soup](https://www.integrationsoup.com/)
 - [Send HL7 To a Database With Activities](https://www.integrationsoup.com/hl7tutorialaddpatienttodatabasewithactivities.html)
-- [Send HL7 to a Database](https://www.integrationsoup.com/hl7tutorialsendhl7toadatabase.html)
-- [Using Variables in HL7 Soup](https://www.integrationsoup.com/hl7tutorialusingvariables.html)
-- [Using Transformers](https://www.integrationsoup.com/hl7tutorialusingtransformers.html)
-- [Using Filters](https://www.integrationsoup.com/hl7tutorialfilters.html)
+- [Write HL7 Data to a Database](https://www.integrationsoup.com/hl7tutorialaddpatienttodatabase.html)
+- [What Are Variables](https://www.integrationsoup.com/inapptutorials/whatarevariables.html)
+- [What Are Transformers](https://www.integrationsoup.com/inapptutorials/whataretransformers.html)
+- [Mastering the Integration Soup Designer: Filters and Execution Order](https://www.integrationsoup.com/hl7tutorialintegrationhostworkflowdesigner.html)
 - [HL7 Interfacer Blog](https://hl7interfacer.blogspot.com/)

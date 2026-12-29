@@ -1,8 +1,8 @@
 # Instruction Rule Building Blocks
 
-The AI workflow rule source includes reusable rule blocks that are composed into task behavior but are not direct task entries.
+The AI rule source includes reusable rule blocks that are composed into task behavior but are not direct task entries.
 
-These blocks are part of effective generation behavior and should be included when reproducing workflow construction outside the app.
+These blocks are part of effective generation behavior and should be included when building integrations outside the app.
 
 ---
 
@@ -11,8 +11,8 @@ These blocks are part of effective generation behavior and should be included wh
 | Block | Primary use |
 |---|---|
 | `IntegrationWorkflowStructureGuide` | Core guidance for creating `AiWorkflowStructure`. |
-| `CreateReceiverActivities` | Receiver-setting generation guidance for workflow file assembly/import. |
-| `CreateSendersActivities` | Sender-setting generation guidance for workflow file assembly/import. |
+| `CreateReceiverActivities` | Receiver-setting generation guidance for integration file assembly/import. |
+| `CreateSendersActivities` | Sender-setting generation guidance for integration file assembly/import. |
 | `CreateSenderFilterInstructions` | Sender filter instruction expansion guidance. |
 | `CreateRecieverVariableInstructions` | Receiver variable instruction expansion guidance. |
 | `CreateRecieverResponseTransfomerInstructions` | Receiver response-transform instruction expansion guidance. |

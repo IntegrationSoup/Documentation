@@ -156,4 +156,4 @@ Examples:
 - [File Writer](../sender-activities/file-writer.md)
 - [DICOM Receiver](../receiver-activities/dicom-receiver.md)
 - [FHIR fields and codes](../fhir/fields-and-codes.md)
-- [Workflow Enum and Interface Reference](./workflow-enums-and-interfaces.md)
+- [Enum and Interface Reference](./workflow-enums-and-interfaces.md)

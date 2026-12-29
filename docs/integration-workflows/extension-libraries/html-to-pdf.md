@@ -2,7 +2,7 @@
 
 The HTML to PDF Extension Library adds the **Convert HTML to PDF** activity to Integration Soup.
 
-Use it when your workflow produces letters, reports, forms, or other styled HTML that should be turned into a PDF inside the workflow.
+Use it when your integration produces letters, reports, forms, or other styled HTML that should be turned into a PDF inside the integration.
 
 ## Download
 
@@ -15,11 +15,11 @@ Use it when your workflow produces letters, reports, forms, or other styled HTML
 - Chrome is recommended when the Integration Soup service runs under a Windows service account.
 - If required, set `HTMLTOPDF_BROWSER_PATH` to the browser executable you want to use.
 
-## Using it in a workflow
+## Using it in an integration
 
 1. Install the MSI on the server machine where Integration Soup is installed.
 2. Restart the Integration Soup service if needed.
-3. Add **Convert HTML to PDF** after the workflow step that prepares the HTML.
+3. Add **Convert HTML to PDF** after the integration step that prepares the HTML.
 4. In the activity message template, place the HTML directly or use **Insert Activity Message** or **Insert Variable** to bring the HTML in from an earlier step.
 5. Use the response message from this activity wherever the generated PDF is needed next.
 
@@ -44,7 +44,7 @@ A complete HTML document is best, but a simple fragment will also work. For exam
 </html>
 ```
 
-If the HTML is produced earlier in the workflow, insert that earlier activity message so the latest HTML is always used.
+If the HTML is produced earlier in the integration, insert that earlier activity message so the latest HTML is always used.
 
 ## Response message
 

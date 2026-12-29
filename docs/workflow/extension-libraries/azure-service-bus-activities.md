@@ -2,12 +2,12 @@
 
 This page covers the Azure Service Bus feature from the [Azure Activities](../../integration-workflows/extension-libraries/azure-activities.md) extension library.
 
-The [IntegrationSoup.AzureActivities.msi](https://www.integrationsoup.com/downloads/CustomActivities/IntegrationSoup.AzureActivities.msi) installer turns on two built-in workflow types:
+The [IntegrationSoup.AzureActivities.msi](https://www.integrationsoup.com/downloads/CustomActivities/IntegrationSoup.AzureActivities.msi) installer turns on two built-in types of step:
 
 - **Azure Service Bus** as a receiver
 - **Azure Service Bus Sender** as an activity
 
-Once the installer has been run, these appear in the Workflow Designer like any other Integration Soup feature.
+Once the installer has been run, these appear in the Integration Soup Designer like any other Integration Soup feature.
 
 ## Download
 
@@ -18,13 +18,13 @@ Once the installer has been run, these appear in the Workflow Designer like any 
 
 1. Run the Azure Activities MSI on the Integration Soup server.
 2. Restart the Integration Soup service if it is not restarted automatically.
-3. Close and reopen any open Workflow Designer windows so the activity list is refreshed.
+3. Close and reopen any open designer windows so the activity list is refreshed.
 4. Look for **Azure Service Bus** as a receiver type and **Azure Service Bus Sender** as an activity type.
 
 ## Using Azure Service Bus Sender
 
 1. Add **Azure Service Bus Sender** after the step that prepares the message you want to send.
-2. In the **Outbound Message** section, use **Insert Activity Message** so the current workflow content becomes the Service Bus message body.
+2. In the **Outbound Message** section, use **Insert Activity Message** so the current content becomes the Service Bus message body.
 3. Fill in the connection and destination fields below.
 4. Use the advanced metadata fields only when the receiving system expects them.
 
@@ -65,7 +65,7 @@ Use these fields only when needed by the receiving system:
 
 ## Sender message body
 
-The sender uses the current workflow message as the Service Bus message body. In most workflows this is text such as HL7, JSON, XML, or CSV.
+The sender uses the current message as the Service Bus message body. In most integrations this is text such as HL7, JSON, XML, or CSV.
 
 If you choose a binary message type in the normal sender settings, Integration Soup sends the actual bytes rather than UTF-8 text.
 
@@ -75,10 +75,10 @@ The sender returns a text response confirming that the Service Bus message was s
 
 ## Using Azure Service Bus as a receiver
 
-1. Create or edit a workflow and choose **Azure Service Bus** as the receiver.
+1. Create or edit an integration and choose **Azure Service Bus** as the receiver.
 2. Fill in the connection and destination fields below.
 3. In the **Inbound Message** section, choose the message type that matches what you expect to receive, such as HL7, Text, Binary, or DICOM.
-4. Optionally paste a sample message into the **Message Template** area to make bindings and later workflow design easier.
+4. Optionally paste a sample message into the **Message Template** area to make bindings and later design easier.
 
 ## Receiver parameters
 
@@ -102,7 +102,7 @@ Required when **Topic Subscription** is selected.
 
 Choose:
 
-- **Peek Lock** to complete or abandon the message after workflow processing
+- **Peek Lock** to complete or abandon the message after the integration has processed it
 - **Receive and Delete** to remove it immediately when received
 
 ### Prefetch Count
@@ -115,17 +115,17 @@ Usually leave this as `utf-8` for text payloads.
 
 ### Dead-letter failed messages
 
-When enabled in Peek Lock mode, failed workflow processing moves the message to the dead-letter queue instead of returning it to the queue.
+When enabled in Peek Lock mode, a failed run moves the message to the dead-letter queue instead of returning it to the queue.
 
 ### Expose application properties as variables
 
-When enabled, Service Bus application properties become workflow variables using the prefix you provide.
+When enabled, Service Bus application properties become integration variables using the prefix you provide.
 
 The default prefix is `ServiceBusApp_`, so a property named `EventType` becomes `ServiceBusApp_EventType`.
 
 ## Receiver variables
 
-The receiver makes Service Bus metadata available as workflow variables, including:
+The receiver makes Service Bus metadata available as integration variables, including:
 
 - `ServiceBusMessageId`
 - `ServiceBusCorrelationId`
@@ -147,6 +147,6 @@ If application property exposure is enabled, individual application properties a
 
 ## Typical uses
 
-- Receiving HL7 or FHIR work items from Azure Service Bus and routing them into Integration Soup workflows
-- Publishing workflow output to Azure queues for downstream cloud processing
+- Receiving HL7 or FHIR work items from Azure Service Bus and routing them into integrations
+- Publishing integration output to Azure queues for downstream cloud processing
 - Using topic subscriptions to separate partner, facility, or event-specific message streams

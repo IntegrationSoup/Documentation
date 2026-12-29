@@ -2,7 +2,7 @@
 
 With a FHIR Receiver your integration is a FHIR R4 server for others. They send it records, or ask for some, with the same calls as with any FHIR server. The integration decides what happens with them. It can send them to a laboratory system as HL7 v2, write them to a database, or pass them on to another FHIR server.
 
-The FHIR Receiver needs Integration Soup version 5, beta update 4 or later.
+The FHIR Receiver needs Integration Soup version 5.
 
 ## Example: results from FHIR to HL7 v2
 

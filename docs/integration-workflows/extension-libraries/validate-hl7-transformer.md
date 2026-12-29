@@ -13,7 +13,7 @@ Install .NET Framework 4.8 or later and the [Microsoft .NET 10 Runtime (x64)](ht
 
 - [IntegrationSoup.ValidateHl7Transformer.msi](https://www.integrationsoup.com/downloads/CustomActivities/IntegrationSoup.ValidateHl7Transformer.msi)
 - [Website tutorial page](https://www.integrationsoup.com/ExtensionLibraries/ValidateHl7Transformer.html)
-- Integration Soup installed on the machine that runs the workflow
+- Integration Soup installed on the machine that runs the integration
 - A saved `.HL7SoupValidators` profile deployed to the Integration Soup machine. HL7 Soup is needed to create or edit profiles, but it does not have to be installed on the production server.
 - An incoming HL7 message. A typed HL7 activity message is preferred; HL7-formatted generic text can also be parsed by the activity.
 
@@ -22,17 +22,17 @@ The Extension Library is loaded directly into the Integration Host process. It d
 ## Common setup
 
 1. Install the MSI on the Integration Soup machine.
-2. The installer restarts a detected Integration Host service so it can load the upgraded DLL. Reopen the Workflow Designer if the activities are not listed yet.
+2. The installer restarts a detected Integration Host service so it can load the upgraded DLL. Reopen the Integration Soup Designer if the activities are not listed yet.
 3. Add one of the validation activities after the receiver or earlier activity that supplies the HL7 message.
-4. In the activity message template, use **Insert Activity Message** to preserve the message's HL7 type. If a bound message arrives as generic text, the activity reparses its HL7-formatted content; an empty activity input uses the workflow's received HL7 message.
+4. In the activity message template, use **Insert Activity Message** to preserve the message's HL7 type. If a bound message arrives as generic text, the activity reparses its HL7-formatted content; an empty activity input uses the integration's received HL7 message.
 5. Enter the exact validation profile name in the **Profile** parameter.
-6. Leave **Error if invalid** cleared to return validation findings as data while the workflow continues normally, or select it when an invalid result should mark the current workflow message as errored and take the receiver's error-response path. The checkbox description is **Mark Workflow Error on Invalid**.
+6. Leave **Error if invalid** cleared to return validation findings as data while the integration continues normally, or select it when an invalid result should mark the current message as errored and take the receiver's error-response path. The checkbox description is **Mark Workflow Error on Invalid**.
 
 The complete message still needs to contain interpretable HL7 content, including an MSH segment.
 
 ## Validation profile changes
 
-The Extension Library checks the saved profile file whenever it validates a message. Edits saved in HL7 Soup are loaded by the next validation. The Integration Soup service and the workflow do not need to restart for profile changes.
+The Extension Library checks the saved profile file whenever it validates a message. Edits saved in HL7 Soup are loaded by the next validation. The Integration Soup service and the integration do not need to restart for profile changes.
 
 Automatic profile refresh requires read and write/create permission in:
 
@@ -44,7 +44,7 @@ The Extension Library uses a content hash and a short-lived profile snapshot to 
 
 ## Validate HL7 Message: JSON response
 
-**Validate HL7 Message** returns a version-independent JSON result. It retains the original HL7 Soup path and also separates the path into fields that are convenient to bind in a workflow.
+**Validate HL7 Message** returns a version-independent JSON result. It retains the original HL7 Soup path and also separates the path into fields that are convenient to bind in an integration.
 
 ```json
 {
@@ -123,24 +123,24 @@ ERR|MSH^1^15^101&Required field missing&HL70357&PROFILE_REQUIRED&MSH-15: is not 
 
 Multiple v2.4 errors are repetitions of `ERR-1`, separated by `~`, in one `ERR` segment.
 
-## Workflow control and TCP responses
+## Flow control and TCP responses
 
 A validation finding is part of the activity result, rather than an execution failure. When the profile runs and the JSON or ACK is produced, the validation activity has completed successfully even when the result contains `HasErrors=true` or `MSA-1=AE`. Its activity row therefore records successful completion, while the result and its error details remain available in the activity response and logs.
 
 Both activities provide an optional **Error if invalid** checkbox, with the description **Mark Workflow Error on Invalid**. It is cleared by default:
 
-- **Cleared:** validation findings are returned as data and the workflow continues normally. Automatic TCP response handling therefore follows its normal success path, usually returning an application accept. Bind `HasErrors`, `AcknowledgmentCode` or `MSA-1` in later workflow logic. To return the validation ACK instead, choose **Return Response From Activity** or bind the ACK activity result into a **Custom Response**.
-- **Selected:** an invalid result still populates the activity's JSON or ACK response, and also marks the current workflow message as errored with the first validation path and reason. With response timing set to **After All Processing**, automatic TCP handling returns an error response. **Validate HL7 Message to HL7 ACK** also makes its detailed `AE`/`ERR` ACK the workflow response; the JSON activity leaves the receiver to generate its normal workflow-error response.
+- **Cleared:** validation findings are returned as data and the integration continues normally. Automatic TCP response handling therefore follows its normal success path, usually returning an application accept. Bind `HasErrors`, `AcknowledgmentCode` or `MSA-1` in later steps. To return the validation ACK instead, choose **Return Response From Activity** or bind the ACK activity result into a **Custom Response**.
+- **Selected:** an invalid result still populates the activity's JSON or ACK response, and also marks the current message as errored with the first validation path and reason. With response timing set to **After All Processing**, automatic TCP handling returns an error response. **Validate HL7 Message to HL7 ACK** also makes its detailed `AE`/`ERR` ACK the integration's response; the JSON activity leaves the receiver to generate its normal error response.
 
-Selecting the checkbox marks the workflow message as errored without interrupting downstream workflow activities, so the TCP listener remains available for the next message. Configuration and execution failures still throw, including a blank or missing profile, a missing profile file, input that cannot be interpreted as HL7, profile-access failures that the host cannot fall back from, or a missing MSH when creating an ACK.
+Selecting the checkbox marks the message as errored without interrupting downstream activities, so the TCP listener remains available for the next message. Configuration and execution failures still throw, including a blank or missing profile, a missing profile file, input that cannot be interpreted as HL7, profile-access failures that the host cannot fall back from, or a missing MSH when creating an ACK.
 
-For explicit workflow logic, leave **Error if invalid** cleared and bind the activity result into later workflow conditions or transformers. A workflow can return the bound ACK as its custom TCP response, route or quarantine the message, or use its own conditional code transformer to throw an exception when the bound result indicates an invalid message. A deliberate transformer exception uses the workflow's normal exception-response handling, so configure and test that response path separately.
+For logic of your own, leave **Error if invalid** cleared and bind the activity result into later conditions or transformers. An integration can return the bound ACK as its custom TCP response, route or quarantine the message, or use its own conditional code transformer to throw an exception when the bound result indicates an invalid message. A deliberate transformer exception uses the integration's normal exception-response handling, so configure and test that response path separately.
 
 ## Working with older HL7 versions
 
 The JSON activity is the simplest way to obtain severity, component-level location and application-code detail independently of the sender's HL7 version.
 
-If a workflow specifically needs modern ERR bindings, validate twice: validate the untouched original-version message to produce the external ACK, and validate a copied message whose version is changed to HL7 v2.5 or v2.5.1 for internal modern ERR processing. Changing only the generated modern ACK's version back does not convert its ERR structure and would produce an invalid older-version ACK.
+If an integration specifically needs modern ERR bindings, validate twice: validate the untouched original-version message to produce the external ACK, and validate a copied message whose version is changed to HL7 v2.5 or v2.5.1 for internal modern ERR processing. Changing only the generated modern ACK's version back does not convert its ERR structure and would produce an invalid older-version ACK.
 
 ## Typical uses
 

@@ -2,7 +2,7 @@
 
 The HL7 Value Transformers Extension Library adds custom transformers that convert plain text into HL7-ready values.
 
-Use it when a workflow value needs to be cleaned or shaped before it is inserted into an HL7 field.
+Use it when a value needs to be cleaned or shaped before it is inserted into an HL7 field.
 
 Each transformer has a `Value` parameter for the source text and an `Output Variable` parameter for the converted result. If `Output Variable` is left blank, the transformer uses its default variable name, such as `XPN`, `XCN`, `XAD`, or `XTN`.
 
@@ -23,16 +23,16 @@ Default output variables are `Digits` for Digits only, `LettersAndDigits` for Le
 - **Text to HL7 address (XAD)** converts address lines into street, other designation, city, state, and postcode components.
 - **Text to HL7 phone (XTN)** cleans phone values, normalizes common international prefixes, and places detected extensions into XTN component 8.
 
-## Using it in a workflow
+## Using it in an integration
 
 1. Install the MSI on the machine hosting Integration Soup.
 2. Restart the Integration Soup service if needed.
 3. Add one of the HL7 Value Transformers to the transformer chain for the source value.
 4. Set the transformer's required `Value` parameter to the source text you want to convert. This can be a mapped field, variable, data-table value, or typed text.
-5. Set `Output Variable` if you want a custom workflow variable name. If it is left blank, the transformer writes to its default variable, such as `XPN`, `XCN`, `XAD`, or `XTN`.
-6. Insert or map that workflow variable into the target HL7 field or component.
+5. Set `Output Variable` if you want a custom integration variable name. If it is left blank, the transformer writes to its default variable, such as `XPN`, `XCN`, `XAD`, or `XTN`.
+6. Insert or map that integration variable into the target HL7 field or component.
 
-Each transformer converts the single value supplied in the `Value` parameter and stores the converted text in a workflow variable. It does not replace the current message text.
+Each transformer converts the single value supplied in the `Value` parameter and stores the converted text in an integration variable. It does not replace the current message text.
 
 The name transformers split names automatically when `Name Order` is blank. Two name words are treated as `given family`, and three or more name words are treated as `given middle family`. If the input contains a comma, the text before the comma is treated as family name and the text after it is split into given and middle names.
 

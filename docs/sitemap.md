@@ -2,15 +2,23 @@
 
 ## Root
 
-- [Version 5 beta: editor, workflow host, and first sign-in](version-5/index.md)
+- [Version 5: the HL7 Soup editor, the Integration Soup beta, and first sign-in](version-5/index.md)
 - [Working with messages in the HL7 Soup editor](version-5/message-editor.md)
 - [Transformers: the destination message beside the rows](version-5/transformers-destination-message.md)
-- [Bring in a workflow made in the online designer](version-5/get-my-workflow.md)
+- [Bring in an integration made in the online designer](version-5/get-my-workflow.md)
 - [Before you start: the ready check](version-5/ready-check.md)
 - [Documentation Home](index.md)
-- [Integration Workflows Home](integration-workflows/index.md)
+- [Integrations Home](integration-workflows/index.md)
 
-## Workflow Core
+## HL7 Soup
+
+- [HL7 Soup Inferno and HL7 Soup on Record](hl7-soup/index.md)
+- [Open and read FHIR records and CDA documents](hl7-soup/open-and-read.md)
+- [Fix and fill in records](hl7-soup/fix-and-fill-in.md)
+- [Servers, senders, and receivers](hl7-soup/servers-and-receivers.md)
+- [What is checked](hl7-soup/what-is-checked.md)
+
+## Core Concepts
 
 - [Variables](integration-workflows/variables.md)
 - [Paths](integration-workflows/paths.md)
@@ -22,7 +30,7 @@
 - [Check FHIR messages](integration-workflows/fhir/checking.md)
 - [Sign in to a FHIR server with SMART](integration-workflows/fhir/smart-sign-in.md)
 
-## Workflow API
+## Integration API
 
 - [API Index](integration-workflows/api/index.md)
 - [Code Context](integration-workflows/api/codingcontext.md)
@@ -32,10 +40,10 @@
 - [WorkflowFile](integration-workflows/api/workflowfile.md)
 - [WorkflowInstance](integration-workflows/api/workflowinstance.md)
 
-## Workflow Reference
+## Integration Reference
 
 - [Reference Index](integration-workflows/reference/index.md)
-- [Workflow Enum and Interface Reference](integration-workflows/reference/workflow-enums-and-interfaces.md)
+- [Enum and Interface Reference](integration-workflows/reference/workflow-enums-and-interfaces.md)
 - [Global Variables](integration-workflows/reference/global-variables.md)
 - [MessageTypeOptions JSON Reference](integration-workflows/reference/message-type-options.md)
 - [Filter Host (FilterHostSetting)](integration-workflows/reference/filter-host-setting.md)
@@ -85,28 +93,28 @@
 - [Code Sender](integration-workflows/sender-activities/code-sender.md)
 - [DICOM Sender](integration-workflows/sender-activities/dicom-sender.md)
 
-## Workflow Source Control and Deployment
+## Source Control and Deployment
 
-- [Workflow Source Control and Deployment](integration-workflows/source-control/index.md)
-- [Workflow Directory and Source Control](integration-workflows/source-control/workflow-directory.md)
+- [Source Control and Deployment](integration-workflows/source-control/index.md)
+- [Integration Folder and Source Control](integration-workflows/source-control/workflow-directory.md)
 - [GitHub Integration](integration-workflows/source-control/github.md)
 - [Generic Git Patterns](integration-workflows/source-control/generic-git.md)
 - [Deployment Patterns](integration-workflows/source-control/deployment-patterns.md)
 
-## AI Workflow Authoring
+## AI Authoring
 
 - [AI Docs Index](integration-workflows/ai/index.md)
 - [AI Mega Guide](integration-workflows/ai/mega-guide.md)
-- [AI Workflow Structure](integration-workflows/ai/ai-workflow-structure.md)
+- [AI Integration Structure](integration-workflows/ai/ai-workflow-structure.md)
 - [AI Interface Structure Mapping Goal](integration-workflows/ai/interface-structure-mapping-goal.md)
-- [Workflow JSON Task Catalog](integration-workflows/ai/task-catalog.md)
+- [Integration JSON Task Catalog](integration-workflows/ai/task-catalog.md)
 
 ### AI Tasks
 
 - [Tasks Index](integration-workflows/ai/tasks/index.md)
-- [Create Workflow Structure](integration-workflows/ai/tasks/create-workflow.md)
-- [Import Workflow Definition](integration-workflows/ai/tasks/import-workflow.md)
-- [Create Workflow Settings List](integration-workflows/ai/tasks/create-workflow-file-from-workflow-structure.md)
+- [Create Integration Structure](integration-workflows/ai/tasks/create-workflow.md)
+- [Import Integration Definition](integration-workflows/ai/tasks/import-workflow.md)
+- [Create Integration Settings List](integration-workflows/ai/tasks/create-workflow-file-from-workflow-structure.md)
 - [Create Activity Definition](integration-workflows/ai/tasks/create-activity.md)
 - [Create Transformer Actions](integration-workflows/ai/tasks/create-transformers.md)
 - [Create Code Transformations](integration-workflows/ai/tasks/create-code-transformers.md)
@@ -114,8 +122,8 @@
 - [Create Receiver Variable Instructions](integration-workflows/ai/tasks/create-receiver-variable-instructions.md)
 - [Create Receiver Response Instructions](integration-workflows/ai/tasks/create-receiver-response-transformer-instructions.md)
 - [Create Sender Transformer Instructions](integration-workflows/ai/tasks/create-sender-transformer-instructions.md)
-- [Validate Workflow Structure](integration-workflows/ai/tasks/validate-workflow-structure.md)
-- [Refine Workflow Structure](integration-workflows/ai/tasks/refine-workflow-structure.md)
+- [Validate Integration Structure](integration-workflows/ai/tasks/validate-workflow-structure.md)
+- [Refine Integration Structure](integration-workflows/ai/tasks/refine-workflow-structure.md)
 
 ### AI Rule Components
 

@@ -2,9 +2,9 @@
 
 ## What this setting controls
 
-`DirectoryScanReceiverSetting` defines a file-based receiver that scans a directory, loads matching files, splits each file into one or more inbound messages according to the configured message type, runs the workflow for each message, and optionally deletes or moves the source file after successful processing.
+`DirectoryScanReceiverSetting` defines a file-based receiver that scans a directory, loads matching files, splits each file into one or more inbound messages according to the configured message type, runs the integration for each message, and optionally deletes or moves the source file after successful processing.
 
-This document focuses on the serialized workflow JSON contract and the runtime effects of those fields.
+This document focuses on the serialized integration JSON contract and the runtime effects of those fields.
 
 ## Scope
 
@@ -16,11 +16,11 @@ This setting combines:
 - post-processing of the source file
 - error handling for failed file processing
 
-Only serialized workflow JSON fields are covered.
+Only serialized integration JSON fields are covered.
 
 ## Shared reference
 
-For canonical enum numeric mappings used across workflow JSON, see [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For canonical enum numeric mappings used across integration JSON, see [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 For Integrations code API interface contracts used by custom code, see [IMessage in Integration Soup](../api/imessage.md).
 
@@ -36,7 +36,7 @@ flowchart TD
     E --> F[Wait briefly for file lock to clear]
     F --> G[Load file through DocumentManager]
     G --> H[Split file into messages]
-    H --> I[Run workflow once per message]
+    H --> I[Run integration once per message]
     I --> J{All messages in file processed?}
     J -- no --> I
     J -- yes --> K[Optional delete or move on success]
@@ -46,7 +46,7 @@ flowchart TD
 Important non-obvious points:
 
 - Files are scanned only in the top-level directory, not recursively.
-- One source file can produce many workflow instances/messages.
+- One source file can produce many runs/messages.
 - `DirectoryScannerFileName` is always available as a system variable for the currently processed file.
 - `EndAfterProcessing`, not `SearchForNewFiles`, is what actually controls whether the runtime keeps watching for new files.
 
@@ -94,7 +94,7 @@ Behavior:
 
 - Supports global-variable placeholders at runtime.
 - Scans only `TopDirectoryOnly`.
-- Must resolve to a directory visible to the process hosting the workflow.
+- Must resolve to a directory visible to the process hosting the integration.
 
 Important outcome:
 
@@ -159,13 +159,13 @@ Destination directory used when `MoveIntoDirectoryOnComplete = true`.
 
 Behavior:
 
-- Evaluated through workflow variable processing after the file has been processed.
+- Evaluated through integration variables after the file has been processed.
 - The destination directory is created if needed.
 - If a file with the same name already exists at the destination, the existing destination file is deleted first.
 
 Important outcome:
 
-- This path can depend on variables that are set during workflow execution.
+- This path can depend on variables that are set while the integration runs.
 
 ### Important success-path constraint
 
@@ -187,10 +187,10 @@ JSON enum values:
 - `2` = `MoveToDirectory`
 - `3` = `Delete`
 
-Behavior when a workflow instance for a file errors:
+Behavior when the run for a file has an error:
 
-- `StopWorkflow`: request the workflow to stop
-- `Retry`: leave the file in place so the workflow can be restarted and retried
+- `StopWorkflow`: request the integration to stop
+- `Retry`: leave the file in place so the integration can be restarted and retried
 - `MoveToDirectory`: move the file to `DirectoryToMoveIntoOnError`
 - `Delete`: delete the file
 
@@ -200,13 +200,13 @@ Destination directory used when `ErrorAction = 2`.
 
 Behavior:
 
-- Evaluated through workflow variable processing before error handling runs.
+- Evaluated through integration variables before error handling runs.
 - If the destination directory does not exist, it is created.
 - If a destination file already exists with the same name, it is deleted first.
 
 Important outcome:
 
-- Because the value is processed through workflow variables, it can depend on data extracted while processing the file.
+- Because the value is processed through integration variables, it can depend on data extracted while processing the file.
 
 ## Message fields
 
@@ -312,7 +312,7 @@ Non-obvious outcome:
 
 - Automatic detection uses more memory because the reader inspects a larger portion of the file to infer separators.
 
-## Workflow linkage fields
+## Integration linkage fields
 
 ### `Activities`
 
@@ -336,7 +336,7 @@ If `true`, the setting is disabled.
 
 ### `WorkflowPatternName`
 
-Workflow display/pattern name.
+The display name of the integration.
 
 ### `Id`
 
@@ -554,5 +554,5 @@ Use:
 ## Useful public references
 
 - [Integration Soup](https://www.integrationsoup.com/)
-- [Workflow Designer Help](https://www.integrationsoup.com/InAppTutorials/WorkflowDesignerHelp.html)
+- [Create Simple HL7 Receivers](https://www.integrationsoup.com/InAppTutorials/WorkflowDesignerHelp.html)
 - [Send HL7 To a Database With Activities](https://www.integrationsoup.com/hl7tutorialaddpatienttodatabasewithactivities.html)

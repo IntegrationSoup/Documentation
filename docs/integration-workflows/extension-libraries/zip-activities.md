@@ -20,7 +20,7 @@ Use them to package a directory for archiving or delivery, return an archive as 
 - Write permission for output ZIP paths and extraction directories
 - Enough free disk space for file-based operations and enough memory for **Create ZIP Message**
 
-The paths are resolved on the machine running the Integration Soup service. When a workflow runs as a service, its service account must be able to access local or network paths.
+The paths are resolved on the machine running the Integration Soup service. When an integration runs as a service, its service account must be able to access local or network paths.
 
 No separate ZIP application is required. The installer provides the activity DLL and its persistent out-of-process runner.
 
@@ -46,7 +46,7 @@ Parameters:
 - **Source Directory**: full path to the directory to package
 - **Include Base Directory**: set to <code>true</code> to place the source directory itself at the root of the archive
 
-Use the Binary response with a File Writer, SFTP activity, HTTP activity, cloud-storage activity, or another step that accepts file bytes. This form is convenient for workflow chaining, but **Create ZIP File** is preferable for very large directories because **Create ZIP Message** must hold the ZIP bytes and their named-pipe representation in memory.
+Use the Binary response with a File Writer, SFTP activity, HTTP activity, cloud-storage activity, or another step that accepts file bytes. This form is convenient when the next step takes the file, but **Create ZIP File** is preferable for very large directories because **Create ZIP Message** must hold the ZIP bytes and their named-pipe representation in memory.
 
 ## Extract ZIP File
 
@@ -87,7 +87,7 @@ Password ZIPs use [SharpZipLib](https://github.com/icsharpcode/SharpZipLib) (MIT
 
 ## Runner behavior
 
-The activity DLL stays lightweight and sends synchronous requests to a persistent ZIP runner over a named pipe. One request is processed at a time for this extension type, and each workflow caller remains blocked until its own ZIP operation finishes.
+The activity DLL stays lightweight and sends synchronous requests to a persistent ZIP runner over a named pipe. One request is processed at a time for this extension type, and each integration that calls it remains blocked until its own ZIP operation finishes.
 
 The runner process is installed only under the Integration Host Server <code>Custom Libraries\ZipActivitiesRunner</code> folder. It remains in memory for later requests and exits when its parent host process exits.
 

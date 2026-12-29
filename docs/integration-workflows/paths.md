@@ -1,6 +1,6 @@
 # Integration Soup Paths (Concise)
 
-Paths are how you **locate values inside messages** so you can use them in **variables, transformers, filters, bindings, database parameters, HTTP arguments**, and other workflow settings.
+Paths are how you **locate values inside messages** so you can use them in **variables, transformers, filters, bindings, database parameters, HTTP arguments**, and other integration settings.
 
 Each **MessageType** has its own path syntax. The most important rule is: **always be explicit about where the data comes from**.
 
@@ -41,7 +41,7 @@ Each **MessageType** has its own path syntax. The most important rule is: **alwa
 - Nodes separated by `/`
 - Attributes use `@`
 - Always include the full path from the root.
-- Prefix an XML expression with `xpath:` to use standard .NET XPath instead of the default workflow path syntax.
+- Prefix an XML expression with `xpath:` to use standard .NET XPath instead of Integration Soup's default path syntax.
 
 ### Examples
 - Element path:  
@@ -61,7 +61,7 @@ Each **MessageType** has its own path syntax. The most important rule is: **alwa
 
 ## JSON Paths
 
-The Version 4 and Version 5 workflow engines use the same JSON field path syntax shown below.
+The Version 4 and Version 5 engines use the same JSON field path syntax shown below.
 
 ### Syntax
 
@@ -73,13 +73,13 @@ Given this sample:
 {"patient":{"name":[{"given":"Ada"},{"given":"Mira"}],"type":"sample"}}
 ```
 
-| Workflow field path | Value |
+| Field path | Value |
 | --- | --- |
 | `patient/name[1]/given` | `Ada` |
 | `patient/name[2]/given` | `Mira` |
 | `patient/type` | `sample` |
 
-Use the **workflow field path** for saved bindings in both versions, including when authoring workflows via MCP in Version 5. A JSON Pointer such as `/patient/name/0/given` identifies a location in JSON using a different, zero-based notation. Save the slash-separated workflow field path shown in the first column.
+Use the **field path** for saved bindings in both versions, including when authoring integrations via MCP in Version 5. A JSON Pointer such as `/patient/name/0/given` identifies a location in JSON using a different, zero-based notation. Save the slash-separated field path shown in the first column.
 
 ### Receiver vs Sender access
 - Receiver value:  

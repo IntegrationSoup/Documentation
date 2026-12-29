@@ -2,14 +2,14 @@
 
 This page defines practical rules for generating receiver/sender setting JSON that can be assembled into a valid `WorkflowFile`.
 
-The rules are derived from the same behavior used by the AI workflow tooling, but written as product-facing generation guidance.
+The rules are derived from the same behavior used by the AI tooling, but written as product-facing generation guidance.
 
 ---
 
 ## Scope
 
 - Generate activity setting objects only.
-- One receiver per workflow, followed by zero or more senders.
+- One receiver per integration, followed by zero or more senders.
 - Filter and transformer objects are generated in later steps and linked by GUID references.
 
 Use this with:
@@ -83,14 +83,14 @@ Do not add internal or inferred properties that are not part of the serialized c
 
 ## Assembly rules in `WorkflowPattern`
 
-When you assemble the final workflow settings array:
+When you assemble the final integration settings array:
 
 1. receiver must be first
 2. sender settings follow receiver
 3. any referenced GUIDs in activity links must point to objects present in the same file
 4. filter/transformer host references are attached after activity setting generation
 
-Keep top-level workflow metadata aligned with the receiver identity (see [WorkflowFile](../../api/workflowfile.md)).
+Keep top-level integration metadata aligned with the receiver identity (see [WorkflowFile](../../api/workflowfile.md)).
 
 ---
 
@@ -143,7 +143,7 @@ Use this as shape guidance only. Real payloads must include each class’s requi
 
 ## Common failure outcomes
 
-- selecting multiple receivers in one workflow
+- selecting multiple receivers in one integration
 - choosing an activity type that does not match protocol intent
 - placing mapping/filter logic into generic connection `Instructions`
 - losing template fidelity by rewriting user/import-provided payload templates

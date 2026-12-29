@@ -8,7 +8,7 @@ Integration Soup reads, writes, sends, and receives FHIR R4, in JSON and in XML.
 | Let other systems send you records, or ask you for them, the way they do with any FHIR server | [FHIR Receiver](../receiver-activities/fhir-receiver.md) |
 | Read or write FHIR in a file, a database, or any other activity | The message type **FHIR** |
 
-FHIR support is part of Integration Soup version 5, from beta update 4 on. It is built in, so there is no extension library to install, and your messages never leave your server to be converted or checked.
+FHIR support is part of Integration Soup version 5. It is built in, so there is no extension library to install, and your messages never leave your server to be converted or checked.
 
 ## What the FHIR type does that JSON does not
 

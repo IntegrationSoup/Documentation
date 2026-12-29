@@ -109,7 +109,7 @@ The service should not be a public unauthenticated endpoint. Deployed apps shoul
 - Sending sample message data to AI by default.
 - Training a custom model in the first version.
 - Building a public API for third-party callers.
-- Replacing existing workflow transformer behavior.
+- Replacing existing integration transformer behavior.
 
 ---
 
@@ -220,7 +220,7 @@ Each suggested mapping should include:
 
 The response should also identify target fields that could not be mapped confidently.
 
-The output should be compatible with existing workflow mapping concepts, especially mapping transformer actions.
+The output should be compatible with existing integration mapping concepts, especially mapping transformer actions.
 
 ---
 

@@ -16,7 +16,7 @@ This page documents serialized JSON fields and the runtime behavior they produce
 
 ## Shared reference
 
-For canonical enum numeric mappings used across workflow JSON, see [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For canonical enum numeric mappings used across integration JSON, see [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 For Integrations code API interface contracts used by custom code, see [IMessage in Integration Soup](../api/imessage.md).
 
@@ -157,7 +157,7 @@ For non-HL7 text types, newline is appended after each written message.
 
 If text append throws `IOException`, sender waits briefly and retries once.
 
-## Workflow linkage fields
+## Integration linkage fields
 
 ### `Filters`
 

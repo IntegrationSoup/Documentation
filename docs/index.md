@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This documentation is the authoritative technical specification for Integration Soup workflow design.
+This documentation is the authoritative technical specification for designing integrations in Integration Soup.
 
 It defines the formal rules, structure, and behavior of:
 
@@ -14,9 +14,11 @@ It defines the formal rules, structure, and behavior of:
 - `SoupWorkflow` and `HL7Workflow` file formats  
 - Code API contracts and execution semantics  
 
-This site describes how the system evaluates, interprets, and executes workflow configurations.
+This site describes how the system evaluates, interprets, and executes integration configurations.
 
 It focuses on system behavior and structural rules rather than UI walkthroughs.
+
+What you build in the Integration Soup Designer is an **integration**. Version 4 calls it a workflow, and its designer the Workflow Designer. The older word stays in file names (`.hl7Workflow`), page addresses, API routes, and code (`WorkflowFile`, `workflowInstance`).
 
 ---
 
@@ -26,7 +28,7 @@ This documentation is intentionally structured to be:
 
 - Precise and unambiguous  
 - Machine-readable and semantically consistent  
-- Suitable for AI systems generating or validating workflows  
+- Suitable for AI systems generating or validating integrations  
 - Useful for developers integrating with Integration Soup programmatically  
 
 The goal is to clearly define the contracts the system operates under — including required properties, binding expectations, message handling rules, and execution constraints.
@@ -51,24 +53,25 @@ This documentation is a formal reference.
 
 This site covers:
 
-- Workflow structure requirements  
+- Integration structure requirements  
 - Activity definitions and configuration semantics  
 - Message template behavior  
 - Path resolution rules  
 - Database interaction patterns  
 - Execution model details  
 
-Use the navigation menu to explore workflow concepts, activity specifications, variables, and detailed examples.
+Use the navigation menu to explore integration concepts, activity specifications, variables, and detailed examples.
 
 ---
 
 ## Documentation Entry Points
 
-- [Version 5 beta: editor, workflow host, and first sign-in](version-5/index.md)
-- [Integration Workflows](integration-workflows/index.md)
+- [Version 5: the HL7 Soup editor, the Integration Soup beta, and first sign-in](version-5/index.md)
+- [HL7 Soup Inferno and HL7 Soup on Record: FHIR records and CDA documents](hl7-soup/index.md)
+- [Integrations](integration-workflows/index.md)
 - [Receiver Activities](integration-workflows/receiver-activities/index.md)
 - [Sender Activities](integration-workflows/sender-activities/index.md)
-- [Workflow API](integration-workflows/api/index.md)
-- [Workflow Reference](integration-workflows/reference/index.md)
-- [AI Workflow Authoring](integration-workflows/ai/index.md)
+- [Integration API](integration-workflows/api/index.md)
+- [Integration Reference](integration-workflows/reference/index.md)
+- [AI Authoring](integration-workflows/ai/index.md)
 - [Sitemap](sitemap.md)

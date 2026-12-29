@@ -1,16 +1,16 @@
 # Database Receiver (DatabaseReceiverSetting)
 
-_Date: 2026-02-27 (Pacific/Auckland). Audience: AI agents and developers who author or edit Integration Soup workflow JSON._
+_Date: 2026-02-27 (Pacific/Auckland). Audience: AI agents and developers who author or edit integration JSON._
 
 ## Executive summary
 
-**Database Receiver** (shown in UI as **Database Reader**) is a polling receiver that repeatedly executes a SQL query (`SqlQuery`) against a configured database connection and turns **each returned row** into one inbound workflow message (default: **CSV**). It is commonly used to treat a database table (or view) as a lightweight “message queue”: select unprocessed rows → run workflow per row → optionally mark the row processed via a post-execution update query.
+**Database Receiver** (shown in UI as **Database Reader**) is a polling receiver that repeatedly executes a SQL query (`SqlQuery`) against a configured database connection and turns **each returned row** into one inbound message (default: **CSV**). It is commonly used to treat a database table (or view) as a lightweight “message queue”: select unprocessed rows → run the integration for each row → optionally mark the row processed via a post-execution update query.
 
 Non-obvious behaviors that matter when authoring JSON:
 
 - **All rows from the poll query are buffered into memory** as strings (`Records`) before processing them one-by-one. Large result sets can spike memory and cause long “catch-up” bursts.
 - Each row is emitted as a **CSV line**, where every field is **double-quoted**, internal quotes are escaped (`"` → `""`), and fields whose runtime type is `byte[]` are **base64 encoded**.
-- The optional post-execution SQL (`PostExecutionSqlQuery`) runs **only when `ExecutePostProcessQuery` is true** and **only if the workflow did not error**. This prevents marking a row “processed” when downstream activities fail—but it also means partially-successful workflows can cause duplicates on retry.
+- The optional post-execution SQL (`PostExecutionSqlQuery`) runs **only when `ExecutePostProcessQuery` is true** and **only if the integration did not error**. This prevents marking a row “processed” when downstream activities fail—but it also means partially-successful integrations can cause duplicates on retry.
 - `ConnectionString` is expanded using **global variables**, and supports `config=...` indirection for polling. However, the post-execution update uses a different connection-string path (see pitfalls).
 - Provider quirks matter: **Oracle uses `:`** and parameter name normalization; **OleDb/Odbc may be positional**, while the UI sorts parameters alphabetically when saving; **SqlClient vs SqlClientOld** is controlled by `Version` and `Upgrade()` behavior.
 
@@ -21,7 +21,7 @@ Assumptions and limits of this guide:
 
 ## Shared reference
 
-For canonical enum numeric mappings used across workflow JSON, see [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For canonical enum numeric mappings used across integration JSON, see [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 For Integrations code API interface contracts used by custom code, see [IMessage in Integration Soup](../api/imessage.md).
 
@@ -29,7 +29,7 @@ For Integrations code API interface contracts used by custom code, see [IMessage
 
 ### Canonical JSON shape for DatabaseReceiverSetting
 
-This canonical example includes the receiver’s common workflow fields plus Database Receiver–specific fields. It is intentionally explicit to avoid ambiguity when JSON is authored outside the UI.
+This canonical example includes the receiver’s common fields plus Database Receiver–specific fields. It is intentionally explicit to avoid ambiguity when JSON is authored outside the UI.
 
 ```json
 {
@@ -90,7 +90,7 @@ Database Receiver uses the same parameter object type as Database Query (sender)
 - `Parameters`: applied to `SqlQuery` (poll/read query)
 - `PostExecutionParameters`: applied to `PostExecutionSqlQuery` (post-update query)
 
-Example: parameter sourced from workflow variables (text with `${...}` placeholders):
+Example: parameter sourced from integration variables (text with `${...}` placeholders):
 
 ```json
 {
@@ -140,14 +140,14 @@ This is the practical “JSON surface area” that Database Receiver creates, re
 | `MessageType` | int enum | CSV (numeric **unspecified** here) | yes | UI forces CSV; the receiver constructs messages with this type. |
 | `MessageTypeOptions` | object or null | null | optional | Used only for message parsing (e.g., CSV header/delimiter). Misuse can break row messages. |
 | `ReceivedMessageTemplate` | string | null/empty | yes (UI) | “Result Fields” helper for binding; normalized by UI (no whitespace/brackets). |
-| `VariableTransformers` | GUID string | `00000000-...` | optional | Variable mapping location; not used directly in receiver runtime loop, but affects workflow variables overall. |
+| `VariableTransformers` | GUID string | `00000000-...` | optional | Variable mapping location; not used directly in receiver runtime loop, but affects integration variables overall. |
 | `ConnectionString` | string | `""` | yes | Supports `config=...` and global variable expansion (details below). |
 | `DataProvider` | int enum | `0` (`SqlClient`) | yes | Determines DB driver and parameter conventions. |
 | `SqlQuery` | string | null/empty | yes | Polling query. Executed via `ExecuteReader()` as `CommandType.Text`. |
 | `Parameters` | array of `DatabaseSettingParameter` | `[]` | recommended | Parameters applied to `SqlQuery`. UI derives these from the SQL text. |
 | `EndAfterProcessing` | bool | `false` | recommended | If true: poll once on start and exit after processing any returned rows. |
 | `PollingInterval` | timespan string | `"00:00:10"` | recommended | Only used when `EndAfterProcessing=false`. Defines time between polls, not time between rows. |
-| `ExecutePostProcessQuery` | bool | `false` | conditional | If true: post-update runs after each row is processed (only if workflow succeeded). |
+| `ExecutePostProcessQuery` | bool | `false` | conditional | If true: post-update runs after each row is processed (only if the integration succeeded). |
 | `PostExecutionSqlQuery` | string | null/empty | conditional | SQL executed after row processing (when enabled). Executed via `ExecuteNonQuery()`. |
 | `PostExecutionParameters` | array of `DatabaseSettingParameter` | `[]` (often null unless set) | conditional | Parameters applied to `PostExecutionSqlQuery`. Typically bound to receiver inbound message. |
 | `Transformers` | GUID string | `00000000-...` | conditional | Only used when post-process is enabled; executed before post-update SQL. |
@@ -224,7 +224,7 @@ The numeric mapping is explicit in the parameter’s documentation:
 |---:|---|---|
 | `0` | `inbound` | Bind to a setting’s inbound/received message (for senders, this is commonly the response) |
 | `1` | `outbound` | Bind to a sender’s outbound/sent message |
-| `2` | `variable` | Use literal text and workflow variable expansion |
+| `2` | `variable` | Use literal text and integration variable expansion |
 
 **Receiver-specific binding rule:** if the source setting is a **receiver**, you generally bind to `FromDirection=0` only (you bind to what it received).
 
@@ -267,7 +267,7 @@ Database Receiver uses **global variable expansion** for the connection string:
 Important distinction:
 
 - **Global variables** are expanded in `ConnectionString`.
-- **Workflow variables** (per workflow instance/message) are used heavily elsewhere (SQL/query templates and parameter values), but are not applied directly to the connection string in the receiver implementation shown.
+- **Integration variables** (per run/message) are used heavily elsewhere (SQL/query templates and parameter values), but are not applied directly to the connection string in the receiver implementation shown.
 
 ### SQL execution methods and semantics
 
@@ -288,7 +288,7 @@ For each row returned by the poll query:
   - comma delimiter
 - If a field’s runtime type is `byte[]`, it is base64-encoded and then quoted.
 
-This receiver emits **one inbound workflow message per row**. It does **not** return multi-row data in one message.
+This receiver emits **one inbound message per row**. It does **not** return multi-row data in one message.
 
 Multiple result sets are not handled explicitly; treat the receiver as consuming the **first result set** only.
 
@@ -306,7 +306,7 @@ Multiple result sets are not handled explicitly; treat the receiver as consuming
 
 If `ExecutePostProcessQuery = true`:
 
-- Post-execution runs **after** the workflow processes a row-message.
+- Post-execution runs **after** the integration processes a row-message.
 - It runs **only if** `workflowInstance.HasErrored` is false.
 - If `Transformers` is set and `TransformersNotAvailable` is false:
   - Transformers execute **before** the post-execution SQL, allowing variables to be set/updated for the update query.
@@ -348,8 +348,8 @@ flowchart TD
   K -- true --> L[Finish receiver]
   K -- false --> D
 
-  J -- yes --> M[Dequeue next row into workflow as inbound message]
-  M --> N[Run workflow activities]
+  J -- yes --> M[Dequeue next row into integration as inbound message]
+  M --> N[Run the activities]
   N --> O{ExecutePostProcessQuery?}
   O -- no --> J
   O -- yes --> P{workflowInstance.HasErrored?}
@@ -390,7 +390,7 @@ Implications:
 - If you want the new SQL client (`Microsoft.Data.SqlClient`), ensure:
   - `Version >= 3`
   - `DataProvider = 0`
-- If you import older workflows and do not update `Version`, you can accidentally remain on legacy provider behavior.
+- If you import older integrations and do not update `Version`, you can accidentally remain on legacy provider behavior.
 
 ### SwapActivityIds and FromSetting GUID stability
 
@@ -446,7 +446,7 @@ Mitigation: limit poll query result sizes (e.g., TOP / LIMIT), and implement row
 
 ### Duplicate processing and idempotency
 
-The receiver marks rows processed only **after** workflow success. This is a good “don’t lose data” default, but can produce duplicates if:
+The receiver marks rows processed only **after** the integration succeeded. This is a good “don’t lose data” default, but can produce duplicates if:
 
 - some downstream side effects occurred before a later activity errors
 - post-execution update fails
@@ -507,7 +507,7 @@ Use when you want the receiver to poll forever, processing rows as they appear.
 
 ### One-shot “run once and exit” batch processing
 
-Use when you want to drain whatever is currently in the DB and then stop (e.g., a scheduled job style workflow).
+Use when you want to drain whatever is currently in the DB and then stop (e.g., a scheduled job style integration).
 
 ```json
 {

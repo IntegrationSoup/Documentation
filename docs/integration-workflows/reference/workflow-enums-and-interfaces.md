@@ -1,12 +1,12 @@
-# Workflow Enum and Interface Reference
+# Enum and Interface Reference
 
-This page is the canonical reference for shared enum values and interface-level contracts used across workflow sender/receiver JSON.
+This page is the canonical reference for shared enum values and interface-level contracts used across sender and receiver JSON.
 
 Use this page for the full numeric mappings. Activity pages should keep local summaries focused on activity-specific behavior.
 
 ## Serialization rules
 
-- Workflow JSON stores enum values as numeric integers.
+- Integration JSON stores enum values as numeric integers.
 - Use numeric values for deterministic JSON authoring and tooling.
 - `MessageType` and `FromType` are different contracts and must not be mixed.
 
@@ -16,10 +16,10 @@ Use this page for the full numeric mappings. Activity pages should keep local su
 
 These values describe the message object created/used by the activity.
 
-| Value | Name | Typical usage in workflow settings |
+| Value | Name | Typical usage in integration settings |
 |---|---|---|
 | `0` | `Unknown` | Placeholder/default in inherited response fields. |
-| `1` | `HL7V2` (`HL7`) | HL7 v2 payloads and ACK-driven workflows. |
+| `1` | `HL7V2` (`HL7`) | HL7 v2 payloads and ACK-driven integrations. |
 | `3` | `FHIR` | FHIR R4 payloads in JSON or XML, with FHIR path access. |
 | `4` | `XML` | XML payload parsing and XML path access. |
 | `5` | `CSV` | CSV row/message payloads. |
@@ -27,7 +27,7 @@ These values describe the message object created/used by the activity.
 | `11` | `JSON` | JSON payload parsing and JSON path access. |
 | `13` | `Text` | Plain text payloads. |
 | `14` | `Binary` | Binary/base64-style payload handling. |
-| `16` | `DICOM` | DICOM message workflows. |
+| `16` | `DICOM` | DICOM message integrations. |
 
 ### `FromType` (binding/value extraction interpretation)
 
@@ -50,7 +50,7 @@ These values describe how a binding expression should be interpreted, not what t
 |---|---|---|
 | `0` | `inbound` | Read from an activity's inbound side. |
 | `1` | `outbound` | Read from an activity's outbound/response side. |
-| `2` | `variable` | Read from workflow/global variable text. |
+| `2` | `variable` | Read from integration/global variable text. |
 
 ### `ReponsePriority` (`ReturnResponsePriority`)
 
@@ -164,7 +164,7 @@ The value is the sum of what others may do.
 
 | Value | Name | Meaning |
 |---|---|---|
-| `0` | `StopWorkflow` | Stop workflow on file error. |
+| `0` | `StopWorkflow` | Stop the integration on a file error. |
 | `1` | `Retry` | Retry file processing. |
 | `2` | `MoveToDirectory` | Move errored file to error directory. |
 | `3` | `Delete` | Delete errored file. |
@@ -262,11 +262,11 @@ Interface-level guides:
 - [IWorkflowInstance and IActivityInstance Guide](../api/workflowinstance.md)
 - [CodeContext Guide](../api/codingcontext.md)
 
-Workflow JSON root object guide:
+Integration JSON root object guide:
 
 - [WorkflowFile in Integration Soup](../api/workflowfile.md)
 
-Workflow JSON shared-object guides:
+Integration JSON shared-object guides:
 
 - [Filter Host (FilterHostSetting)](./filter-host-setting.md)
 - [Transformer Setting (TransformerSetting)](./transformer-setting.md)

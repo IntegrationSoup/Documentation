@@ -2,7 +2,7 @@
 
 ## What this setting controls
 
-`TimerReceiverSetting` defines a scheduler-style receiver that creates synthetic inbound workflow messages on an interval, runs downstream activities, and optionally stops after a fixed number of iterations.
+`TimerReceiverSetting` defines a scheduler-style receiver that creates synthetic inbound messages on an interval, runs downstream activities, and optionally stops after a fixed number of iterations.
 
 This receiver does not listen on a transport. It generates internal trigger messages.
 
@@ -15,11 +15,11 @@ This setting combines:
 - optional receiver-level transformers
 - optional post-processing filter behavior (`FilterIfAnyActivityIsFiltered`)
 
-Only serialized workflow JSON fields are covered.
+Only serialized integration JSON fields are covered.
 
 ## Shared reference
 
-For canonical enum numeric mappings used across workflow JSON, see [Workflow Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
+For canonical enum numeric mappings used across integration JSON, see [Enum and Interface Reference](../reference/workflow-enums-and-interfaces.md).
 
 For Integrations code API interface contracts used by custom code, see [IMessage in Integration Soup](../api/imessage.md).
 
@@ -40,7 +40,7 @@ Important non-obvious points:
 
 - The timer creates a message object each iteration; it is not a null trigger.
 - Receiver-level `Transformers` are executed for this receiver type after the standard receiver/activity processing path for each iteration.
-- `FilterIfAnyActivityIsFiltered` can mark the entire workflow instance as filtered after activity execution.
+- `FilterIfAnyActivityIsFiltered` can mark the entire run as filtered after activity execution.
 - A system variable named `PostExecutionFilter` is available and defaults to `"false"`.
 
 ## JSON shape
@@ -86,7 +86,7 @@ JSON is typically serialized as a .NET `TimeSpan` string, for example:
 Runtime behavior:
 
 - After each generated message, next trigger time is `now + Interval`.
-- Very small intervals can produce high workflow throughput and high CPU usage.
+- Very small intervals can produce high throughput and high CPU usage.
 
 ### `EndAfterProcessing`
 
@@ -100,11 +100,11 @@ Important outcome:
 
 - `Iterations` is ignored while `EndAfterProcessing = false`.
 
-## Workflow outcome fields
+## Outcome fields
 
 ### `FilterIfAnyActivityIsFiltered`
 
-If `true`, the workflow instance is marked filtered when any downstream activity ends in a filtered state.
+If `true`, the run is marked filtered when any downstream activity ends in a filtered state.
 
 Use this when activity-level filtering should propagate to the root receiver outcome.
 
@@ -136,7 +136,7 @@ Important outcome:
 
 Optional message-type options object for the generated synthetic message.
 
-Usually omitted for timer workflows.
+Usually omitted for timer integrations.
 
 ### `ReceivedMessageTemplate`
 
@@ -176,7 +176,7 @@ If `true`, receiver is disabled.
 
 ### `WorkflowPatternName`
 
-Workflow display/pattern name.
+The display name of the integration.
 
 ### `Id`
 
@@ -199,7 +199,7 @@ Important defaults from code:
 
 ## Recommended authoring patterns
 
-### Continuous scheduled polling workflow
+### Continuous scheduled polling integration
 
 Use:
 
