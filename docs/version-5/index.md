@@ -1,6 +1,6 @@
-# Version 5 beta: editor, workflow host, and first sign-in
+# Version 5: the HL7 Soup editor, the Integration Soup beta, and first sign-in
 
-Choose the product by what you need to do. The HL7 Soup editor and the Integration Soup workflow host are separate installations.
+Choose the product by what you need to do. The HL7 Soup editor and the Integration Soup workflow host are separate installations. HL7 Soup 5.0 is a full release. Integration Soup 5 is a beta.
 
 | Task | Product |
 | --- | --- |
@@ -8,9 +8,9 @@ Choose the product by what you need to do. The HL7 Soup editor and the Integrati
 | Keep using the classic Windows editor | The **classic HL7 Soup Windows installer**. It has a separate installer identity from the newer desktop application. |
 | Receive, transform, and send messages in background workflows | **Integration Soup** (formerly **Integration Host**). Use its browser dashboard to choose a workflow and open the designer. |
 
-Choose the package for the product and platform you are testing. The editor has Windows, Linux, and Apple-silicon macOS packages. The Mac disk image is for the editor only. The workflow host has native Windows and Linux packages. The editor and the host may display different version numbers.
+Choose the package for your product and platform. The editor has Windows, Linux, and Apple-silicon macOS packages. The Mac disk image is for the editor only. The workflow host has native Windows and Linux packages. The editor and the host may display different version numbers.
 
-For local versus remote editor sessions, message filtering, highlighting, and validation, see [Working with messages in the HL7 Soup editor](message-editor.md).
+For local versus remote editor sessions, message filtering, highlighting, and validation, see [Working with messages in the HL7 Soup editor](message-editor.md). FHIR records and CDA documents open in windows of their own: see [HL7 Soup Inferno and HL7 Soup on Record](../hl7-soup/index.md).
 
 To see a sender's outbound message while you edit its transformer rows, see [Transformers: the destination message beside the rows](transformers-destination-message.md).
 
@@ -20,9 +20,9 @@ To bring in a workflow you made in the online designer, see [Bring in a workflow
 
 ## Install the desktop editor
 
-- **Windows:** Use the desktop setup EXE if you are unsure whether Microsoft Edge WebView2 is installed. The EXE can install WebView2 and needs internet access if it is missing. The standalone desktop MSI expects WebView2 to be present. The classic editor keeps its own installation.
-- **Linux:** Install the complete desktop DEB using the package manager so native dependencies are installed. For example, on Ubuntu, from the directory containing the package, run `sudo apt install ./package.deb`, replacing `package.deb` with the file you downloaded. Sign in with your regular desktop account to run the editor. The Linux desktop package targets Ubuntu 24.04 or later with X11/XWayland.
-- **macOS:** On an Apple-silicon Mac, open the desktop disk image, drag the app to **Applications**, and launch it from there.
+- **Windows:** HL7 Soup Desktop is for 64-bit Windows 11. Use the desktop setup EXE if you are unsure whether Microsoft Edge WebView2 is installed. The EXE can install WebView2 and needs internet access if it is missing. The standalone desktop MSI expects WebView2 to be present. The classic editor keeps its own installation.
+- **Linux:** Install the complete desktop DEB using the package manager so native dependencies are installed. For example, on Ubuntu, from the directory containing the package, run `sudo apt install ./package.deb`, replacing `package.deb` with the file you downloaded. Sign in with your regular desktop account to run the editor. The Linux desktop package needs Ubuntu 24.04 or later, or Debian 13 or later, with X11 or XWayland.
+- **macOS:** On an Apple-silicon Mac with macOS 14 or later, open the desktop disk image, drag the app to **Applications**, and launch it from there.
 
 ## Open the workflow host
 

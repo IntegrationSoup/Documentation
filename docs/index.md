@@ -64,7 +64,8 @@ Use the navigation menu to explore workflow concepts, activity specifications, v
 
 ## Documentation Entry Points
 
-- [Version 5 beta: editor, workflow host, and first sign-in](version-5/index.md)
+- [Version 5: the HL7 Soup editor, the Integration Soup beta, and first sign-in](version-5/index.md)
+- [HL7 Soup Inferno and HL7 Soup on Record: FHIR records and CDA documents](hl7-soup/index.md)
 - [Integration Workflows](integration-workflows/index.md)
 - [Receiver Activities](integration-workflows/receiver-activities/index.md)
 - [Sender Activities](integration-workflows/sender-activities/index.md)

@@ -2,13 +2,21 @@
 
 ## Root
 
-- [Version 5 beta: editor, workflow host, and first sign-in](version-5/index.md)
+- [Version 5: the HL7 Soup editor, the Integration Soup beta, and first sign-in](version-5/index.md)
 - [Working with messages in the HL7 Soup editor](version-5/message-editor.md)
 - [Transformers: the destination message beside the rows](version-5/transformers-destination-message.md)
 - [Bring in a workflow made in the online designer](version-5/get-my-workflow.md)
 - [Before you start: the ready check](version-5/ready-check.md)
 - [Documentation Home](index.md)
 - [Integration Workflows Home](integration-workflows/index.md)
+
+## HL7 Soup
+
+- [HL7 Soup Inferno and HL7 Soup on Record](hl7-soup/index.md)
+- [Open and read FHIR records and CDA documents](hl7-soup/open-and-read.md)
+- [Fix and fill in records](hl7-soup/fix-and-fill-in.md)
+- [Servers, senders, and receivers](hl7-soup/servers-and-receivers.md)
+- [What is checked](hl7-soup/what-is-checked.md)
 
 ## Workflow Core
 
