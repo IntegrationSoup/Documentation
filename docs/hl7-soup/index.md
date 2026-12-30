@@ -38,8 +38,8 @@ You can also paste text or drop a file into any of the three. The window looks a
 
 The title bar is the same in all three windows:
 
-- The icon beside **Anonymize** sends us feedback.
-- **Try these**, at the right, lists short guided tours.
+- The speech bubble sends us feedback.
+- **Try these** lists short guided tours.
 - The sun or moon at the far right changes between **Light**, **Dark**, and **System**, which follows your computer.
 
 ## Where the windows run
