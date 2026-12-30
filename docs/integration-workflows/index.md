@@ -44,6 +44,8 @@ An integration receives, transforms, routes, and sends messages, from end to end
 - [Transformer Setting (TransformerSetting)](reference/transformer-setting.md)
 - [Variable Creator JSON Reference](reference/variable-creator.md)
 - [MessageTypeOptions JSON Reference](reference/message-type-options.md)
+- [Dates and times from JSON, XML, and CSV](reference/date-formats.md)
+- [JavaScript limits](reference/javascript-limits.md)
 
 ## AI Authoring
 

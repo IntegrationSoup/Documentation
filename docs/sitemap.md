@@ -49,6 +49,8 @@
 - [Filter Host (FilterHostSetting)](integration-workflows/reference/filter-host-setting.md)
 - [Transformer Setting (TransformerSetting)](integration-workflows/reference/transformer-setting.md)
 - [Variable Creator JSON Reference](integration-workflows/reference/variable-creator.md)
+- [Dates and times from JSON, XML, and CSV](integration-workflows/reference/date-formats.md)
+- [JavaScript limits](integration-workflows/reference/javascript-limits.md)
 - [Paths For AI](integration-workflows/reference/pathsforai.md)
 - [Paths Detailed](integration-workflows/reference/pathsindepth.md)
 

@@ -8,5 +8,7 @@ Shared definitions and reusable JSON contract references for integrations.
 - [Filter Host (FilterHostSetting)](filter-host-setting.md)
 - [Transformer Setting (TransformerSetting)](transformer-setting.md)
 - [Variable Creator JSON Reference](variable-creator.md)
+- [Dates and times from JSON, XML, and CSV](date-formats.md)
+- [JavaScript limits](javascript-limits.md)
 - [Paths For AI](pathsforai.md)
 - [Paths Detailed](pathsindepth.md)

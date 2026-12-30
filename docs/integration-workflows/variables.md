@@ -130,6 +130,8 @@ string id = GetVariable("PatientID");
 
 **Full modifier list** is in the original guide (section 2.2).
 
+For what a date format does with time zones, see [Dates and times from JSON, XML, and CSV](reference/date-formats.md).
+
 ---
 
 ## 6. Using Variables in C# Code Transformers

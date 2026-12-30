@@ -93,6 +93,7 @@ Typical object shape:
   "ResponseMessageTemplate": "{ \"ok\": true }",
   "ReturnCustomResponse": true,
   "ReturnNoResponse": false,
+  "AnswerErrorsWithStatus500": true,
   "ReponsePriority": 2,
   "Filters": "00000000-0000-0000-0000-000000000000",
   "VariableTransformers": "00000000-0000-0000-0000-000000000000",
@@ -266,7 +267,7 @@ Important behavior:
 - The request body is always read from the HTTP stream as text before message creation.
 - `Binary` affects Integration Soup message handling and response writing, but inbound capture is not raw-byte safe.
 - `FHIR` messages are checked first. One with errors is refused: the integration does not run for it, the message log has the reason, and the caller gets the list of problems (an OperationOutcome) with the status 422, or 400 if it is not FHIR or its structure is wrong. See [Check FHIR messages](../fhir/checking.md).
-- With `FHIR`, the status also says when the integration rejects a message (422) or has an error with it (500). The other message types say that only in the response itself, with the status 200.
+- With `FHIR`, the status also says when the integration rejects a message (422) or has an error with it (500). HL7 says that only in the response itself, with the status 200. For the other message types, see [`AnswerErrorsWithStatus500`](#answererrorswithstatus500).
 
 ### `MessageTypeOptions`
 
@@ -391,6 +392,33 @@ When `true`, the receiver returns an empty response body instead of returning th
 
 This is advanced JSON-only behavior for HTTP receiver. The current HTTP receiver dialog does not expose it and will revert it if the setting is opened and saved in the UI.
 
+### `AnswerErrorsWithStatus500`
+
+Lets the caller see from the HTTP status that a message failed. In the Integration Soup Designer it is the checkbox **Return status 500 when a message fails**, under **Response Message**.
+
+When a message fails, the response says so, whatever response was configured:
+
+- JSON: `{"status":"error","message":"..."}`
+- XML: `<response><status>error</status><message>...</message></response>`
+- CSV, Text, and Binary: the message as plain text
+
+The message says what kind of error it was, for example `The system that the message was sent to could not be reached. The details are in the message log of the server, at message 12.` The error text itself is only in the message log, because it can hold passwords, server names, file paths, or patient data.
+
+| Setting | Status of a message that failed | Body |
+| --- | --- | --- |
+| `true` | `500` | Says what kind of error it was |
+| `false` or missing | `200` | The same, or empty with `ReturnNoResponse` |
+
+The designer turns the setting on in a new receiver. A receiver without the property keeps the status `200`, because its callers may depend on it.
+
+A `500` does not mean that nothing was done: steps before the one that failed may have run. A caller that sends the message again can cause duplicates, so look in the message log first.
+
+A message that a filter left out is not an error. Its status is `200`, and the response says `filtered` instead of `error`. So `200` alone does not mean that the message was delivered. A custom response that you wrote is still returned when only the filters of the activities left the message out.
+
+HL7 and FHIR do not use this setting. An HL7 response has `AE` or `AR` in its MSA segment, with the status `200`. A FHIR response is an OperationOutcome.
+
+A failure after an early response (see `ReponsePriority`) cannot be reported.
+
 ### `ReponsePriority`
 
 Controls when the response is generated:
@@ -456,7 +484,7 @@ Error text used by auto-generated error responses.
 Critical limitation:
 
 - Automatic accept/reject/error generation is only meaningful for message types that actually implement it.
-- For non-HL7 message types such as JSON, XML, Text, and Binary, the built-in generated accept/reject/error methods return no message body.
+- For non-HL7 message types such as JSON, XML, Text, and Binary, the built-in generated accept/reject/error methods return no message body. A message that failed or was filtered out has a body that says so (see `AnswerErrorsWithStatus500`).
 - In practice, if you want a non-empty HTTP response for non-HL7 traffic, use `ReturnCustomResponse = true` or `ReturnResponseFromActivity = true`.
 
 ## Integration linkage fields
@@ -474,7 +502,7 @@ GUID of the receiver filter set.
 If filters reject the message:
 
 - the integration stops at the receiver
-- a reject response may be generated depending on response mode
+- a reject response is generated for HL7, and a response that says so for the other message types
 
 ### `VariableTransformers`
 
@@ -515,6 +543,7 @@ If a new setting is created in code and then serialized without changes, the imp
 - `UseDefaultSSLCertificate = true`
 - `ReturnCustomResponse = true`
 - `ReponsePriority = 2`
+- `AnswerErrorsWithStatus500 = true` in a new receiver (missing means `false`)
 - `AddIncomingMessageToCurrentTab = true`
 - `UseIntegrationHostServiceAddress = false`
 - `RequireClientCertificate = false`

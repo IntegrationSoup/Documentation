@@ -182,6 +182,8 @@ CurrentJson.SetValueAtPath("Patient/birthDate", "19800131");
 
 The date is written as `1980-01-31`, just as it is by a mapping.
 
+For how long a script may run and how much it may read, see [JavaScript limits](../reference/javascript-limits.md).
+
 ## Whose codes are in the lists
 
 Integration Soup comes with FHIR's code lists, so it needs no internet access to check a code or to find it by its name. A few of these codes belong to others:
