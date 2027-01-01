@@ -14,6 +14,10 @@ The panel at the right of HL7 Soup shows the fields of the selected segment. It 
 
 The panel changes at once, and HL7 Soup remembers your choice. Choose **Rows** to go back.
 
+The form starts with the patient, the `PID` segment. When you go to another message, it stays on the segment that you chose.
+
+It leaves out what nobody fills in: the separators in `MSH-1` and `MSH-2`, and the set ID of a segment that is in the message only once. **Add another field**, at the end of the form, adds the set ID when you need it.
+
 | Setting | What you can choose |
 | --- | --- |
 | **View** | **Rows** or **Form**. |
