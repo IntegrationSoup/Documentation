@@ -10,6 +10,8 @@ HL7 Soup has three windows, one for each kind of healthcare data:
 
 They are one product. One HL7 Soup license opens all three, online and installed.
 
+During the last five days of a trial of HL7 Soup Desktop, a small card shows once a day when the trial ends. It has a link to buy a license and a button to enter its number.
+
 Except for the first one below, these pages explain the windows for FHIR and CDA. Both are laid out like HL7 Soup: a list, the text of the file, its fields, and statistics. Beside them is the story, which says in plain English what the selected record means.
 
 [![HL7 Soup Inferno with a made-up clinic open: the list of patients, the story of one patient, the JSON, the fields, and the statistics](images/fhir-viewer.webp)](images/fhir-viewer.webp)

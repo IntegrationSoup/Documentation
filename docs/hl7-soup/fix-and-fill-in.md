@@ -132,8 +132,8 @@ HL7 Soup Inferno works in FHIR R4. A file of DSTU2, STU3, R4B, or R5 opens the w
 
 **File → Save** (**Ctrl+S**) saves the file. What you didn't touch is saved exactly as it came, letter by letter. That includes a line that couldn't be read.
 
-Several files that you opened together are saved in one ZIP file. A file that couldn't be read isn't in it, so keep the original.
+In HL7 Soup Desktop, **Save** writes the file that you opened, and **File → Save as…** makes a new one. When there is no file to write, as for something you pasted or started new, **Save** asks where it goes. In a browser, the file goes to the download folder.
 
-In HL7 Soup Desktop, you choose where the file goes. In a browser, it goes to the download folder.
+Several files that you opened together are saved in one ZIP file. A file that couldn't be read isn't in it, so keep the original.
 
 HL7, CDA and FHIR are registered trademarks of Health Level Seven International. Their use here does not constitute endorsement by HL7.
