@@ -130,7 +130,7 @@ HL7 Soup Inferno works in FHIR R4. A file of DSTU2, STU3, R4B, or R5 opens the w
 
 ## Save
 
-**File → Save** (**Ctrl+S**) saves the file. What you didn't touch is saved exactly as it came, letter by letter. That includes a line that couldn't be read, unless you take out the record right above it.
+**File → Save** (**Ctrl+S**) saves the file. What you didn't touch is saved exactly as it came, letter by letter. That includes a line that couldn't be read.
 
 Several files that you opened together are saved in one ZIP file. A file that couldn't be read isn't in it, so keep the original.
 

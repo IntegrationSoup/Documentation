@@ -2,6 +2,8 @@
 
 Use the HL7 Soup editor to inspect messages and narrow a document to the ones you need. A filter in the editor changes the message list. To filter messages in an integration, configure a filter in the integration itself.
 
+To type a whole name, address, or date in one box, see [Fill in an HL7 message as a form](../hl7-soup/fill-in-hl7-messages.md).
+
 FHIR records and CDA documents open in windows of their own: see [HL7 Soup Inferno and HL7 Soup on Record](../hl7-soup/index.md).
 
 ## Choose where the editor connects

@@ -1,6 +1,7 @@
 title: HL7 Soup
 nav:
   - index.md
+  - fill-in-hl7-messages.md
   - open-and-read.md
   - fix-and-fill-in.md
   - servers-and-receivers.md

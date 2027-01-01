@@ -4,18 +4,19 @@ HL7 Soup has three windows, one for each kind of healthcare data:
 
 | Window | What it opens |
 | --- | --- |
-| **HL7 Soup** | HL7 v2 messages, such as ADT, ORM, and ORU. See [Working with messages in the HL7 Soup editor](../version-5/message-editor.md). |
+| **HL7 Soup** | HL7 v2 messages, such as ADT, ORM, and ORU. See [Working with messages in the HL7 Soup editor](../version-5/message-editor.md) and [Fill in an HL7 message as a form](fill-in-hl7-messages.md). |
 | **HL7 Soup Inferno** | FHIR records in JSON, NDJSON, or XML: one record, a bundle, or a whole export. |
 | **HL7 Soup on Record** | CDA documents, including C-CDA: care summaries (CCD), discharge summaries, referral notes, and others. |
 
 They are one product. One HL7 Soup license opens all three, online and installed.
 
-These pages explain the windows for FHIR and CDA. Both are laid out like HL7 Soup: a list, the text of the file, its fields, and statistics. Beside them is the story, which says in plain English what the selected record means.
+Except for the first one below, these pages explain the windows for FHIR and CDA. Both are laid out like HL7 Soup: a list, the text of the file, its fields, and statistics. Beside them is the story, which says in plain English what the selected record means.
 
 [![HL7 Soup Inferno with a made-up clinic open: the list of patients, the story of one patient, the JSON, the fields, and the statistics](images/fhir-viewer.webp)](images/fhir-viewer.webp)
 
 ## In this section
 
+- [Fill in an HL7 message as a form](fill-in-hl7-messages.md): type a whole name, address, or date in one box in HL7 Soup.
 - [Open and read](open-and-read.md): what the windows open, the story, the document as it was written, searching, the table, and the page about a whole file.
 - [Fix and fill in](fix-and-fill-in.md): fix a mistake everywhere at once, type records on one line, write new documents, compare files, take names out, and turn files of other FHIR releases into R4.
 - [Servers and receivers](servers-and-receivers.md): ask a FHIR server, send records and documents, and receive them.
@@ -32,6 +33,14 @@ You can also paste text or drop a file into any of the three. The window looks a
 | JSON or XML with FHIR records | HL7 Soup Inferno |
 | XML with a CDA document | HL7 Soup on Record |
 | Text that starts with `MSH` | HL7 Soup. Inferno and Record show a button that opens it there. |
+
+## The icons in the title bar
+
+The title bar is the same in all three windows:
+
+- The speech bubble sends us feedback.
+- **Try these** lists short guided tours.
+- The sun or moon at the far right changes between **Light**, **Dark**, and **System**, which follows your computer.
 
 ## Where the windows run
 
@@ -51,7 +60,18 @@ When HL7 Soup Desktop is [connected to a server](../version-5/message-editor.md#
 
 ## Try it with made-up patients
 
-Both windows come with made-up files, so you can look around without data of your own. **Try these**, at the top right, lists short guided tours. Each opens a made-up file and goes straight to one thing worth seeing. The links below start the same tours online.
+All three windows come with made-up files, so you can look around without data of your own. **Try these**, at the top right, lists short guided tours. Each opens a made-up file and goes straight to one thing worth seeing. For HL7 Soup Inferno and HL7 Soup on Record, the links below start the same tours online.
+
+HL7 Soup:
+
+- Type a name in a form and watch it split
+- Read a message in plain words
+- Pick a code from its table
+- Spot the odd values in 1,000 messages
+- Find the critical lab results in 1,000 messages
+- Show only the messages with a mistake
+- See what changed between two versions of a message
+- Replace the patient with a made-up one
 
 HL7 Soup Inferno:
 
