@@ -127,8 +127,8 @@ Variables are the core mechanism for reusing values across bindings, mappings, f
 Canonical variable placeholder:
 - `${VarName}` is explicitly documented as the “insert into text/settings” syntax in Integration Soup’s coding reference (and is widely used in templates). 
 
-Important compatibility note I keep in mind:
-- Some UI fields (notably file-path related examples) also document `$(VariableName)` as an insertion format.
+Important note I keep in mind:
+- `$(VariableName)`, with round brackets, is not a variable. The host leaves that text as it is, also in a file path, so the file would be written under that very name.
 
 ### Writing/mapping constraints I enforce
 
